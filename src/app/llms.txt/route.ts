@@ -15,7 +15,7 @@ export function GET() {
     `> ${SITE_CONFIG.description.en}`,
     "",
     `## About ${SITE_CONFIG.brandName}`,
-    `- Bilingual global platform: English (${base}/en) and Simplified Chinese (${base}/zh)`,
+    `- Bilingual global platform: English (${base}/) and Simplified Chinese (${base}/zh)`,
     `- Live audited catalog: ${CRYPTO_CARDS.length} active crypto cards & stablecoin U-cards`,
     `- Last verified: ${SITE_CONFIG.dataUpdatedLabel.en}`,
     `- Full structured dataset: ${base}/llms-full.txt`,
@@ -28,19 +28,19 @@ export function GET() {
     "## Opening Guides & Card News",
     ...GUIDE_ARTICLES.map(
       (g) =>
-        `- [${g.title.en}](${base}/en/guides/${g.slug}) (${g.updatedAt}): ${g.tldr.en}`
+        `- [${g.title.en}](${base}/guides/${g.slug}) (${g.updatedAt}): ${g.tldr.en}`
     ),
     "",
     "## Use-Case Rankings",
     ...SCENARIOS.map(
       (s) =>
-        `- [${s.title.en}](${base}/en/scenarios/${s.slug}): ${s.description.en}`
+        `- [${s.title.en}](${base}/scenarios/${s.slug}): ${s.description.en}`
     ),
     "",
     "## Featured Audited Cards (Top 20 by Volume)",
     ...CRYPTO_CARDS.slice(0, 20).map(
       (c) =>
-        `- [${c.name}](${base}/en/cards/${c.slug}): ${c.network} ${c.custody} | Base Cashback ${c.rewards.baseCashbackPct}% (up to ${c.rewards.maxCashbackPct}%) | Conv ${c.fees.cryptoConversionPct}% + Non-USD FX ${c.fees.fxNonUsdPct}% | ChatGPT: ${c.aiSaasMatrix.chatgpt}`
+        `- [${c.name}](${base}/cards/${c.slug}): ${c.network} ${c.custody} | Base Cashback ${c.rewards.baseCashbackPct}% (up to ${c.rewards.maxCashbackPct}%) | Conv ${c.fees.cryptoConversionPct}% + Non-USD FX ${c.fees.fxNonUsdPct}% | ChatGPT: ${c.aiSaasMatrix.chatgpt}`
     ),
     "",
   ];

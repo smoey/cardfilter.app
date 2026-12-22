@@ -1,6 +1,6 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { isValidLocale } from "@/lib/i18n";
+import { isValidLocale, localePath } from "@/lib/i18n";
 import { ToolsGrid } from "@/components/ToolsGrid";
 
 export async function generateMetadata({
@@ -20,8 +20,8 @@ export async function generateMetadata({
         ? "10 款加密卡与跨境订阅高频实用工具：消费磨损计算、净返现测算、入金到账反推、年费回本、卡 BIN 查询、低门槛卡筛选、地址证明清单、境外手机卡与接码避坑指南。"
         : "10 practical utilities for crypto cards and global billing: spend friction, net cashback, deposit arrival, break-even, BIN lookup, low-KYC cards, proof of address, overseas eSIMs, and OTP safety.",
     alternates: {
-      canonical: `/${locale}/tools`,
-      languages: { en: "/en/tools", zh: "/zh/tools" },
+      canonical: `${localePath(locale, "/tools")}`,
+      languages: { en: "/tools", zh: "/zh/tools" },
     },
   };
 }

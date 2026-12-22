@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { localePath } from "@/lib/i18n";
 import { ArrowUpRight } from "lucide-react";
 import type { Locale } from "@/types/card";
 import { TOOLS_CATALOG, type ToolMeta } from "@/data/tools";
@@ -55,7 +56,7 @@ export function ToolsGrid({
           </div>
           {showAllLink && (
             <Link
-              href={`/${locale}/tools`}
+              href={`${localePath(locale, "/tools")}`}
               className="shrink-0 inline-flex items-center gap-1 text-xs font-medium text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white transition-colors"
             >
               <span>{locale === "zh" ? "全部工具" : "All Tools"}</span>

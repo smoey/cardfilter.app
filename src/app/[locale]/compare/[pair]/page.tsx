@@ -7,7 +7,7 @@ import {
   POPULAR_COMPARE_PAIRS,
   getCardBySlug,
 } from "@/data/cards";
-import { isValidLocale } from "@/lib/i18n";
+import { isValidLocale, localePath } from "@/lib/i18n";
 import { CompareClient } from "@/components/CompareClient";
 
 export function generateStaticParams() {
@@ -53,9 +53,9 @@ export async function generateMetadata({
     title,
     description,
     alternates: {
-      canonical: `/${locale}/compare/${pair}`,
+      canonical: `${localePath(locale, `/compare/${pair}`)}`,
       languages: {
-        en: `/en/compare/${pair}`,
+        en: `/compare/${pair}`,
         zh: `/zh/compare/${pair}`,
       },
     },
@@ -85,7 +85,7 @@ export default async function ComparePairPage({
       <section className="rounded-2xl lg-backdrop-hero p-4 sm:p-6 space-y-3">
         <div>
           <Link
-            href={`/${locale}/compare`}
+            href={`${localePath(locale, "/compare")}`}
             className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-3 text-xs font-medium text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
           >
             <ArrowLeft className="h-3.5 w-3.5" />

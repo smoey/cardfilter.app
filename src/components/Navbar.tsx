@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Globe } from "lucide-react";
 import type { Locale } from "@/types/card";
-import { UI_COPY } from "@/lib/i18n";
+import { UI_COPY, localePath, stripLocale } from "@/lib/i18n";
 import { useFavorites } from "@/hooks/useFavorites";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { BrandLogo } from "@/components/BrandLogo";
@@ -28,19 +28,17 @@ export function Navbar({ locale }: NavbarProps) {
   const t = UI_COPY[locale].nav;
   const otherLocale: Locale = locale === "en" ? "zh" : "en";
   const { count: favCount, hydrated: favHydrated } = useFavorites();
-  const isFavoritesPage = pathname.startsWith(`/${locale}/favorites`);
+  const basePath = stripLocale(pathname || "/");
+  const isFavoritesPage = basePath.startsWith("/favorites");
+  const switchedPath = localePath(otherLocale, basePath);
 
-  const switchedPath = pathname.startsWith(`/${locale}`)
-    ? pathname.replace(`/${locale}`, `/${otherLocale}`)
-    : `/${otherLocale}`;
-
-  const activeKey: NavKey = pathname.startsWith(`/${locale}/guides`)
+  const activeKey: NavKey = basePath.startsWith("/guides")
     ? "guides"
-    : pathname.startsWith(`/${locale}/tools`)
+    : basePath.startsWith("/tools")
       ? "tools"
-      : pathname.startsWith(`/${locale}/calculator`)
+      : basePath.startsWith("/calculator")
         ? "calculator"
-        : pathname.startsWith(`/${locale}/compare`)
+        : basePath.startsWith("/compare")
           ? "compare"
           : "explore";
 
@@ -53,35 +51,35 @@ export function Navbar({ locale }: NavbarProps) {
   }[] = [
     {
       key: "explore",
-      href: `/${locale}`,
+      href: localePath(locale, "/"),
       label: t.explore,
       mobileLabel: locale === "zh" ? "发现" : "Explore",
       Icon: IconCardWall,
     },
     {
       key: "tools",
-      href: `/${locale}/tools`,
+      href: localePath(locale, "/tools"),
       label: t.tools,
       mobileLabel: locale === "zh" ? "工具" : "Tools",
       Icon: IconTools,
     },
     {
       key: "guides",
-      href: `/${locale}/guides`,
+      href: localePath(locale, "/guides"),
       label: t.guides,
       mobileLabel: locale === "zh" ? "攻略" : "Guides",
       Icon: IconGuides,
     },
     {
       key: "calculator",
-      href: `/${locale}/calculator`,
+      href: localePath(locale, "/calculator"),
       label: t.calculator,
       mobileLabel: locale === "zh" ? "实算" : "Calc",
       Icon: IconCalculator,
     },
     {
       key: "compare",
-      href: `/${locale}/compare`,
+      href: localePath(locale, "/compare"),
       label: t.compare,
       mobileLabel: locale === "zh" ? "对比" : "Compare",
       Icon: IconCompare,
@@ -93,7 +91,7 @@ export function Navbar({ locale }: NavbarProps) {
       <header className="sticky top-0 z-40 border-b border-zinc-200/80 dark:border-zinc-800/80 lg-backdrop-nav">
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 px-3.5 sm:px-6">
           <Link
-            href={`/${locale}`}
+            href={localePath(locale, "/")}
             className="transition-transform duration-150 active:scale-[0.97]"
           >
             <BrandLogo size="md" showBadge />
@@ -133,7 +131,7 @@ export function Navbar({ locale }: NavbarProps) {
           {/* Right utilities: Favorites + Theme + Locale */}
           <div className="flex items-center gap-1.5">
             <Link
-              href={`/${locale}/favorites`}
+              href={localePath(locale, "/favorites")}
               aria-label={locale === "zh" ? "我的收藏夹" : "Saved cards"}
               title={
                 locale === "zh"

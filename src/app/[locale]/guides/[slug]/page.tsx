@@ -16,7 +16,7 @@ import {
   getGuideBySlug,
 } from "@/data/guides";
 import { getCardBySlug } from "@/data/cards";
-import { isValidLocale } from "@/lib/i18n";
+import { isValidLocale, localePath } from "@/lib/i18n";
 import {
   buildArticleSchemas,
   buildBreadcrumbSchema,
@@ -68,14 +68,14 @@ export default async function GuideDetailPage({
 
   const { articleSchema, faqSchema } = buildArticleSchemas(article, locale);
   const breadcrumb = buildBreadcrumbSchema([
-    { name: locale === "zh" ? "首页" : "Home", url: `/${locale}` },
+    { name: locale === "zh" ? "首页" : "Home", url: `${localePath(locale, "/")}` },
     {
       name: locale === "zh" ? "资讯攻略" : "Guides & News",
-      url: `/${locale}/guides`,
+      url: `${localePath(locale, "/guides")}`,
     },
     {
       name: article.title[locale],
-      url: `/${locale}/guides/${article.slug}`,
+      url: `${localePath(locale, `/guides/${article.slug}`)}`,
     },
   ]);
 
@@ -94,7 +94,7 @@ export default async function GuideDetailPage({
       <header className="rounded-2xl lg-backdrop-hero p-4 sm:p-6 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-2.5">
           <Link
-            href={`/${locale}/guides`}
+            href={`${localePath(locale, "/guides")}`}
             className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-3 text-xs font-medium text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
@@ -207,7 +207,7 @@ export default async function GuideDetailPage({
             {relatedCards.map((card) => (
               <Link
                 key={card.slug}
-                href={`/${locale}/cards/${card.slug}`}
+                href={`${localePath(locale, `/cards/${card.slug}`)}`}
                 className="flex items-center justify-between rounded-xl border border-zinc-200/80 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900 px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-zinc-800 dark:text-zinc-200 hover:border-emerald-500 dark:hover:border-emerald-400 transition-colors"
               >
                 <div className="min-w-0 truncate">

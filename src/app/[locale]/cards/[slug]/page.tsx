@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 import { CRYPTO_CARDS, getCardBySlug } from "@/data/cards";
 import { getAffiliateLink } from "@/config/affiliates";
-import { isValidLocale, UI_COPY } from "@/lib/i18n";
+import { isValidLocale, UI_COPY, localePath } from "@/lib/i18n";
 import {
   buildBreadcrumbSchema,
   buildCardSchemas,
@@ -73,8 +73,8 @@ export default async function CardDetailPage({
   const peers = CRYPTO_CARDS.filter((c) => c.slug !== card.slug).slice(0, 4);
   const { productSchema, faqSchema, faqs } = buildCardSchemas(card, locale);
   const breadcrumbSchema = buildBreadcrumbSchema([
-    { name: locale === "en" ? "Home" : "首页", url: `/${locale}` },
-    { name: card.name, url: `/${locale}/cards/${card.slug}` },
+    { name: locale === "en" ? "Home" : "首页", url: `${localePath(locale, "/")}` },
+    { name: card.name, url: `${localePath(locale, `/cards/${card.slug}`)}` },
   ]);
 
   return (
@@ -85,7 +85,7 @@ export default async function CardDetailPage({
       <section className="rounded-2xl lg-backdrop-hero p-4 sm:p-6 space-y-5">
         <div>
           <Link
-            href={`/${locale}`}
+            href={`${localePath(locale, "/")}`}
             className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-3 text-xs font-medium text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
@@ -144,7 +144,7 @@ export default async function CardDetailPage({
                 <ArrowUpRight className="h-3.5 w-3.5" />
               </a>
               <Link
-                href={`/${locale}/compare?cards=${card.slug},etherfi-cash`}
+                href={`${localePath(locale, `/compare?cards=${card.slug},etherfi-cash`)}`}
                 className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-3.5 text-xs font-semibold text-zinc-800 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-[background-color,transform] duration-150 active:scale-[0.97]"
               >
                 <GitCompare className="h-3.5 w-3.5" />
@@ -384,7 +384,7 @@ export default async function CardDetailPage({
           {peers.map((peer) => (
             <Link
               key={peer.slug}
-              href={`/${locale}/compare/${card.slug}-vs-${peer.slug}`}
+              href={`${localePath(locale, `/compare/${card.slug}-vs-${peer.slug}`)}`}
               className="flex min-h-[42px] items-center justify-between rounded-xl surface-card-interactive px-3.5 py-2.5 text-xs font-semibold text-zinc-800 dark:text-zinc-200 active:scale-[0.985]"
             >
               <span>

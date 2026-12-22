@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { ArrowRight } from "lucide-react";
 import { CRYPTO_CARDS, POPULAR_COMPARE_PAIRS, getCardBySlug } from "@/data/cards";
-import { isValidLocale, UI_COPY } from "@/lib/i18n";
+import { isValidLocale, UI_COPY, localePath } from "@/lib/i18n";
 import { CompareClient } from "@/components/CompareClient";
 
 export async function generateMetadata({
@@ -18,9 +18,9 @@ export async function generateMetadata({
     title: t.title,
     description: t.subtitle,
     alternates: {
-      canonical: `/${locale}/compare`,
+      canonical: `${localePath(locale, "/compare")}`,
       languages: {
-        en: "/en/compare",
+        en: "/compare",
         zh: "/zh/compare",
       },
     },
@@ -80,7 +80,7 @@ export default async function ComparePage({
             return (
               <Link
                 key={`${a}-vs-${b}`}
-                href={`/${locale}/compare/${a}-vs-${b}`}
+                href={`${localePath(locale, `/compare/${a}-vs-${b}`)}`}
                 className="flex min-h-[42px] items-center justify-between rounded-xl surface-card-interactive px-3.5 py-2.5 text-xs font-semibold text-zinc-800 dark:text-zinc-200 active:scale-[0.985]"
               >
                 <span className="truncate">

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Locale } from "@/types/card";
 import { SITE_CONFIG } from "@/config/site";
-import { UI_COPY } from "@/lib/i18n";
+import { UI_COPY, localePath } from "@/lib/i18n";
 import { SCENARIOS } from "@/data/cards";
 import { BrandLogo } from "@/components/BrandLogo";
 
@@ -17,7 +17,7 @@ export function Footer({ locale }: FooterProps) {
       <div className="mx-auto max-w-6xl px-3.5 py-8 sm:px-6 sm:py-10">
         <div className="grid gap-6 md:grid-cols-4">
           <div className="md:col-span-2">
-            <Link href={`/${locale}`} className="inline-block">
+            <Link href={`${localePath(locale, "/")}`} className="inline-block">
               <BrandLogo size="sm" />
             </Link>
             <p className="mt-2 text-xs text-zinc-600 dark:text-zinc-400 max-w-md leading-relaxed">
@@ -35,7 +35,7 @@ export function Footer({ locale }: FooterProps) {
             <ul className="mt-2.5 space-y-1.5 text-xs text-zinc-600 dark:text-zinc-400">
               <li>
                 <Link
-                  href={`/${locale}`}
+                  href={`${localePath(locale, "/")}`}
                   className="hover:text-zinc-950 dark:hover:text-white"
                 >
                   {t.nav.explore}
@@ -43,7 +43,7 @@ export function Footer({ locale }: FooterProps) {
               </li>
               <li>
                 <Link
-                  href={`/${locale}/tools`}
+                  href={`${localePath(locale, "/tools")}`}
                   className="hover:text-zinc-950 dark:hover:text-white"
                 >
                   {t.nav.tools}
@@ -51,7 +51,7 @@ export function Footer({ locale }: FooterProps) {
               </li>
               <li>
                 <Link
-                  href={`/${locale}/guides`}
+                  href={`${localePath(locale, "/guides")}`}
                   className="hover:text-zinc-950 dark:hover:text-white"
                 >
                   {t.nav.guides}
@@ -59,7 +59,7 @@ export function Footer({ locale }: FooterProps) {
               </li>
               <li>
                 <Link
-                  href={`/${locale}/calculator`}
+                  href={`${localePath(locale, "/calculator")}`}
                   className="hover:text-zinc-950 dark:hover:text-white"
                 >
                   {t.nav.calculator}
@@ -67,7 +67,7 @@ export function Footer({ locale }: FooterProps) {
               </li>
               <li>
                 <Link
-                  href={`/${locale}/compare`}
+                  href={`${localePath(locale, "/compare")}`}
                   className="hover:text-zinc-950 dark:hover:text-white"
                 >
                   {t.nav.compare}
@@ -84,7 +84,7 @@ export function Footer({ locale }: FooterProps) {
               {SCENARIOS.map((s) => (
                 <li key={s.slug}>
                   <Link
-                    href={`/${locale}/scenarios/${s.slug}`}
+                    href={`${localePath(locale, `/scenarios/${s.slug}`)}`}
                     className="hover:text-zinc-950 dark:hover:text-white"
                   >
                     {s.shortLabel[locale]}

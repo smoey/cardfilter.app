@@ -34,6 +34,7 @@ import { GlassInput } from "@/components/liquid-glass/glass-input";
 import { GlassSelect } from "@/components/liquid-glass/glass-select";
 import { RangeSlider } from "@/components/liquid-glass/controls/RangeSlider";
 import { Switch } from "@/components/liquid-glass/controls/Switch";
+import { localePath } from "@/lib/i18n";
 
 interface ToolsWorkbenchClientProps {
   tool: ToolSlug;
@@ -767,7 +768,7 @@ function NoKycCardsTool({
               <div className="flex items-start justify-between gap-2">
                 <div>
                   <Link
-                    href={`/${locale}/cards/${card.slug}`}
+                    href={`${localePath(locale, `/cards/${card.slug}`)}`}
                     className="font-bold text-slate-950 dark:text-white hover:text-emerald-600 dark:hover:text-emerald-400"
                   >
                     {card.name}

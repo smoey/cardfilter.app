@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { CRYPTO_CARDS } from "@/data/cards";
-import { isValidLocale, UI_COPY } from "@/lib/i18n";
+import { isValidLocale, UI_COPY, localePath } from "@/lib/i18n";
 import { CalculatorClient } from "@/components/CalculatorClient";
 
 export async function generateMetadata({
@@ -16,9 +16,9 @@ export async function generateMetadata({
     title: t.title,
     description: t.subtitle,
     alternates: {
-      canonical: `/${locale}/calculator`,
+      canonical: `${localePath(locale, "/calculator")}`,
       languages: {
-        en: "/en/calculator",
+        en: "/calculator",
         zh: "/zh/calculator",
       },
     },

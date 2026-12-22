@@ -21,9 +21,9 @@ export function buildPageMetadata({
   modifiedTime?: string;
 }): Metadata {
   const cleanPath = path === "/" ? "" : path;
-  const canonicalUrl = `${SITE_CONFIG.siteUrl}/${locale}${cleanPath}`;
-  const enUrl = `${SITE_CONFIG.siteUrl}/en${cleanPath}`;
+  const enUrl = cleanPath ? `${SITE_CONFIG.siteUrl}${cleanPath}` : SITE_CONFIG.siteUrl;
   const zhUrl = `${SITE_CONFIG.siteUrl}/zh${cleanPath}`;
+  const canonicalUrl = locale === "zh" ? zhUrl : enUrl;
 
   return {
     title,
@@ -73,14 +73,14 @@ export function buildWebsiteSchema(locale: Locale) {
     "@context": "https://schema.org",
     "@type": "WebSite",
     name: SITE_CONFIG.brandName,
-    url: `${SITE_CONFIG.siteUrl}/${locale}`,
+    url: locale === "zh" ? `${SITE_CONFIG.siteUrl}/zh` : SITE_CONFIG.siteUrl,
     inLanguage: locale === "zh" ? "zh-CN" : "en-US",
     description: SITE_CONFIG.description[locale],
     potentialAction: {
       "@type": "SearchAction",
       target: {
         "@type": "EntryPoint",
-        urlTemplate: `${SITE_CONFIG.siteUrl}/${locale}?q={search_term_string}`,
+        urlTemplate: `${locale === "zh" ? `${SITE_CONFIG.siteUrl}/zh` : SITE_CONFIG.siteUrl}?q={search_term_string}`,
       },
       "query-input": "required name=search_term_string",
     },
@@ -150,7 +150,7 @@ export function buildCardFaqs(card: CryptoCard, locale: Locale) {
 }
 
 export function buildCardSchemas(card: CryptoCard, locale: Locale) {
-  const url = `${SITE_CONFIG.siteUrl}/${locale}/cards/${card.slug}`;
+  const url = `${SITE_CONFIG.siteUrl}${locale === "zh" ? "/zh" : ""}/cards/${card.slug}`;
   const faqs = buildCardFaqs(card, locale);
 
   const productSchema = {
@@ -191,7 +191,7 @@ export function buildFaqSchema(faqs: { q: string; a: string }[]) {
 }
 
 export function buildArticleSchemas(article: GuideArticle, locale: Locale) {
-  const url = `${SITE_CONFIG.siteUrl}/${locale}/guides/${article.slug}`;
+  const url = `${SITE_CONFIG.siteUrl}${locale === "zh" ? "/zh" : ""}/guides/${article.slug}`;
   const articleSchema = {
     "@context": "https://schema.org",
     "@type": "Article",

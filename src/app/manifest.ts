@@ -6,7 +6,7 @@ export default function manifest(): MetadataRoute.Manifest {
     name: `${SITE_CONFIG.brandName} — Global Crypto Card Intelligence`,
     short_name: SITE_CONFIG.brandName,
     description: SITE_CONFIG.description.en,
-    start_url: "/zh",
+    start_url: "/",
     display: "standalone",
     background_color: "#09090b",
     theme_color: "#09090b",

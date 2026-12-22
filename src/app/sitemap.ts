@@ -18,13 +18,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     const clean = path === "/" ? "" : path;
     for (const locale of SITE_CONFIG.locales) {
       entries.push({
-        url: `${base}/${locale}${clean}`,
+        url: locale === "zh" ? `${base}/zh${clean}` : `${base}${clean || "/"}`,
         lastModified,
         changeFrequency,
         priority,
         alternates: {
           languages: {
-            en: `${base}/en${clean}`,
+            en: `${base}${clean || "/"}`,
             zh: `${base}/zh${clean}`,
           },
         },

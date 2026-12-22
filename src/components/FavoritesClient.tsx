@@ -13,7 +13,7 @@ import {
   Trash2,
 } from "lucide-react";
 import type { CryptoCard, Locale } from "@/types/card";
-import { UI_COPY } from "@/lib/i18n";
+import { UI_COPY, localePath } from "@/lib/i18n";
 import { getAffiliateLink } from "@/config/affiliates";
 import { useFavorites } from "@/hooks/useFavorites";
 import { CardVisual } from "./CardVisual";
@@ -58,17 +58,17 @@ export function FavoritesClient({ allCards, locale }: FavoritesClientProps) {
   const handleCompareSaved = () => {
     const slugs = savedCards.slice(0, 4).map((c) => c.slug);
     if (slugs.length === 2) {
-      router.push(`/${locale}/compare/${slugs[0]}-vs-${slugs[1]}`);
+      router.push(`${localePath(locale, `/compare/${slugs[0]}-vs-${slugs[1]}`)}`);
       return;
     }
-    router.push(`/${locale}/compare?cards=${slugs.join(",")}`);
+    router.push(`${localePath(locale, `/compare?cards=${slugs.join(",")}`)}`);
   };
 
   const handleShareList = async () => {
     if (savedCards.length === 0) return;
-    const url = `${window.location.origin}/${locale}/favorites?saved=${savedCards
+    const url = `${window.location.origin}${localePath(locale, `/favorites?saved=${savedCards
       .map((c) => c.slug)
-      .join(",")}`;
+      .join(",")}`)}`;
     try {
       await navigator.clipboard.writeText(url);
       setCopied(true);
@@ -91,7 +91,7 @@ export function FavoritesClient({ allCards, locale }: FavoritesClientProps) {
         ? `已导入 ${sharedSlugs.length} 张共享收藏卡片`
         : `Imported ${sharedSlugs.length} shared cards`
     );
-    router.replace(`/${locale}/favorites`);
+    router.replace(`${localePath(locale, "/favorites")}`);
   };
 
   return (
@@ -200,7 +200,7 @@ export function FavoritesClient({ allCards, locale }: FavoritesClientProps) {
                 className="group flex min-w-0 flex-col rounded-2xl p-3.5 sm:p-4 surface-card-interactive"
               >
                 <Link
-                  href={`/${locale}/cards/${card.slug}`}
+                  href={`${localePath(locale, `/cards/${card.slug}`)}`}
                   className="block w-full min-w-0 transition-transform duration-200 ease-[cubic-bezier(0.2,0,0,1)] group-hover:-translate-y-0.5 active:scale-[0.985]"
                 >
                   <CardVisual card={card} />
@@ -223,7 +223,7 @@ export function FavoritesClient({ allCards, locale }: FavoritesClientProps) {
 
                 <div className="mt-2 min-w-0">
                   <Link
-                    href={`/${locale}/cards/${card.slug}`}
+                    href={`${localePath(locale, `/cards/${card.slug}`)}`}
                     className="block truncate text-[15px] font-bold text-zinc-950 dark:text-zinc-50 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
                   >
                     {card.name}
@@ -254,7 +254,7 @@ export function FavoritesClient({ allCards, locale }: FavoritesClientProps) {
 
                 <div className="mt-auto pt-3 flex items-center gap-1.5">
                   <Link
-                    href={`/${locale}/cards/${card.slug}`}
+                    href={`${localePath(locale, `/cards/${card.slug}`)}`}
                     className="inline-flex h-8 flex-1 items-center justify-center rounded-lg border border-zinc-200 dark:border-zinc-800 px-2.5 text-xs font-medium text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
                   >
                     {t.card.details}
@@ -291,7 +291,7 @@ export function FavoritesClient({ allCards, locale }: FavoritesClientProps) {
           </p>
           <div className="pt-2">
             <Link
-              href={`/${locale}`}
+              href={`${localePath(locale, "/")}`}
               className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-zinc-950 dark:bg-zinc-100 px-4 text-xs font-semibold text-white dark:text-zinc-950 hover:bg-zinc-800 dark:hover:bg-zinc-200 transition-colors"
             >
               <ArrowLeft className="h-3.5 w-3.5" />

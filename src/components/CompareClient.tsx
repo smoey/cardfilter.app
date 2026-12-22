@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight, Plus, X } from "lucide-react";
 import type { CryptoCard, Locale } from "@/types/card";
-import { UI_COPY } from "@/lib/i18n";
+import { UI_COPY, localePath } from "@/lib/i18n";
 import { getAffiliateLink } from "@/config/affiliates";
 import { CardVisual } from "./CardVisual";
 import { CnEligibilityBadge, MerchantStatusBadge } from "./StatusPill";
@@ -138,12 +138,12 @@ export function CompareClient({
                   return (
                     <th key={card.slug} className="p-4 align-top">
                       <div className="max-w-[210px] space-y-3">
-                        <Link href={`/${locale}/cards/${card.slug}`}>
+                        <Link href={`${localePath(locale, `/cards/${card.slug}`)}`}>
                           <CardVisual card={card} compact />
                         </Link>
                         <div>
                           <Link
-                            href={`/${locale}/cards/${card.slug}`}
+                            href={`${localePath(locale, `/cards/${card.slug}`)}`}
                             className="text-sm font-bold text-slate-950 dark:text-white hover:text-indigo-600 dark:hover:text-indigo-400"
                           >
                             {card.name}

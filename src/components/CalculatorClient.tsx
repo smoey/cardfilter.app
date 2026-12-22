@@ -5,7 +5,7 @@ import Link from "next/link";
 import { AlertCircle, ArrowUpRight, Sparkles, TrendingUp } from "lucide-react";
 import type { CryptoCard, Locale } from "@/types/card";
 import { rankCardsByNetReturn } from "@/lib/calculator";
-import { UI_COPY } from "@/lib/i18n";
+import { UI_COPY, localePath } from "@/lib/i18n";
 import { getAffiliateLink } from "@/config/affiliates";
 import {
   GlassButton,
@@ -211,7 +211,7 @@ export function CalculatorClient({ cards, locale }: CalculatorClientProps) {
                   />
                   <div className="min-w-0">
                     <Link
-                      href={`/${locale}/cards/${row.card.slug}`}
+                      href={`${localePath(locale, `/cards/${row.card.slug}`)}`}
                       className="block truncate text-sm font-bold text-slate-950 dark:text-white"
                     >
                       {row.card.name}
@@ -291,7 +291,7 @@ export function CalculatorClient({ cards, locale }: CalculatorClientProps) {
 
               <div className="flex items-center justify-between gap-2 pt-0.5">
                 <GlassButton asChild size="sm" material="clear" className="flex-1">
-                  <Link href={`/${locale}/cards/${row.card.slug}`}>
+                  <Link href={`${localePath(locale, `/cards/${row.card.slug}`)}`}>
                     {cardT.details}
                   </Link>
                 </GlassButton>
@@ -359,7 +359,7 @@ export function CalculatorClient({ cards, locale }: CalculatorClientProps) {
                         />
                         <div>
                           <Link
-                            href={`/${locale}/cards/${row.card.slug}`}
+                            href={`${localePath(locale, `/cards/${row.card.slug}`)}`}
                             className="font-bold text-slate-950 dark:text-white hover:text-indigo-600 dark:hover:text-indigo-400"
                           >
                             {row.card.name}

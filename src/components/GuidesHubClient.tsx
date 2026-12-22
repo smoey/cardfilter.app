@@ -2,6 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
+import { localePath } from "@/lib/i18n";
 import { ArrowRight, BookOpen, Clock, Search, X } from "lucide-react";
 import type { Locale } from "@/types/card";
 import {
@@ -106,7 +107,7 @@ export function GuidesHubClient({ articles, locale }: GuidesHubClientProps) {
         {filtered.map((article) => (
           <Link
             key={article.slug}
-            href={`/${locale}/guides/${article.slug}`}
+            href={`${localePath(locale, `/guides/${article.slug}`)}`}
             className="group flex min-w-0 flex-col rounded-2xl surface-card-interactive p-4 active:scale-[0.985]"
           >
             <div className="flex items-center justify-between gap-2 text-[11px]">

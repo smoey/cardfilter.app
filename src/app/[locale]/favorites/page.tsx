@@ -2,7 +2,7 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { CRYPTO_CARDS } from "@/data/cards";
-import { isValidLocale } from "@/lib/i18n";
+import { isValidLocale, localePath } from "@/lib/i18n";
 import { buildBreadcrumbSchema, buildPageMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
 import { FavoritesClient } from "@/components/FavoritesClient";
@@ -41,10 +41,10 @@ export default async function FavoritesPage({
   if (!isValidLocale(locale)) notFound();
 
   const breadcrumbSchema = buildBreadcrumbSchema([
-    { name: locale === "en" ? "Home" : "首页", url: `/${locale}` },
+    { name: locale === "en" ? "Home" : "首页", url: `${localePath(locale, "/")}` },
     {
       name: locale === "en" ? "Favorites" : "我的收藏",
-      url: `/${locale}/favorites`,
+      url: `${localePath(locale, "/favorites")}`,
     },
   ]);
 

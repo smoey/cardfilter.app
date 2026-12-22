@@ -16,7 +16,7 @@ import {
 } from "lucide-react";
 import type { CryptoCard, CustodyType, Locale, ScenarioSlug } from "@/types/card";
 import { SCENARIOS } from "@/data/cards";
-import { UI_COPY } from "@/lib/i18n";
+import { UI_COPY, localePath } from "@/lib/i18n";
 import { getAffiliateLink } from "@/config/affiliates";
 import { useFavorites } from "@/hooks/useFavorites";
 import { CardVisual } from "./CardVisual";
@@ -178,11 +178,11 @@ export function CardWallClient({
   const handleGoCompare = () => {
     if (selectedSlugs.length === 2) {
       router.push(
-        `/${locale}/compare/${selectedSlugs[0]}-vs-${selectedSlugs[1]}`
+        `${localePath(locale, `/compare/${selectedSlugs[0]}-vs-${selectedSlugs[1]}`)}`
       );
       return;
     }
-    router.push(`/${locale}/compare?cards=${selectedSlugs.join(",")}`);
+    router.push(`${localePath(locale, `/compare?cards=${selectedSlugs.join(",")}`)}`);
   };
 
   const hasActiveFilter =
@@ -405,7 +405,7 @@ export function CardWallClient({
             >
               {/* Visual Card Artwork (concentric 12px radius inside 16px card) */}
               <Link
-                href={`/${locale}/cards/${card.slug}`}
+                href={`${localePath(locale, `/cards/${card.slug}`)}`}
                 className="block w-full min-w-0 transition-transform duration-200 ease-[cubic-bezier(0.2,0,0,1)] group-hover:-translate-y-0.5 active:scale-[0.985]"
               >
                 <CardVisual card={card} />
@@ -437,7 +437,7 @@ export function CardWallClient({
               <div className="mt-2.5 min-w-0">
                 <div className="flex items-baseline justify-between gap-2 min-w-0">
                   <Link
-                    href={`/${locale}/cards/${card.slug}`}
+                    href={`${localePath(locale, `/cards/${card.slug}`)}`}
                     className="truncate text-[15px] font-bold text-zinc-950 dark:text-zinc-50 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
                   >
                     {card.name}
@@ -548,7 +548,7 @@ export function CardWallClient({
                 </button>
 
                 <Link
-                  href={`/${locale}/cards/${card.slug}`}
+                  href={`${localePath(locale, `/cards/${card.slug}`)}`}
                   className="inline-flex h-8 items-center justify-center rounded-lg border border-zinc-200 dark:border-zinc-800 px-2.5 text-xs font-medium text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-[background-color,transform] duration-150 active:scale-[0.97] shrink-0"
                 >
                   {t.card.details}

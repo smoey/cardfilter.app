@@ -4,6 +4,19 @@ export function isValidLocale(value: string): value is Locale {
   return value === "en" || value === "zh";
 }
 
+/** Public path for a route in a locale: English has no prefix, Chinese lives under /zh. */
+export function localePath(locale: Locale, path: string): string {
+  const clean = !path || path === "/" ? "" : path.startsWith("/") ? path : `/${path}`;
+  return locale === "zh" ? `/zh${clean}` : clean || "/";
+}
+
+/** Remove the /zh or internal /en runtime prefix to get the unprefixed English path. */
+export function stripLocale(pathname: string): string {
+  if (pathname === "/zh" || pathname === "/en") return "/";
+  if (pathname.startsWith("/zh/") || pathname.startsWith("/en/")) return pathname.slice(3) || "/";
+  return pathname || "/";
+}
+
 export const UI_COPY = {
   en: {
     nav: {

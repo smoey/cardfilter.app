@@ -1,4 +1,5 @@
 import type { Locale } from "@/types/card";
+import { localePath } from "@/lib/i18n";
 
 export type ToolSlug =
   | "spend-friction"
@@ -36,7 +37,7 @@ export const TOOLS_CATALOG: ToolMeta[] = [
   {
     id: "spend-friction",
     slug: "spend-friction",
-    href: (l) => `/${l}/tools/spend-friction`,
+    href: (l) => localePath(l, "/tools/spend-friction"),
     icon: "calculator",
     title: { en: "Spend Friction Calc", zh: "消费磨损计算" },
     description: {
@@ -49,7 +50,7 @@ export const TOOLS_CATALOG: ToolMeta[] = [
   {
     id: "net-cashback",
     slug: "net-cashback",
-    href: (l) => `/${l}/tools/net-cashback`,
+    href: (l) => localePath(l, "/tools/net-cashback"),
     icon: "coins",
     title: { en: "Net Cashback Calc", zh: "净返现计算" },
     description: {
@@ -62,7 +63,7 @@ export const TOOLS_CATALOG: ToolMeta[] = [
   {
     id: "deposit-calc",
     slug: "deposit-calc",
-    href: (l) => `/${l}/tools/deposit-calc`,
+    href: (l) => localePath(l, "/tools/deposit-calc"),
     icon: "wallet",
     title: { en: "Deposit & Arrival Calc", zh: "入金到账计算" },
     description: {
@@ -75,7 +76,7 @@ export const TOOLS_CATALOG: ToolMeta[] = [
   {
     id: "breakeven",
     slug: "breakeven",
-    href: (l) => `/${l}/tools/breakeven`,
+    href: (l) => localePath(l, "/tools/breakeven"),
     icon: "trending",
     title: { en: "Fee Break-Even Calc", zh: "年费回本计算" },
     description: {
@@ -88,7 +89,7 @@ export const TOOLS_CATALOG: ToolMeta[] = [
   {
     id: "bin-lookup",
     slug: "bin-lookup",
-    href: (l) => `/${l}/tools/bin-lookup`,
+    href: (l) => localePath(l, "/tools/bin-lookup"),
     icon: "card",
     title: { en: "Card BIN Lookup", zh: "卡 BIN 查询" },
     description: {
@@ -100,7 +101,7 @@ export const TOOLS_CATALOG: ToolMeta[] = [
   },
   {
     id: "compare",
-    href: (l) => `/${l}/compare`,
+    href: (l) => localePath(l, "/compare"),
     icon: "compare",
     title: { en: "Card Compare", zh: "U 卡对比" },
     description: {
@@ -113,7 +114,7 @@ export const TOOLS_CATALOG: ToolMeta[] = [
   {
     id: "no-kyc",
     slug: "no-kyc",
-    href: (l) => `/${l}/tools/no-kyc`,
+    href: (l) => localePath(l, "/tools/no-kyc"),
     icon: "shield",
     title: { en: "Low / No-KYC Finder", zh: "无需 KYC 卡" },
     description: {
@@ -126,7 +127,7 @@ export const TOOLS_CATALOG: ToolMeta[] = [
   {
     id: "poa-guide",
     slug: "poa-guide",
-    href: (l) => `/${l}/tools/poa-guide`,
+    href: (l) => localePath(l, "/tools/poa-guide"),
     icon: "file",
     title: { en: "Proof of Address Guide", zh: "地址证明" },
     description: {
@@ -139,7 +140,7 @@ export const TOOLS_CATALOG: ToolMeta[] = [
   {
     id: "overseas-sim",
     slug: "overseas-sim",
-    href: (l) => `/${l}/tools/overseas-sim`,
+    href: (l) => localePath(l, "/tools/overseas-sim"),
     icon: "send",
     title: { en: "Overseas SIM / eSIM", zh: "境外手机卡" },
     description: {
@@ -152,7 +153,7 @@ export const TOOLS_CATALOG: ToolMeta[] = [
   {
     id: "sms-verify",
     slug: "sms-verify",
-    href: (l) => `/${l}/tools/sms-verify`,
+    href: (l) => localePath(l, "/tools/sms-verify"),
     icon: "message",
     title: { en: "SMS & OTP Guide", zh: "接码平台" },
     description: {

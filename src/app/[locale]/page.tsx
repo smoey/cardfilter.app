@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { ArrowRight, ArrowUpRight, Calculator, Clock, GitCompare } from "lucide-react";
 import { CRYPTO_CARDS, POPULAR_COMPARE_PAIRS, getCardBySlug } from "@/data/cards";
 import { GUIDE_ARTICLES, GUIDE_CATEGORIES } from "@/data/guides";
-import { isValidLocale, UI_COPY } from "@/lib/i18n";
+import { isValidLocale, UI_COPY, localePath } from "@/lib/i18n";
 import { CardWallClient } from "@/components/CardWallClient";
 import { ToolsGrid } from "@/components/ToolsGrid";
 
@@ -46,14 +46,14 @@ export default async function HomePage({
 
           <div className="flex flex-wrap items-center gap-2 shrink-0">
             <Link
-              href={`/${locale}/calculator`}
+              href={`${localePath(locale, "/calculator")}`}
               className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-zinc-950 dark:bg-zinc-100 px-3.5 text-xs font-semibold text-white dark:text-zinc-950 hover:bg-zinc-800 dark:hover:bg-zinc-200 transition-[background-color,transform] duration-150 active:scale-[0.97]"
             >
               <Calculator className="h-3.5 w-3.5" />
               <span>{t.hero.ctaCalculator}</span>
             </Link>
             <Link
-              href={`/${locale}/compare`}
+              href={`${localePath(locale, "/compare")}`}
               className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-3.5 text-xs font-semibold text-zinc-800 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-[background-color,transform] duration-150 active:scale-[0.97]"
             >
               <GitCompare className="h-3.5 w-3.5" />
@@ -108,7 +108,7 @@ export default async function HomePage({
               : "卡资讯与开卡攻略"}
           </h2>
           <Link
-            href={`/${locale}/guides`}
+            href={`${localePath(locale, "/guides")}`}
             className="shrink-0 inline-flex items-center gap-1 text-xs font-medium text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white transition-colors"
           >
             <span>{locale === "en" ? "All Guides" : "全部攻略"}</span>
@@ -125,7 +125,7 @@ export default async function HomePage({
             return (
               <Link
                 key={article.slug}
-                href={`/${locale}/guides/${article.slug}`}
+                href={`${localePath(locale, `/guides/${article.slug}`)}`}
                 className="group flex min-w-0 flex-col justify-between rounded-xl surface-card-interactive p-4 active:scale-[0.985]"
               >
                 <div className="space-y-2">
@@ -165,7 +165,7 @@ export default async function HomePage({
             {t.comparePage.popularPairs}
           </h2>
           <Link
-            href={`/${locale}/compare`}
+            href={`${localePath(locale, "/compare")}`}
             className="shrink-0 inline-flex items-center gap-1 text-xs font-medium text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white transition-colors"
           >
             <span>{locale === "en" ? "Custom Compare" : "自定义对比"}</span>
@@ -181,7 +181,7 @@ export default async function HomePage({
             return (
               <Link
                 key={`${slugA}-vs-${slugB}`}
-                href={`/${locale}/compare/${slugA}-vs-${slugB}`}
+                href={`${localePath(locale, `/compare/${slugA}-vs-${slugB}`)}`}
                 className="flex min-h-[42px] items-center justify-between rounded-xl surface-card-interactive px-3.5 py-2.5 text-xs font-semibold text-zinc-800 dark:text-zinc-200 active:scale-[0.985]"
               >
                 <span className="truncate">

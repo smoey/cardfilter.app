@@ -1,7 +1,7 @@
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { GUIDE_ARTICLES } from "@/data/guides";
-import { isValidLocale } from "@/lib/i18n";
+import { isValidLocale, localePath } from "@/lib/i18n";
 import { buildBreadcrumbSchema, buildPageMetadata } from "@/lib/seo";
 import { GuidesHubClient } from "@/components/GuidesHubClient";
 import { JsonLd } from "@/components/JsonLd";
@@ -36,10 +36,10 @@ export default async function GuidesPage({
   if (!isValidLocale(locale)) notFound();
 
   const breadcrumb = buildBreadcrumbSchema([
-    { name: locale === "zh" ? "首页" : "Home", url: `/${locale}` },
+    { name: locale === "zh" ? "首页" : "Home", url: `${localePath(locale, "/")}` },
     {
       name: locale === "zh" ? "资讯攻略" : "Guides & News",
-      url: `/${locale}/guides`,
+      url: `${localePath(locale, "/guides")}`,
     },
   ]);
 

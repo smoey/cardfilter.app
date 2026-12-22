@@ -4,7 +4,7 @@ import type { Metadata } from "next";
 import { ArrowLeft } from "lucide-react";
 import { CRYPTO_CARDS } from "@/data/cards";
 import { TOOLS_CATALOG, type ToolSlug } from "@/data/tools";
-import { isValidLocale } from "@/lib/i18n";
+import { isValidLocale, localePath } from "@/lib/i18n";
 import { buildBreadcrumbSchema, buildPageMetadata, buildToolSchema } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
 import { ToolsWorkbenchClient } from "@/components/ToolsWorkbenchClient";
@@ -53,13 +53,13 @@ export default async function ToolDetailPage({
   const toolSchema = buildToolSchema({
     name: meta.title[locale],
     description: meta.description[locale],
-    url: `/${locale}/tools/${tool}`,
+    url: `${localePath(locale, `/tools/${tool}`)}`,
     locale,
   });
   const breadcrumbSchema = buildBreadcrumbSchema([
-    { name: locale === "en" ? "Home" : "首页", url: `/${locale}` },
-    { name: locale === "en" ? "Tools" : "实用工具", url: `/${locale}/tools` },
-    { name: meta.title[locale], url: `/${locale}/tools/${tool}` },
+    { name: locale === "en" ? "Home" : "首页", url: `${localePath(locale, "/")}` },
+    { name: locale === "en" ? "Tools" : "实用工具", url: `${localePath(locale, "/tools")}` },
+    { name: meta.title[locale], url: `${localePath(locale, `/tools/${tool}`)}` },
   ]);
 
   return (
@@ -68,7 +68,7 @@ export default async function ToolDetailPage({
       <section className="rounded-2xl lg-backdrop-hero p-4 sm:p-6 space-y-3">
         <div className="flex flex-wrap items-center gap-2.5">
           <Link
-            href={`/${locale}/tools`}
+            href={`${localePath(locale, "/tools")}`}
             className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-3 text-xs font-medium text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
           >
             <ArrowLeft className="h-3.5 w-3.5" />
