@@ -64,6 +64,8 @@ export interface CryptoCard {
   replacementSlugs?: string[];
   monthlyVolumeUsd: number | null;
   visual: {
+    /** Optional explicit official card-face image path (auto-mapped from public/cards/<slug>.webp when omitted) */
+    imageUrl?: string;
     /** Explicit CSS background gradient so it never gets purged by Tailwind */
     bgStyle: string;
     accent: string;

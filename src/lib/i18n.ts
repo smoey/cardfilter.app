@@ -142,7 +142,7 @@ export const UI_COPY = {
     },
     footer: {
       disclaimer:
-        "Informational & comparison resource only. Card fees, FX spreads, regional availability, and KYC policies change frequently—always verify final terms with the issuer before depositing funds.",
+        "Informational & comparison resource only. Card fees, FX spreads, regional availability, and KYC policies change frequently—always verify final terms with the issuer before depositing funds. All card designs, logos, and trademarks belong to their respective issuers.",
       links: "Quick Links",
       scenarios: "Use-Case Guides",
     },
@@ -271,7 +271,7 @@ export const UI_COPY = {
     },
     footer: {
       disclaimer:
-        "本站仅作公开信息整理与费率测算参考，不构成金融或投资建议。各发卡方费率、换汇点差与地区 KYC 政策变动频繁，入金前请以发卡方最新条款为准。",
+        "本站仅作公开信息整理与费率测算参考，不构成金融或投资建议。各发卡方费率、换汇点差与地区 KYC 政策变动频繁，入金前请以发卡方最新条款为准。各卡片卡面设计、标志及商标归原发卡机构所有。",
       links: "快捷导航",
       scenarios: "按场景选卡",
     },

@@ -1,9 +1,13 @@
+"use client";
+
+import { useState } from "react";
 import type { CryptoCard } from "@/types/card";
+import { getCardArtworkUrl } from "@/data/card-artworks";
 
 interface CardVisualProps {
   card: Pick<
     CryptoCard,
-    "visual" | "network" | "name" | "issuer" | "cardType" | "custody"
+    "slug" | "issuerId" | "visual" | "network" | "name" | "issuer" | "cardType" | "custody"
   >;
   compact?: boolean;
 }
@@ -134,11 +138,42 @@ function EmvChip({
 }
 
 export function CardVisual({ card, compact = false }: CardVisualProps) {
-  const { visual, network, name, issuer, cardType } = card;
+  const { visual, network, name, issuer, cardType, slug, issuerId } = card;
+  const [imgFailed, setImgFailed] = useState(false);
+
+  const artworkUrl = getCardArtworkUrl(slug, issuerId, visual.imageUrl);
+
+  // Official real card artwork (with automatic fallback to synthetic card if missing or failed)
+  if (artworkUrl && !imgFailed) {
+    return (
+      <div
+        className={`group/cardart relative w-full aspect-[1.586/1] overflow-hidden shadow-md artwork-outline select-none bg-zinc-900 ${
+          compact ? "rounded-xl" : "rounded-[14px]"
+        }`}
+      >
+        <img
+          src={artworkUrl}
+          alt={`${name} — ${issuer} ${network} card`}
+          loading="lazy"
+          decoding="async"
+          onError={() => setImgFailed(true)}
+          className="h-full w-full object-cover transition-transform duration-300 group-hover/cardart:scale-[1.015]"
+        />
+        {/* Subtle physical card bevel & specular sheen */}
+        <div
+          className="pointer-events-none absolute inset-0 rounded-[inherit] ring-1 ring-inset ring-white/15 dark:ring-white/12"
+          style={{
+            background:
+              "linear-gradient(135deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.0) 38%, rgba(0,0,0,0.08) 100%)",
+          }}
+        />
+      </div>
+    );
+  }
+
   const isLightText = visual.textTone !== "dark";
   const last4 = visual.last4 || "4829";
-  const monogram =
-    visual.monogram || issuer.slice(0, 2).toUpperCase();
+  const monogram = visual.monogram || issuer.slice(0, 2).toUpperCase();
 
   return (
     <div
@@ -251,7 +286,9 @@ export function CardVisual({ card, compact = false }: CardVisualProps) {
               }`}
             >
               <span>VALID THRU 12/29</span>
-              <span>{card.custody === "self-custody" ? "ON-CHAIN" : "GLOBAL"}</span>
+              <span>
+                {card.custody === "self-custody" ? "ON-CHAIN" : "GLOBAL"}
+              </span>
             </div>
           )}
         </div>

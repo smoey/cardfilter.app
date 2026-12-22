@@ -4,9 +4,12 @@
   "private": true,
   "scripts": {
     "dev": "next dev --turbopack",
+    "prebuild": "node scripts/sync-card-artworks.mjs",
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
+    "cards:sync-art": "node scripts/sync-card-artworks.mjs",
+    "cards:import-art": "node scripts/import-card-artwork.mjs",
     "cards:audit": "node scripts/card-monitor.mjs",
     "cards:check-links": "node scripts/card-monitor.mjs --check-links"
   },
