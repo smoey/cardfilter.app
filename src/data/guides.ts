@@ -506,6 +506,229 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
       },
     ],
   },
+  {
+    slug: "crypto-card-year-end-2026-gnosis-etherfi-plasma-update",
+    category: "market-news",
+    publishedAt: "2026-12-23",
+    updatedAt: "2026-12-23",
+    readMinutes: 9,
+    title: {
+      en: "Year-End Crypto Card Shake-Up: Gnosis Pay Consumer Card Closes, ether.fi Cuts Core Cashback, Plasma One Reprices Tiers",
+      zh: "2026 年末 U 卡洗牌：Gnosis Pay 消费卡关停、ether.fi 下调 Core 返现、Plasma One 会员重新定价",
+    },
+    description: {
+      en: "Verified 23 Dec 2026 against issuer pages: Gnosis Pay stopped consumer cards on 20 Dec, ether.fi moves Core from flat 3% to 2% outside select categories in Jan/Feb 2027, and Plasma One now charges $600/$2,500 a year for Premium/Platinum. What holders should do, and what the fee pages still do not agree on.",
+      zh: "2026-12-23 按发卡方官方页核实：Gnosis Pay 消费卡已于 12 月 20 日停服，ether.fi Core 将在 2027 年 1/2 月从全类目 3% 降为非特定类目 2%，Plasma One Premium/Platinum 定价 600/2,500 美元年费。持卡人该做什么、哪些费率口径仍对不上，一篇说清。",
+    },
+    tldr: {
+      en: "Three year-end signals point the same way: free 3% cashback and consumer cards run at a loss are being repriced. Gnosis Pay funds remain withdrawable with no deadline; ether.fi Core users lose about $20/month at $2,000 of ordinary USD spend; Plasma One paid tiers only pay off with heavy non-USD spend. Mainland-China eligibility remains product-specific — RedotPay, for example, still lists mainland China as unsupported.",
+      zh: "三条年末信号指向同一件事：免费 3% 返现和亏本跑量的消费卡正在重新定价。Gnosis Pay 资金仍可无期限提取；ether.fi Core 每月刷 2,000 美元普通消费约少拿 20 美元返现；Plasma One 付费档只对非美元高消费用户划算。中国大陆身份能否开卡仍逐产品而定——例如 RedotPay 官方仍将中国大陆列为不支持地区。",
+    },
+    relatedCards: [
+      "gnosis-pay",
+      "etherfi-cash",
+      "plasma-one",
+      "redotpay",
+    ],
+    sections: [
+      {
+        heading: {
+          en: "1. Gnosis Pay consumer card has closed: funds remain, the card does not",
+          zh: "一、Gnosis Pay 消费卡已停服：钱还在，卡没了",
+        },
+        paragraphs: {
+          en: [
+            "Gnosis Pay's formal notice of 21 September 2026 stated that its physical and virtual consumer cards, and the web app except withdrawals, would stop at 23:59 UTC on 20 December 2026, as the company ends consumer services to focus on enterprise card programmes. As of our verification date, 23 December 2026, that moment has passed: payments and ATM withdrawals are declined, and subscriptions or recurring charges on the card will fail. The issuer cannot move those charges to another card; each merchant needs new payment details from you.",
+            "The balance structure is the mitigating factor. Funds sit in a Safe smart-contract account controlled by the cardholder, and Gnosis Pay states the Safe and its assets are unaffected, with the withdrawal page kept open and no deadline. General cardholder support runs to 18 June 2027, and refund, dispute and chargeback support to 12 June 2028. That is the core value of self-custody in a shutdown: the platform closes the payment rail, not your access to the assets. With custodial prepaid cards, by contrast, users typically wait for the platform's withdrawal window and processing queue.",
+            "Three actions for holders: list every subscription on the card and move each one, so AI tools and cloud services are not suspended for failed billing; withdraw through the official page or any Safe-compatible wallet, never via unsolicited links, and never share a seed phrase — Gnosis Pay warns it will never ask for one, a private key or a full card number; keep transaction records plus the card's last four digits and expiry for later refunds or disputes. Anyone moving to a similar self-custodial card should re-check its issuer, supported regions and current fees rather than assuming partner-app terms match the old card.",
+          ],
+          zh: [
+            "Gnosis Pay 在 2026 年 9 月 21 日向全体持卡人发出的正式通知中写明：实体与虚拟消费卡、以及 Web App（提款功能除外）于 2026 年 12 月 20 日 23:59 UTC 停止工作，原因是公司结束面向消费者的服务、全面转向企业卡项目。截至本文核实日 2026 年 12 月 23 日，该时间点已经过去，停服后所有支付与 ATM 取现都会被拒绝，绑在卡上的订阅和自动扣款也会失败，发卡方无法替用户把扣款迁移到另一张卡，必须逐个商户更换支付方式。",
+            "好消息是资金结构。Gnosis Pay 的余额放在用户自己控制的 Safe 智能合约账户里，官方明确表示 Safe 与其中资产不受停服影响，提款页长期保留且不设期限。一般持卡人客服保留到 2027 年 6 月 18 日，退款、争议与拒付支持保留到 2028 年 6 月 12 日。这正是自托管卡在停服场景下的核心价值：平台关的是支付通道，不是你的资产入口。对比之下，托管型预付卡停服时，用户往往只能等平台开放提款窗口并受其处理进度约束。",
+            "持卡人现在该做的三件事：第一，列出所有绑卡订阅并逐一换卡，避免 AI 订阅、云服务等因扣款失败被暂停；第二，通过官方提款页或任何兼容 Safe 的钱包把资产转出，不要点陌生链接、不要向任何人提供助记词，官方已提醒不会索要助记词、私钥或完整卡号；第三，保留交易记录截图与卡号后四位、到期日，以便后续退款或争议举证。若想继续用同类自托管卡，应重新核对目标产品的发卡行、支持地区与当前费率，不要假设合作 App 的条款与原卡相同。",
+          ],
+        },
+        bullets: {
+          en: [
+            "Closure: 23:59 UTC, 20 Dec 2026 (official formal notice)",
+            "Safe assets: unaffected, no withdrawal deadline",
+            "Support to 18 Jun 2027; refunds/disputes to 12 Jun 2028",
+          ],
+          zh: [
+            "停服时间：2026-12-20 23:59 UTC（官方正式通知）",
+            "Safe 资产：不受影响，提款无期限",
+            "客服至 2027-06-18；退款/争议至 2028-06-12",
+          ],
+        },
+      },
+      {
+        heading: {
+          en: "2. ether.fi Core cashback cut: 3% is no longer flat",
+          zh: "二、ether.fi Core 返现下调：3% 不再是全类目",
+        },
+        paragraphs: {
+          en: [
+            "ether.fi's help centre, updated 9 December 2026 and consistently reported by several industry outlets (cross-checked here on 23 December 2026), changes the deal: from 8 January 2027, new Core members keep 3% on the first $2,000 of monthly spending for 30 days, after which only select categories earn 3% and everything else earns 2%. Existing Core members move to the new rates on 8 February 2027. Select categories may include travel (airlines, hotels, car rentals, cruises, airports), health and wellness, taxes and utilities, and luxury jewellery and watches — determined by merchant category code, not the merchant's name.",
+            "The arithmetic: $2,000 a month of ordinary spend drops from $60 to $40 of cashback, $20 a month or $240 a year less. Paid tiers are trimmed too: Luxe's euro/Swiss-franc 3% band narrows from the first $3,000 equivalent to $2,500, Pinnacle's from $16,000 to $12,000, with the 1% ceilings lowered in step; VIP is unchanged. A quieter change matters for euro spenders: from 8 January 2027, euro purchases funded with assets other than EURC or Liquid EUR, such as USDC, convert at the card network's exchange rate or better, ending the previous no-markup euro-stablecoin conversion. Keeping EURC or Liquid EUR first in the app's spend priority avoids that conversion.",
+            "Payout mechanics stay the same: cashback is paid in ETHFI, locked for seven days after a purchase clears, so a headline 2% or 3% is not dollar cash and its realised value moves with the ETHFI price. Core users should look at how much of their spending falls in select categories before concentrating everyday spend on this card; if the bulk is ordinary categories such as USD SaaS subscriptions, re-run the comparison against other cards at 2%, net of conversion and FX costs. Never spend extra just to fill a cashback band — cashback is a discount, not income.",
+          ],
+          zh: [
+            "ether.fi 帮助中心 2026 年 12 月 9 日更新的返现规则（多家行业媒体一致转述，本文于 2026 年 12 月 23 日交叉核对）显示：2027 年 1 月 8 日起，新 Core 会员前 30 天仍享每月首 2,000 美元消费 3% 返现，之后只有特定类目维持 3%，其他消费降为 2%；现有 Core 会员则在 2027 年 2 月 8 日切换到新费率。特定类目可能包括旅行（航空、酒店、租车、邮轮、机场）、健康养生、税费与水电、奢侈珠宝腕表等，最终以商户类目代码（MCC）判定，而不是商户名称。",
+            "算一笔账：每月在非特定类目刷满 2,000 美元，返现从 60 美元降到 40 美元，每月少 20 美元、一年少 240 美元。付费档也没躲开：Luxe 的欧元/瑞郎 3% 档从每月首 3,000 美元等值收窄到 2,500 美元，Pinnacle 从 16,000 美元收窄到 12,000 美元，1% 档上限同步下调；VIP 不变。另一个容易被忽略的变化是，2027 年 1 月 8 日起用 USDC 等非 EURC、非 Liquid EUR 资产支付欧元消费，将按卡组织汇率或更优汇率转换，不再是此前无加价的欧元稳定币市价，想保留零损耗需在 App 的消费优先级里把 EURC 或 Liquid EUR 排在前面。",
+            "返现的发放方式不变：仍以 ETHFI 代币支付，交易清算后锁定 7 天。这意味着标题上的 2% 或 3% 不是美元现金，实际到手价值随 ETHFI 价格波动。对 Core 用户的实际建议是：先看自己的消费结构里特定类目占比，再决定是否还值得把日常消费集中到这张卡；如果主力是美元 SaaS 订阅等普通类目，应按 2% 而非 3% 重新与其它卡的净返现（扣兑换与换汇损耗后）比较。切忌为了凑返现档位而超额消费——返现是折扣，不是收入。",
+          ],
+        },
+        bullets: {
+          en: [
+            "New Core: from 8 Jan 2027, 2% outside select categories after 30 days",
+            "Existing Core: switches 8 Feb 2027",
+            "$2,000/month ordinary spend: $60 → $40 (in ETHFI, 7-day lock)",
+          ],
+          zh: [
+            "新 Core：2027-01-08 起，30 天后非特定类目 2%",
+            "现有 Core：2027-02-08 切换",
+            "每月刷 $2,000 普通消费：$60 → $40（ETHFI，锁 7 天）",
+          ],
+        },
+      },
+      {
+        heading: {
+          en: "3. Plasma One reprices memberships: paid tiers suit heavy non-USD spenders only",
+          zh: "三、Plasma One 会员重新定价：付费档只对非美元高消费划算",
+        },
+        paragraphs: {
+          en: [
+            "Plasma One's official membership page (updated 10 December 2026, verified here on 23 December 2026) lists three tiers: Standard free; Premium $600 a year or 40,000 XPL locked for twelve months; Platinum $2,500 a year or 200,000 XPL locked for twelve months. USD purchases carry no fee on any tier. Non-USD FX fees are 1% on Standard, 0% on Premium's first $3,000 a month then 1.5%, and 0% on Platinum. Everyday cashback ceilings are 1%, 2% and 3% respectively, paid in XPL; eligible categories and caps follow the membership terms, so treat the percentages as ceilings, not guarantees.",
+            "FX maths decides upgrades. At $500 a month of non-USD spend, Standard FX costs about $5 a month, $60 a year — nowhere near Premium's $600 fee. At $3,000 a month, Standard FX is roughly $360 a year; adding Premium's stated $200 annual AI credit, if you would genuinely use it, gets close to break-even. Only users spending five figures monthly in other currencies and flying often need to model Platinum seriously. Locking XPL instead of paying the fee is not free either: a twelve-month lock carries token-price risk and opportunity cost.",
+            "One official inconsistency needs flagging. Plasma's official fees page, as indexed, shows Standard non-USD spending at 2% including Visa's 1%, and ATM withdrawals at 2% plus $2, while the membership page states 1% FX and cash-withdrawal fees of 1% / 0.5% / 0.1% by tier. One figure is likely the platform markup and the other the all-in cost including the network fee, but the pages do not reconcile this, and the fees page was temporarily unavailable when checked. Until confirmed, treat Standard's true non-USD cost as a 1%–2% range and the ATM fee as unconfirmed; rely on the fee shown in the app before you confirm, and keep a screenshot.",
+          ],
+          zh: [
+            "Plasma One 官方会员页（2026 年 12 月 10 日更新，本文 2026 年 12 月 23 日核实）列出三档：Standard 免费，Premium 每年 600 美元或锁仓 40,000 XPL 十二个月，Platinum 每年 2,500 美元或锁仓 200,000 XPL 十二个月。三档美元消费均免手续费；非美元消费换汇费 Standard 为 1%，Premium 每月首 3,000 美元为 0%、之后 1.5%，Platinum 全额 0%。日常返现上限分别为 1%、2%、3%，以 XPL 代币支付，实际类目与上限以会员条款为准，百分比应理解为天花板而非保证值。",
+            "是否升级可以用换汇费直接测算。每月非美元消费 500 美元，Standard 换汇费约 5 美元，一年 60 美元，远低于 Premium 的 600 美元年费，没有升级理由；每月非美元消费 3,000 美元，Standard 一年换汇费约 360 美元，再叠加 Premium 标称的每年 200 美元 AI 额度（前提是你真的用得上），才接近回本；每月非美元消费上万且常飞行的用户，才需要认真比较 Platinum。锁仓 XPL 替代年费也不是免费：十二个月锁仓意味着承担代币价格波动与机会成本，不能把锁仓档当作零成本。",
+            "需要特别提醒的是官方口径冲突。Plasma 官方费率页的检索摘要显示 Standard 非美元消费为 2%（含 Visa 的 1%）、ATM 取现 2% 加 2 美元，而会员页写的是换汇费 1%、取现费 Standard 1%、Premium 0.5%、Platinum 0.1%。两者很可能一个是平台加价、一个是含卡组织费的总成本，但官方页面本身没有把口径讲清，本文核实时费率页还一度提示暂时无法显示。因此在确认前，Standard 非美元消费的真实总损耗应按 1%–2% 区间理解，取现费未确认，下单或升级前务必以 App 内确认页显示的费率为准，并截图留存。",
+          ],
+        },
+        bullets: {
+          en: [
+            "Standard free; Premium $600/yr; Platinum $2,500/yr (or XPL lock)",
+            "USD spend fee-free on all tiers; non-USD FX 1% / 0% to $3,000 / 0%",
+            "Official fees and membership pages disagree; ATM fee unconfirmed",
+          ],
+          zh: [
+            "Standard 免费；Premium $600/年；Platinum $2,500/年（或锁 XPL）",
+            "美元消费三档免手续费；非美元 FX 1% / 首 $3,000 0% / 0%",
+            "官方费率页与会员页口径不一致，取现费未确认",
+          ],
+        },
+      },
+      {
+        heading: {
+          en: "4. Mainland-China eligibility: check each issuer's official list, ignore 'guaranteed approval' claims",
+          zh: "四、中国大陆身份：逐产品看官方名单，别信「包开」说法",
+        },
+        paragraphs: {
+          en: [
+            "Nothing in this year-end round loosens eligibility for mainland-China users. RedotPay's official help centre, updated 10 November 2026, still lists mainland China and the United States among unsupported regions whose citizens cannot complete KYC or use the service; we re-opened the official page on 23 December 2026 to confirm. Rules differ by product: some restrict by citizenship, some by residence, some only limit physical-card delivery. Check in this order — the issuer's official unsupported list and KYC terms first, the residence-country options in signup second, media and community claims last. Reversing that order is how most people pay an issuance fee before discovering they cannot pass KYC.",
+            "We do not provide or recommend any method to bypass KYC, fabricate proof of address, borrow another person's identity or evade regional restrictions. When an issuing bank's risk systems detect this, the usual outcomes are frozen accounts, restricted withdrawals and, in serious cases, closure of linked accounts. If a product does not support your region, the correct move is a product that officially supports your real residence and documents, or waiting for an official expansion announcement. Treat any channel promising guaranteed approval with mainland ID or no KYC as high risk by default: ask for the official terms link first, and do not deposit if they cannot produce one.",
+          ],
+          zh: [
+            "年末这波调整里，中国大陆用户的开卡资格没有任何放宽信号。以 RedotPay 为例，其官方帮助中心 2026 年 11 月 10 日更新的不支持地区名单仍包括中国大陆与美国，名单内地区的公民无法完成 KYC 或使用其服务，本文于 2026 年 12 月 23 日打开官方页复核无误。不同产品的口径差异很大：有的按公民身份限制，有的按居住地限制，有的只限制实体卡寄送。判断顺序应该是先看发卡方官方的不支持名单与 KYC 条款，再看注册流程里居住国下拉选项，最后才是媒体与社群说法；顺序反过来，是多数人付了开卡费才发现过不了 KYC 的原因。",
+            "本文不提供、也不建议任何绕过 KYC、伪造地址证明、借用他人身份或规避地区限制的方法。这类做法一旦被发卡行风控识别，常见后果是账户冻结、余额提款受限，严重时连带关联账户被关。产品明确不支持某地区时，正确做法是换一张官方支持你真实居住地与证件的产品，或者等待其官方扩区公告。凡是宣称「大陆身份证包开」「无需 KYC」的渠道，都应默认按高风险处理：先要求对方给出官方条款链接，给不出的不要入金。",
+          ],
+        },
+      },
+      {
+        heading: {
+          en: "5. What the shake-up means: the free high-cashback era is ebbing",
+          zh: "五、这波洗牌说明什么：免费高返现的时代在退潮",
+        },
+        paragraphs: {
+          en: [
+            "Read together, the three moves share one logic. Crypto-card revenue comes mainly from interchange, FX markups, membership fees and yield on idle balances; when cashback long exceeds interchange with no annual fee, the gap is filled by growth subsidies or token incentives. Gnosis Pay exits consumer cards entirely, ether.fi narrows free-tier flat 3% to 3% on select categories and 2% elsewhere, and Plasma One bundles low FX and higher cashback into $600 and $2,500 annual tiers — three approaches, one direction: pricing back to a level that covers costs. For users that is not bad news, provided decisions use the new prices rather than old marketing.",
+            "Card selection for 2027 follows. First, compute net cost before admiring cashback: deduct conversion fees, non-USD FX and amortised annual or monthly fees; what remains is the real rate. Second, discount token cashback: ETHFI and XPL rewards carry lock-ups and price volatility, so a conservative valuation counts them at 70–80% of face value. Third, keep a backup card: shutdowns, paused signups and regional tightening can happen overnight, so never rest all subscriptions on one card. Fourth, re-check official fee pages quarterly and keep screenshots; changing fees are the norm in this category, not the exception.",
+          ],
+          zh: [
+            "把三件事放在一起看，逻辑是一致的。加密卡的收入主要来自刷卡回佣、换汇加价、会员年费与闲置余额收益；当返现率长期高于回佣、又不收年费时，差额只能靠增长补贴或代币激励填补。Gnosis Pay 直接退出消费端，ether.fi 把免费档的无差别 3% 收窄为特定类目 3%、其余 2%，Plasma One 则把低换汇费与高返现明确打包进 600 与 2,500 美元的年费档——三种做法，同一个方向：让价格回到能覆盖成本的位置。对用户而言，这不是坏事，前提是按新价格重新算账，而不是按旧宣传做决定。",
+            "2027 年选卡建议随之调整。第一，先算净成本再看返现：兑换费、非美元换汇费、月费年费摊销全部扣掉后，剩下的才是真实返现率。第二，把代币返现打折看待：ETHFI、XPL 等代币返现带锁定期与价格波动，保守估值时可按面值七到八折计入。第三，给主力卡配一张备用卡：停服、暂停新户、收紧地区都可能在一夜之间发生，订阅扣款不要只押在一张卡上。第四，每季度复核一次官方费率页并留存截图，费率随时变动是这一品类的常态，不是例外。",
+          ],
+        },
+        bullets: {
+          en: [
+            "Net cashback = cashback − conversion − FX − amortised fees",
+            "Value token cashback at 70–80% of face, conservatively",
+            "Primary plus backup card; never single-point your subscriptions",
+          ],
+          zh: [
+            "净返现 = 返现 − 兑换费 − 换汇费 − 年费摊销",
+            "代币返现保守按面值 7–8 折估值",
+            "主力卡 + 备用卡，订阅不要单点押注",
+          ],
+        },
+      },
+      {
+        heading: {
+          en: "6. Risks and sources",
+          zh: "六、风险提示与来源",
+        },
+        paragraphs: {
+          en: [
+            "Risk note: crypto and virtual cards are mostly prepaid or debit products, not bank deposits, and carry no deposit insurance. Issuers and platforms can shut down, pause signups, freeze accounts or change fees and cashback rules — as all three cases here show. Token cashback fluctuates with token prices, and locking tokens for a membership tier carries price and liquidity risk. Cross-border spending also involves exchange rates, merchant-category determination and local tax-reporting duties; this article is not financial, tax or legal advice. All fees, limits and regional eligibility follow the issuers' official pages and in-app confirmation screens, verified 23 December 2026; where official pages disagree, the text marks the figure unconfirmed.",
+            "Main sources: Gnosis Pay's official help-centre closure notice (21 September 2026) and its 'What stops and what continues' page; ether.fi's help-centre cashback update of 9 December 2026, as reported by Finflags and other industry outlets and cross-checked here; Plasma One's official membership page (updated 10 December 2026) and official fees page; RedotPay's official unsupported-regions list (updated 10 November 2026). This is an original synthesis with no promotional or affiliate links.",
+          ],
+          zh: [
+            "风险提示：U 卡与虚拟信用卡多为预付或借记性质，不是银行存款，不受存款保险保护；发卡行与平台可能停服、暂停新户、冻结账户或调整费率与返现规则，本文三例正是如此。代币返现价值随币价波动，锁仓换会员档位承担价格与流动性风险。跨境消费还涉及汇率、商户类目判定与当地税务申报义务，本文不构成财务、税务或法律建议。所有费率、限额与地区资格以发卡方官方页面与 App 内确认页为准，核实日期为 2026 年 12 月 23 日；官方口径不一致处已在文中标注未确认。",
+            "主要来源：Gnosis Pay 官方帮助中心正式停服通知（2026 年 9 月 21 日）与「What stops and what continues」页面；ether.fi 帮助中心 2026 年 12 月 9 日返现规则更新，经 Finflags 等行业媒体转述并交叉核对；Plasma One 官方会员页（2026 年 12 月 10 日更新）与官方费率页；RedotPay 官方帮助中心不支持地区名单（2026 年 11 月 10 日更新）。本文为原创综述，未使用推广或联盟链接。",
+          ],
+        },
+        callout: {
+          en: "Prepaid cards are not deposits; shutdowns, freezes and fee changes are real risks. Confirm on official pages and in-app screens before opening or upgrading.",
+          zh: "预付卡不是存款；停服、冻结与费率变动都是真实风险。开卡或升级前以官方页与 App 确认页为准。",
+        },
+      },
+    ],
+    faqs: [
+      {
+        q: {
+          en: "My Gnosis Pay card stopped working. Is my money gone?",
+          zh: "Gnosis Pay 卡不能用了，钱还在吗？",
+        },
+        a: {
+          en: "No. Funds sit in your own Safe and remain withdrawable with no deadline via the official withdrawal page or a Safe-compatible wallet. Move subscriptions to another card, and never share your seed phrase with anyone claiming to help.",
+          zh: "还在。资金在你自己的 Safe 里，可通过官方提款页或兼容 Safe 的钱包无期限提取。把订阅换到其他卡上，且不要把助记词给任何声称能帮忙的人。",
+        },
+      },
+      {
+        q: {
+          en: "Is ether.fi Core still worth it at 2% outside select categories?",
+          zh: "ether.fi Core 非特定类目降到 2% 后还值得用吗？",
+        },
+        a: {
+          en: "It depends on your category mix and FX costs. At $2,000/month of ordinary USD spend you earn about $40 in ETHFI instead of $60, locked seven days. Compare that net figure, after conversion and FX, with alternatives before concentrating spend.",
+          zh: "取决于消费类目结构与换汇损耗。每月 2,000 美元普通消费约得 40 美元等值 ETHFI（此前 60 美元），锁定 7 天。集中消费前，先把扣掉兑换与换汇后的净返现与其它卡比较。",
+        },
+      },
+      {
+        q: {
+          en: "Should I upgrade to Plasma One Premium for $600 a year?",
+          zh: "Plasma One Premium 年费 600 美元值得升级吗？",
+        },
+        a: {
+          en: "Only if non-USD spending is high. At $3,000/month of non-USD spend, Standard FX is about $360/year; Premium waives FX on that band and adds a stated $200 AI credit. Below that level, Standard is usually cheaper. Confirm the FX basis in the app, as official pages currently disagree on whether the network fee is included.",
+          zh: "只适合非美元高消费。每月非美元消费 3,000 美元时 Standard 换汇费约 360 美元/年，Premium 免除该档换汇费并含标称 200 美元 AI 额度；低于该水平通常 Standard 更便宜。官方页对是否含卡组织费口径不一致，升级前在 App 内确认。",
+        },
+      },
+      {
+        q: {
+          en: "Can mainland-China ID holders open these cards?",
+          zh: "中国大陆身份证能开这些卡吗？",
+        },
+        a: {
+          en: "It varies by product and must be checked on each issuer's official unsupported list. RedotPay still lists mainland China as unsupported as of its 10 November 2026 update. We do not provide KYC or regional-restriction bypass methods.",
+          zh: "逐产品而定，必须查各发卡方官方不支持名单。RedotPay 2026 年 11 月 10 日更新的名单仍含中国大陆。本文不提供绕过 KYC 或地区限制的方法。",
+        },
+      },
+    ],
+  },
 ];
 
 export function getGuideBySlug(slug: string): GuideArticle | undefined {
