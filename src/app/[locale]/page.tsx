@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { ArrowRight, ArrowUpRight, Calculator, Clock, GitCompare } from "lucide-react";
 import { CRYPTO_CARDS, POPULAR_COMPARE_PAIRS, getCardBySlug } from "@/data/cards";
 import { GUIDE_ARTICLES, GUIDE_CATEGORIES } from "@/data/guides";
-import { getCatalogStats } from "@/lib/card-catalog";
+import { getCatalogStats, toCardWallItems } from "@/lib/card-catalog";
 import { isValidLocale, UI_COPY, localePath } from "@/lib/i18n";
 import { CardWallClient } from "@/components/CardWallClient";
 import { ToolsGrid } from "@/components/ToolsGrid";
@@ -106,7 +106,10 @@ export default async function HomePage({
 
       {/* Interactive Card Wall */}
       <section className="min-w-0">
-        <CardWallClient cards={CRYPTO_CARDS} locale={locale} />
+        <CardWallClient
+          cards={toCardWallItems(CRYPTO_CARDS, locale)}
+          locale={locale}
+        />
       </section>
 
       {/* Featured Card News & Opening Guides */}

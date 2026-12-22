@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -15,10 +15,14 @@ import {
   Search,
   X,
 } from "lucide-react";
-import type { CryptoCard, CustodyType, Locale, ScenarioSlug } from "@/types/card";
+import type { CustodyType, Locale, ScenarioSlug } from "@/types/card";
 import { SCENARIOS } from "@/data/cards";
 import { UI_COPY, localePath } from "@/lib/i18n";
-import { buildSubmitCardUrl, isFieldUnverified } from "@/lib/card-catalog";
+import {
+  buildSubmitCardUrl,
+  isFieldUnverified,
+  type CardWallItem,
+} from "@/lib/card-catalog";
 import { getAffiliateLink } from "@/config/affiliates";
 import { useFavorites } from "@/hooks/useFavorites";
 import { CardVisual } from "./CardVisual";
@@ -26,8 +30,10 @@ import { CardStatusBadge, CnEligibilityBadge } from "./StatusPill";
 import { FavoriteButton } from "./FavoriteButton";
 import { toast } from "@/components/liquid-glass/glass-toast";
 
+const PAGE_SIZE = 24;
+
 interface CardWallClientProps {
-  cards: CryptoCard[];
+  cards: CardWallItem[];
   locale: Locale;
   initialScenario?: ScenarioSlug | "all";
 }
@@ -52,6 +58,7 @@ export function CardWallClient({
   const [savedOnly, setSavedOnly] = useState(false);
   const [showDiscontinued, setShowDiscontinued] = useState(false);
   const [sortBy, setSortBy] = useState<SortKey>("volume");
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const hasDiscontinued = useMemo(
     () => cards.some((c) => c.status === "discontinued"),
     [cards]
@@ -104,7 +111,7 @@ export function CardWallClient({
           card.issuer,
           card.network,
           card.custody,
-          card.summary[locale],
+          card.summaryText,
           ...card.supportedAssets,
         ]
           .join(" ")
@@ -138,8 +145,28 @@ export function CardWallClient({
     showDiscontinued,
     favorites,
     sortBy,
-    locale,
   ]);
+
+  useEffect(() => {
+    setVisibleCount(PAGE_SIZE);
+  }, [
+    query,
+    scenario,
+    network,
+    custody,
+    cnOnly,
+    applePayOnly,
+    aiVerifiedOnly,
+    savedOnly,
+    showDiscontinued,
+    sortBy,
+  ]);
+
+  const visibleCards = useMemo(
+    () => filteredCards.slice(0, visibleCount),
+    [filteredCards, visibleCount]
+  );
+  const remainingCount = Math.max(0, filteredCards.length - visibleCards.length);
 
   const toggleCompare = (slug: string) => {
     const card = cards.find((c) => c.slug === slug);
@@ -423,8 +450,25 @@ export function CardWallClient({
       </div>
 
       {/* Card Grid: strict min-w-0 columns, tight padding, zero horizontal overflow */}
+      {visibleCards.length === 0 ? (
+        <div className="rounded-2xl surface-card p-8 text-center space-y-3">
+          <p className="text-sm font-medium text-zinc-700 dark:text-zinc-300">
+            {locale === "zh"
+              ? "没有匹配当前筛选条件的卡片"
+              : "No cards match your current filters"}
+          </p>
+          <button
+            type="button"
+            onClick={resetFilters}
+            className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-3 text-xs font-medium text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
+          >
+            <RotateCcw className="h-3.5 w-3.5" />
+            <span>{t.filters.reset}</span>
+          </button>
+        </div>
+      ) : (
       <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
-        {filteredCards.map((card) => {
+        {visibleCards.map((card) => {
           const isSelected = selectedSlugs.includes(card.slug);
           const affiliate = getAffiliateLink(card.slug);
           const combinedFx = card.fees.cryptoConversionPct + card.fees.fxNonUsdPct;
@@ -487,7 +531,7 @@ export function CardWallClient({
                   </span>
                 </div>
                 <p className="mt-1 text-xs leading-relaxed text-zinc-600 dark:text-zinc-400 line-clamp-2">
-                  {card.summary[locale]}
+                  {card.summaryText}
                 </p>
               </div>
 
@@ -628,6 +672,53 @@ export function CardWallClient({
           );
         })}
       </div>
+      )}
+
+      {/* Progressive Pagination Footer (keeps initial DOM < 1,000 nodes) */}
+      {filteredCards.length > PAGE_SIZE && (
+        <div className="flex flex-col items-center justify-center gap-2.5 pt-2">
+          <p className="text-xs text-zinc-500 dark:text-zinc-400 tabular-nums">
+            {locale === "zh"
+              ? `已展示 ${visibleCards.length} / ${filteredCards.length} 张卡片`
+              : `Showing ${visibleCards.length} of ${filteredCards.length} cards`}
+          </p>
+          <div className="flex flex-wrap items-center justify-center gap-2">
+            {remainingCount > 0 ? (
+              <>
+                <button
+                  type="button"
+                  onClick={() => setVisibleCount((prev) => prev + PAGE_SIZE)}
+                  className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-zinc-950 dark:bg-zinc-100 px-4 text-xs font-semibold text-white dark:text-zinc-950 hover:bg-zinc-800 dark:hover:bg-zinc-200 transition-[background-color,transform] duration-150 active:scale-[0.97]"
+                >
+                  <span>
+                    {locale === "zh"
+                      ? `加载更多 (+${Math.min(PAGE_SIZE, remainingCount)})`
+                      : `Load ${Math.min(PAGE_SIZE, remainingCount)} more`}
+                  </span>
+                  <ChevronDown className="h-3.5 w-3.5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setVisibleCount(filteredCards.length)}
+                  className="inline-flex h-9 items-center rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-3.5 text-xs font-medium text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-[background-color,transform] duration-150 active:scale-[0.97]"
+                >
+                  {locale === "zh"
+                    ? `显示全部 (${filteredCards.length})`
+                    : `Show all (${filteredCards.length})`}
+                </button>
+              </>
+            ) : (
+              <button
+                type="button"
+                onClick={() => setVisibleCount(PAGE_SIZE)}
+                className="inline-flex h-9 items-center rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-3.5 text-xs font-medium text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
+              >
+                {locale === "zh" ? `收起至前 ${PAGE_SIZE} 张` : `Collapse to ${PAGE_SIZE}`}
+              </button>
+            )}
+          </div>
+        </div>
+      )}
 
       {/* Floating Compare Dock (crisp monochrome surface above mobile bottom bar) */}
       {selectedSlugs.length > 0 && (

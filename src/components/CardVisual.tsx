@@ -1,7 +1,10 @@
 import type { CryptoCard } from "@/types/card";
 
 interface CardVisualProps {
-  card: CryptoCard;
+  card: Pick<
+    CryptoCard,
+    "visual" | "network" | "name" | "issuer" | "cardType" | "custody"
+  >;
   compact?: boolean;
 }
 

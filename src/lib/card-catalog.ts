@@ -27,10 +27,96 @@ export function getMaintenanceTier(card: CryptoCard): MaintenanceTier {
 }
 
 export function isFieldUnverified(
-  card: CryptoCard,
+  card: Pick<CryptoCard, "unverifiedFields">,
   field: UnverifiedField
 ): boolean {
   return Boolean(card.unverifiedFields?.includes(field));
+}
+
+/**
+ * Slimmed-down projection passed from Server Components to CardWallClient.
+ * Strips detail-only prose (pros, gotchas, ATM/KYC/reward notes) and the inactive locale
+ * to cut homepage RSC payload size by ~65% as the catalog scales to 600+ cards.
+ */
+export interface CardWallItem {
+  slug: CryptoCard["slug"];
+  name: CryptoCard["name"];
+  issuer: CryptoCard["issuer"];
+  network: CryptoCard["network"];
+  cardType: CryptoCard["cardType"];
+  custody: CryptoCard["custody"];
+  status: CryptoCard["status"];
+  verifiedAt: CryptoCard["verifiedAt"];
+  monthlyVolumeUsd: CryptoCard["monthlyVolumeUsd"];
+  unverifiedFields?: CryptoCard["unverifiedFields"];
+  visual: CryptoCard["visual"];
+  summaryText: string;
+  supportedAssets: CryptoCard["supportedAssets"];
+  scenarios: CryptoCard["scenarios"];
+  fees: {
+    virtualIssuanceUsd: number;
+    annualFeeUsd: number;
+    cryptoConversionPct: number;
+    fxNonUsdPct: number;
+  };
+  rewards: {
+    baseCashbackPct: number;
+    maxCashbackPct: number;
+  };
+  eligibility: {
+    cnEligibility: CryptoCard["eligibility"]["cnEligibility"];
+  };
+  wallets: {
+    applePay: boolean;
+    alipayWechat: CryptoCard["wallets"]["alipayWechat"];
+  };
+  aiSaasMatrix: {
+    chatgpt: CryptoCard["aiSaasMatrix"]["chatgpt"];
+    claude: CryptoCard["aiSaasMatrix"]["claude"];
+  };
+}
+
+export function toCardWallItems(
+  cards: CryptoCard[],
+  locale: Locale
+): CardWallItem[] {
+  return cards.map((card) => ({
+    slug: card.slug,
+    name: card.name,
+    issuer: card.issuer,
+    network: card.network,
+    cardType: card.cardType,
+    custody: card.custody,
+    status: card.status,
+    verifiedAt: card.verifiedAt,
+    monthlyVolumeUsd: card.monthlyVolumeUsd,
+    unverifiedFields: card.unverifiedFields,
+    visual: card.visual,
+    summaryText: card.summary[locale],
+    supportedAssets: card.supportedAssets,
+    scenarios: card.scenarios,
+    fees: {
+      virtualIssuanceUsd: card.fees.virtualIssuanceUsd,
+      annualFeeUsd: card.fees.annualFeeUsd,
+      cryptoConversionPct: card.fees.cryptoConversionPct,
+      fxNonUsdPct: card.fees.fxNonUsdPct,
+    },
+    rewards: {
+      baseCashbackPct: card.rewards.baseCashbackPct,
+      maxCashbackPct: card.rewards.maxCashbackPct,
+    },
+    eligibility: {
+      cnEligibility: card.eligibility.cnEligibility,
+    },
+    wallets: {
+      applePay: card.wallets.applePay,
+      alipayWechat: card.wallets.alipayWechat,
+    },
+    aiSaasMatrix: {
+      chatgpt: card.aiSaasMatrix.chatgpt,
+      claude: card.aiSaasMatrix.claude,
+    },
+  }));
 }
 
 export interface CatalogStats {

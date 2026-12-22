@@ -4,6 +4,7 @@ import type { Metadata } from "next";
 import { ArrowLeft, Lightbulb } from "lucide-react";
 import { CRYPTO_CARDS, SCENARIOS, getScenarioBySlug } from "@/data/cards";
 import { isValidLocale, localePath } from "@/lib/i18n";
+import { toCardWallItems } from "@/lib/card-catalog";
 import { CardWallClient } from "@/components/CardWallClient";
 
 export function generateStaticParams() {
@@ -80,7 +81,7 @@ export default async function ScenarioPage({
       </section>
 
       <CardWallClient
-        cards={CRYPTO_CARDS}
+        cards={toCardWallItems(CRYPTO_CARDS, locale)}
         locale={locale}
         initialScenario={scenario.slug}
       />
