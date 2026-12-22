@@ -21,6 +21,11 @@ const CARD_SOURCE_FILES = [
   "src/data/cards-wave4.ts",
   "src/data/cards-wave5.ts",
   "src/data/cards-wave6.ts",
+  "src/data/cards-wave7.ts",
+  "src/data/cards-wave8.ts",
+  "src/data/cards-wave9.ts",
+  "src/data/cards-wave10.ts",
+  "src/data/cards-wave11.ts",
 ];
 const HASH_CACHE_FILE = path.join(ROOT, "scripts", ".card-pricing-hashes.json");
 
@@ -40,6 +45,11 @@ const DEFAULT_VERIFIED_AT = {
   "src/data/cards-wave4.ts": "2026-12-23",
   "src/data/cards-wave5.ts": "2026-12-23",
   "src/data/cards-wave6.ts": "2026-12-23",
+  "src/data/cards-wave7.ts": "2026-12-23",
+  "src/data/cards-wave8.ts": "2026-12-23",
+  "src/data/cards-wave9.ts": "2026-12-23",
+  "src/data/cards-wave10.ts": "2026-12-23",
+  "src/data/cards-wave11.ts": "2026-12-23",
 };
 
 function extractCardMetaFromTs(filePath) {

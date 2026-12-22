@@ -5,6 +5,11 @@ import { WAVE3_CRYPTO_CARDS } from "./cards-wave3";
 import { WAVE4_CRYPTO_CARDS } from "./cards-wave4";
 import { WAVE5_CRYPTO_CARDS } from "./cards-wave5";
 import { WAVE6_CRYPTO_CARDS } from "./cards-wave6";
+import { WAVE7_CRYPTO_CARDS } from "./cards-wave7";
+import { WAVE8_CRYPTO_CARDS } from "./cards-wave8";
+import { WAVE9_CRYPTO_CARDS } from "./cards-wave9";
+import { WAVE10_CRYPTO_CARDS } from "./cards-wave10";
+import { WAVE11_CRYPTO_CARDS } from "./cards-wave11";
 
 export const SCENARIOS: ScenarioDefinition[] = [
   {
@@ -1341,6 +1346,11 @@ export const CRYPTO_CARDS: CryptoCard[] = [
   ...WAVE4_CRYPTO_CARDS,
   ...WAVE5_CRYPTO_CARDS,
   ...WAVE6_CRYPTO_CARDS,
+  ...WAVE7_CRYPTO_CARDS,
+  ...WAVE8_CRYPTO_CARDS,
+  ...WAVE9_CRYPTO_CARDS,
+  ...WAVE10_CRYPTO_CARDS,
+  ...WAVE11_CRYPTO_CARDS,
 ];
 
 export function getCardBySlug(slug: string): CryptoCard | undefined {
