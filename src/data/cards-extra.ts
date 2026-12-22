@@ -3,6 +3,7 @@ import type { CryptoCard } from "@/types/card";
 export const EXTRA_CRYPTO_CARDS: CryptoCard[] = [
   {
     slug: "bleap-card",
+    pricingUrl: "https://www.bleap.finance/card/crypto-card",
     name: "Bleap Mastercard",
     issuer: "Bleap",
     network: "Mastercard",
@@ -102,6 +103,7 @@ export const EXTRA_CRYPTO_CARDS: CryptoCard[] = [
   },
   {
     slug: "solid-prime",
+    pricingUrl: "https://www.solid.xyz/",
     name: "Solid Prime Card",
     issuer: "Solid",
     network: "Visa",
@@ -201,6 +203,7 @@ export const EXTRA_CRYPTO_CARDS: CryptoCard[] = [
   },
   {
     slug: "jupiter-card",
+    pricingUrl: "https://docs.jup.ag/user-docs/global/spend/jupiter-card",
     name: "Jupiter Card",
     issuer: "Jupiter",
     network: "Visa",
@@ -399,6 +402,7 @@ export const EXTRA_CRYPTO_CARDS: CryptoCard[] = [
   },
   {
     slug: "lava-card",
+    pricingUrl: "https://www.lava.xyz/card",
     name: "Lava Card",
     issuer: "Lava",
     network: "Visa",
@@ -696,6 +700,7 @@ export const EXTRA_CRYPTO_CARDS: CryptoCard[] = [
   },
   {
     slug: "binance-mastercard",
+    pricingUrl: "https://www.binance.com/zh-CN/cards",
     name: "Binance Mastercard",
     issuer: "Binance",
     network: "Mastercard",
@@ -795,6 +800,7 @@ export const EXTRA_CRYPTO_CARDS: CryptoCard[] = [
   },
   {
     slug: "coinbase-card",
+    pricingUrl: "https://help.coinbase.com/coinbase/trading-and-funding/coinbase-card/cb-card-fees-tax",
     name: "Coinbase Card",
     issuer: "Coinbase",
     network: "Visa",
@@ -894,6 +900,7 @@ export const EXTRA_CRYPTO_CARDS: CryptoCard[] = [
   },
   {
     slug: "gemini-credit-card",
+    pricingUrl: "https://www.gemini.com/es/cryptopedia/what-is-the-gemini-credit-card",
     name: "Gemini Credit Card",
     issuer: "Gemini",
     network: "Mastercard",
@@ -993,6 +1000,7 @@ export const EXTRA_CRYPTO_CARDS: CryptoCard[] = [
   },
   {
     slug: "kucard",
+    pricingUrl: "https://www.kucoin.com/blog/all-you-need-to-know-about-fees-and-limits-of-kucard-au",
     name: "KuCard",
     issuer: "KuCoin",
     network: "Visa",
@@ -1092,6 +1100,7 @@ export const EXTRA_CRYPTO_CARDS: CryptoCard[] = [
   },
   {
     slug: "wirex-one",
+    pricingUrl: "https://help.wirexapp.com/article/wirex-fees-uk-1395",
     name: "Wirex One Card",
     issuer: "Wirex",
     network: "Mastercard",
@@ -1191,6 +1200,7 @@ export const EXTRA_CRYPTO_CARDS: CryptoCard[] = [
   },
   {
     slug: "safepal-fiat24",
+    pricingUrl: "https://www.safepal.com/bank",
     name: "SafePal Mastercard (Fiat24)",
     issuer: "SafePal × Fiat24",
     network: "Mastercard",
@@ -1290,6 +1300,7 @@ export const EXTRA_CRYPTO_CARDS: CryptoCard[] = [
   },
   {
     slug: "pokepay-virtual",
+    pricingUrl: "https://pokepay.cc/personal.html",
     name: "PokePay Virtual Card",
     issuer: "PokePay",
     network: "Visa",

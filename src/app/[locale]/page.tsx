@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import { ArrowRight, ArrowUpRight, Calculator, Clock, GitCompare } from "lucide-react";
 import { CRYPTO_CARDS, POPULAR_COMPARE_PAIRS, getCardBySlug } from "@/data/cards";
 import { GUIDE_ARTICLES, GUIDE_CATEGORIES } from "@/data/guides";
+import { getCatalogStats } from "@/lib/card-catalog";
 import { isValidLocale, UI_COPY, localePath } from "@/lib/i18n";
 import { CardWallClient } from "@/components/CardWallClient";
 import { ToolsGrid } from "@/components/ToolsGrid";
@@ -16,6 +17,7 @@ export default async function HomePage({
   if (!isValidLocale(locale)) notFound();
 
   const t = UI_COPY[locale];
+  const stats = getCatalogStats(CRYPTO_CARDS);
   const totalVolumeM = Math.round(
     CRYPTO_CARDS.reduce((acc, c) => acc + (c.monthlyVolumeUsd ?? 0), 0) /
       1_000_000
@@ -62,14 +64,30 @@ export default async function HomePage({
           </div>
         </div>
 
-        {/* Inline compact KPI strip */}
-        <div className="mt-4 grid grid-cols-3 gap-2 border-t border-zinc-200/70 dark:border-zinc-800/80 pt-3.5">
+        {/* Inline compact KPI strip — scales automatically from 80 to 600+ cards */}
+        <div className="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-3 border-t border-zinc-200/70 dark:border-zinc-800/80 pt-3.5">
           <div className="min-w-0">
             <p className="text-base sm:text-xl font-bold text-zinc-950 dark:text-zinc-50 tabular-nums">
-              {CRYPTO_CARDS.length}
+              {stats.totalCards}
             </p>
             <p className="text-[11px] text-zinc-500 dark:text-zinc-400 truncate">
               {t.hero.statCards}
+            </p>
+          </div>
+          <div className="min-w-0">
+            <p className="text-base sm:text-xl font-bold text-zinc-950 dark:text-zinc-50 tabular-nums">
+              {stats.totalIssuers}
+            </p>
+            <p className="text-[11px] text-zinc-500 dark:text-zinc-400 truncate">
+              {locale === "zh" ? "覆盖发行方" : "Issuers Tracked"}
+            </p>
+          </div>
+          <div className="min-w-0">
+            <p className="text-base sm:text-xl font-bold text-zinc-950 dark:text-zinc-50 tabular-nums">
+              {stats.selfCustodyCount}
+            </p>
+            <p className="text-[11px] text-zinc-500 dark:text-zinc-400 truncate">
+              {locale === "zh" ? "链上自托管卡" : "Self-Custody Cards"}
             </p>
           </div>
           <div className="min-w-0">
@@ -78,14 +96,6 @@ export default async function HomePage({
             </p>
             <p className="text-[11px] text-zinc-500 dark:text-zinc-400 truncate">
               {t.hero.statVolume}
-            </p>
-          </div>
-          <div className="min-w-0">
-            <p className="text-base sm:text-xl font-bold text-zinc-950 dark:text-zinc-50 tabular-nums">
-              5 AI SaaS
-            </p>
-            <p className="text-[11px] text-zinc-500 dark:text-zinc-400 truncate">
-              {t.hero.statBilling}
             </p>
           </div>
         </div>

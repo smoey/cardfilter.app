@@ -18,6 +18,7 @@ interface CompactCardSeed {
   custody: CustodyType;
   status?: "active" | "watchlist";
   verifiedAt?: string;
+  pricingUrl?: string;
   monthlyVolumeUsd?: number | null;
   bgStyle: string;
   accent: string;
@@ -74,6 +75,7 @@ function makeCard(s: CompactCardSeed): CryptoCard {
     custody: s.custody,
     status: s.status ?? "active",
     verifiedAt: s.verifiedAt ?? "2026-12-18",
+    pricingUrl: s.pricingUrl,
     monthlyVolumeUsd: s.monthlyVolumeUsd ?? null,
     visual: {
       bgStyle: s.bgStyle,
@@ -135,6 +137,7 @@ const SEEDS: CompactCardSeed[] = [
   // Group A: Major Exchange & Regulated Crypto Cards
   {
     slug: "okx-card",
+    pricingUrl: "https://www.okx.com/help/what-fees-apply-when-using-my-card",
     name: "OKX Card",
     issuer: "OKX",
     network: "Mastercard",
@@ -179,6 +182,7 @@ const SEEDS: CompactCardSeed[] = [
   },
   {
     slug: "gate-card",
+    pricingUrl: "https://www.gate.com/zh/learn/articles/gate-card-fees-cost-cashback-points-rebate-explained",
     name: "Gate Card",
     issuer: "Gate.io",
     network: "Visa",
@@ -223,6 +227,7 @@ const SEEDS: CompactCardSeed[] = [
   },
   {
     slug: "bitpanda-card",
+    pricingUrl: "https://support.bitpanda.com/hc/en-us/articles/360018933120-What-is-the-Bitpanda-Card-and-what-are-its-benefits",
     name: "Bitpanda Visa Platinum",
     issuer: "Bitpanda",
     network: "Visa",
@@ -267,6 +272,7 @@ const SEEDS: CompactCardSeed[] = [
   },
   {
     slug: "fold-card",
+    pricingUrl: "https://foldapp.com/reserve",
     name: "Fold Bitcoin Card",
     issuer: "Fold",
     network: "Visa",
@@ -313,6 +319,7 @@ const SEEDS: CompactCardSeed[] = [
   },
   {
     slug: "uphold-card",
+    pricingUrl: "https://uphold.com/en-gb/get-started/service-fees",
     name: "Uphold Card",
     issuer: "Uphold",
     network: "Mastercard",
@@ -358,6 +365,7 @@ const SEEDS: CompactCardSeed[] = [
   },
   {
     slug: "bitpay-card",
+    pricingUrl: "https://www.bitpay.com/pricing",
     name: "BitPay Mastercard",
     issuer: "BitPay",
     network: "Mastercard",
@@ -449,6 +457,7 @@ const SEEDS: CompactCardSeed[] = [
   },
   {
     slug: "pionex-card",
+    pricingUrl: "https://pay.pionex.com/en/",
     name: "Pionex Card",
     issuer: "Pionex",
     network: "Visa",
@@ -537,6 +546,7 @@ const SEEDS: CompactCardSeed[] = [
   },
   {
     slug: "kraken-krak-card",
+    pricingUrl: "https://www.kraken.com/krak/card",
     name: "Krak Card (Kraken)",
     issuer: "Kraken",
     network: "Mastercard",
@@ -582,6 +592,7 @@ const SEEDS: CompactCardSeed[] = [
   },
   {
     slug: "xapo-bank-card",
+    pricingUrl: "https://legal.xapobank.com/fees/fees",
     name: "Xapo Bank Card",
     issuer: "Xapo Bank",
     network: "Mastercard",
@@ -627,6 +638,7 @@ const SEEDS: CompactCardSeed[] = [
   },
   {
     slug: "swissborg-card",
+    pricingUrl: "https://swissborg.com/crypto-debit-card",
     name: "SwissBorg Card",
     issuer: "SwissBorg",
     network: "Mastercard",
@@ -673,6 +685,7 @@ const SEEDS: CompactCardSeed[] = [
   // Group B: Self-Custody, DeFi & Wallet-Native Cards
   {
     slug: "oobit-card",
+    pricingUrl: "https://www.oobit.com/faq",
     name: "Oobit Tap & Pay",
     issuer: "Oobit",
     network: "Visa",
@@ -717,6 +730,7 @@ const SEEDS: CompactCardSeed[] = [
   },
   {
     slug: "hyperbeat-card",
+    pricingUrl: "https://hyperbeat.org/",
     name: "Hyperbeat Card",
     issuer: "Hyperbeat",
     network: "Visa",
@@ -761,6 +775,7 @@ const SEEDS: CompactCardSeed[] = [
   },
   {
     slug: "deblock-card",
+    pricingUrl: "https://cdn1.deblock.com/terms/fee_info/20240614-1-Fees-Document-EN.pdf",
     name: "Deblock Card",
     issuer: "Deblock",
     network: "Visa",
@@ -849,6 +864,7 @@ const SEEDS: CompactCardSeed[] = [
   },
   {
     slug: "ledger-cl-card",
+    pricingUrl: "https://shop.ledger.com/zh/pages/cl-card-crypto-card",
     name: "Ledger CL Card",
     issuer: "Ledger / Baanx",
     network: "Visa",
@@ -1072,6 +1088,7 @@ const SEEDS: CompactCardSeed[] = [
   },
   {
     slug: "karta-card",
+    pricingUrl: "https://karta.io/",
     name: "Karta Visa Card",
     issuer: "Karta",
     network: "Visa",
@@ -1116,6 +1133,7 @@ const SEEDS: CompactCardSeed[] = [
   },
   {
     slug: "avalanche-card",
+    pricingUrl: "https://www.avalanchecard.com/",
     name: "Avalanche Card",
     issuer: "Avalanche / Rain",
     network: "Visa",
@@ -1161,6 +1179,7 @@ const SEEDS: CompactCardSeed[] = [
   },
   {
     slug: "plutus-card",
+    pricingUrl: "https://www.plutus.it/fees",
     name: "Plutus Card",
     issuer: "Plutus",
     network: "Visa",
@@ -1205,6 +1224,7 @@ const SEEDS: CompactCardSeed[] = [
   },
   {
     slug: "solayer-emerald",
+    pricingUrl: "https://solayer.org/resources/blog/solayer-emerald-card-is-here",
     name: "Solayer Emerald Card",
     issuer: "Solayer",
     network: "Visa",
@@ -1339,6 +1359,7 @@ const SEEDS: CompactCardSeed[] = [
   },
   {
     slug: "lemon-card",
+    pricingUrl: "https://lemon.me/en/",
     name: "Lemon Card",
     issuer: "Lemon Cash",
     network: "Visa",
@@ -1385,6 +1406,7 @@ const SEEDS: CompactCardSeed[] = [
   // Group C: Popular U-Cards, Virtual AI-Billing Cards & Regional Cards
   {
     slug: "tevau-card",
+    pricingUrl: "https://www.tevau.co/",
     name: "Tevau Card",
     issuer: "Tevau",
     network: "Visa",
@@ -1430,6 +1452,7 @@ const SEEDS: CompactCardSeed[] = [
   },
   {
     slug: "infini-card",
+    pricingUrl: "https://www.infini.money/en/personal",
     name: "Infini Card",
     issuer: "Infini",
     network: "Mastercard",
@@ -1476,6 +1499,7 @@ const SEEDS: CompactCardSeed[] = [
   },
   {
     slug: "biyapay-card",
+    pricingUrl: "https://www.biyapay.com/en/virtualcard/apply",
     name: "BiyaPay Card",
     issuer: "BiyaPay",
     network: "Mastercard",
@@ -1931,6 +1955,7 @@ const SEEDS: CompactCardSeed[] = [
   // Group D: Global Fintech, Multi-Currency & HK Bank Benchmarks
   {
     slug: "wise-card",
+    pricingUrl: "https://wise.com/gb/pricing/card-fees",
     name: "Wise Multi-Currency Card",
     issuer: "Wise",
     network: "Visa",
@@ -1977,6 +2002,7 @@ const SEEDS: CompactCardSeed[] = [
   },
   {
     slug: "revolut-standard",
+    pricingUrl: "https://www.revolut.com/our-pricing-plans/",
     name: "Revolut Standard",
     issuer: "Revolut",
     network: "Visa",

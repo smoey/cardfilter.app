@@ -76,6 +76,7 @@ export const UI_COPY = {
       "passport-only": "Passport / Overseas Proof",
       restricted: "Restricted / Regional",
       "not-supported": "Not for Mainland CN",
+      unknown: "KYC Pending",
     },
     merchantBadge: {
       verified: "Verified",
@@ -204,6 +205,7 @@ export const UI_COPY = {
       "passport-only": "护照 / 海外地址证明",
       restricted: "部分地区受限",
       "not-supported": "暂不支持中国大陆",
+      unknown: "CN 身份待核验",
     },
     merchantBadge: {
       verified: "实测可用",

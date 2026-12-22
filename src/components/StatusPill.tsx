@@ -1,4 +1,9 @@
-import type { CnEligibility, Locale, MerchantSupport } from "@/types/card";
+import type {
+  CardStatus,
+  CnEligibility,
+  Locale,
+  MerchantSupport,
+} from "@/types/card";
 import { UI_COPY } from "@/lib/i18n";
 
 export function CnEligibilityBadge({
@@ -18,12 +23,51 @@ export function CnEligibilityBadge({
       "bg-amber-50 text-amber-700 ring-amber-600/20 dark:bg-amber-500/15 dark:text-amber-300 dark:ring-amber-400/30",
     "not-supported":
       "bg-slate-100 text-slate-600 ring-slate-500/15 dark:bg-white/10 dark:text-slate-300 dark:ring-white/15",
+    unknown:
+      "bg-zinc-100 text-zinc-600 ring-zinc-500/15 dark:bg-zinc-800 dark:text-zinc-400 dark:ring-zinc-700",
   };
   return (
     <span
       className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-medium ring-1 ring-inset ${styles[status]}`}
     >
       {label}
+    </span>
+  );
+}
+
+export function CardStatusBadge({
+  status,
+  locale,
+}: {
+  status: CardStatus;
+  locale: Locale;
+}) {
+  if (status === "active") return null;
+
+  const map: Record<
+    Exclude<CardStatus, "active">,
+    { label: { en: string; zh: string }; cls: string }
+  > = {
+    waitlist: {
+      label: { en: "Waitlist / Beta", zh: "新卡内测中" },
+      cls: "bg-indigo-50 text-indigo-700 ring-indigo-600/20 dark:bg-indigo-500/15 dark:text-indigo-300 dark:ring-indigo-400/30",
+    },
+    watchlist: {
+      label: { en: "Watchlist", zh: "观察名单" },
+      cls: "bg-amber-50 text-amber-700 ring-amber-600/20 dark:bg-amber-500/15 dark:text-amber-300 dark:ring-amber-400/30",
+    },
+    discontinued: {
+      label: { en: "Discontinued", zh: "已停发" },
+      cls: "bg-rose-50 text-rose-700 ring-rose-600/20 dark:bg-rose-500/15 dark:text-rose-300 dark:ring-rose-400/30",
+    },
+  };
+
+  const item = map[status];
+  return (
+    <span
+      className={`inline-flex items-center rounded-full px-2.5 py-0.5 text-[11px] font-semibold ring-1 ring-inset ${item.cls}`}
+    >
+      {item.label[locale]}
     </span>
   );
 }

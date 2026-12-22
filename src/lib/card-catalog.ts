@@ -1,0 +1,156 @@
+import { SITE_CONFIG } from "@/config/site";
+import type {
+  CardCategory,
+  CryptoCard,
+  Locale,
+  MaintenanceTier,
+  UnverifiedField,
+} from "@/types/card";
+
+export function getIssuerKey(card: CryptoCard): string {
+  if (card.issuerId) return card.issuerId;
+  return card.issuer
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "");
+}
+
+export function getCardCategory(card: CryptoCard): CardCategory {
+  return card.category ?? "crypto";
+}
+
+export function getMaintenanceTier(card: CryptoCard): MaintenanceTier {
+  if (card.maintenanceTier) return card.maintenanceTier;
+  if (card.status === "waitlist" || card.status === "discontinued") return 3;
+  if ((card.monthlyVolumeUsd ?? 0) >= 10_000_000) return 1;
+  return 2;
+}
+
+export function isFieldUnverified(
+  card: CryptoCard,
+  field: UnverifiedField
+): boolean {
+  return Boolean(card.unverifiedFields?.includes(field));
+}
+
+export interface CatalogStats {
+  totalCards: number;
+  activeCards: number;
+  totalIssuers: number;
+  selfCustodyCount: number;
+  waitlistCount: number;
+  discontinuedCount: number;
+  tier1Count: number;
+}
+
+export function getCatalogStats(cards: CryptoCard[]): CatalogStats {
+  const issuers = new Set<string>();
+  let activeCards = 0;
+  let selfCustodyCount = 0;
+  let waitlistCount = 0;
+  let discontinuedCount = 0;
+  let tier1Count = 0;
+
+  for (const card of cards) {
+    issuers.add(getIssuerKey(card));
+    if (card.status === "active") activeCards++;
+    if (card.status === "waitlist" || card.status === "watchlist") waitlistCount++;
+    if (card.status === "discontinued") discontinuedCount++;
+    if (card.custody === "self-custody") selfCustodyCount++;
+    if (getMaintenanceTier(card) === 1) tier1Count++;
+  }
+
+  return {
+    totalCards: cards.length,
+    activeCards,
+    totalIssuers: issuers.size,
+    selfCustodyCount,
+    waitlistCount,
+    discontinuedCount,
+    tier1Count,
+  };
+}
+
+/**
+ * Generates a pre-filled GitHub Issue URL for one-click crowd-sourced fee/KYC corrections.
+ */
+export function buildCardFeedbackUrl(card: CryptoCard, locale: Locale): string {
+  const title =
+    locale === "zh"
+      ? `[数据纠错] ${card.name} (${card.slug}) 费率/KYC 变动`
+      : `[Card Update] ${card.name} (${card.slug}) fee or KYC change`;
+
+  const body =
+    locale === "zh"
+      ? [
+          `### 卡片信息`,
+          `- 卡片名称：${card.name}`,
+          `- Slug：\`${card.slug}\``,
+          `- 当前页面核验日期：${card.verifiedAt}`,
+          `- 当前记录：虚拟卡 $${card.fees.virtualIssuanceUsd} / 年费 $${card.fees.annualFeeUsd} / 兑换+非美FX ${card.fees.cryptoConversionPct}%+${card.fees.fxNonUsdPct}%`,
+          ``,
+          `### 变动内容（请填写）`,
+          `- 变动项（如：开卡费 / 换汇费 / 返现上限 / CN KYC 政策 / 已停发）：`,
+          `- 最新情况：`,
+          `- 官方公告或实测截图链接（可选）：`,
+        ].join("\n")
+      : [
+          `### Card Info`,
+          `- Card Name: ${card.name}`,
+          `- Slug: \`${card.slug}\``,
+          `- Current Verified Date: ${card.verifiedAt}`,
+          `- Recorded Fees: Virtual $${card.fees.virtualIssuanceUsd} / Annual $${card.fees.annualFeeUsd} / Conv+FX ${card.fees.cryptoConversionPct}%+${card.fees.fxNonUsdPct}%`,
+          ``,
+          `### What Changed?`,
+          `- Field (Issuance / FX / Cashback Cap / KYC Policy / Discontinued):`,
+          `- Updated Value:`,
+          `- Official Source URL or Evidence (optional):`,
+        ].join("\n");
+
+  const params = new URLSearchParams({
+    title,
+    labels: "card-update",
+    body,
+  });
+  return `${SITE_CONFIG.repoUrl}/issues/new?${params.toString()}`;
+}
+
+/**
+ * Generates a pre-filled GitHub Issue URL for submitting a new card to CardFilter.
+ */
+export function buildSubmitCardUrl(locale: Locale): string {
+  const title =
+    locale === "zh"
+      ? `[提交新卡] 建议收录：`
+      : `[New Card] Suggest adding: `;
+
+  const body =
+    locale === "zh"
+      ? [
+          `### 新卡基本信息`,
+          `- 卡片名称：`,
+          `- 发行方 / 官网链接：`,
+          `- 类别（加密 U 卡 / 海外数字银行 / 港卡 / 券商卡 / 内测新卡）：`,
+          `- 卡组织（Visa / Mastercard）：`,
+          `- 开卡费 / 年费 / 换汇费（如不确定可填“待核验”）：`,
+          `- CN 身份/护照申请情况：`,
+          `- 备注或实测体验：`,
+        ].join("\n")
+      : [
+          `### New Card Details`,
+          `- Card Name:`,
+          `- Issuer / Official Website:`,
+          `- Category (Crypto Card / Neobank / HK Bank / Brokerage / Waitlist):`,
+          `- Network (Visa / Mastercard):`,
+          `- Fees (Issuance / Annual / FX — write "Unknown" if unsure):`,
+          `- KYC & Regional Availability:`,
+          `- Notes / Real-world billing experience:`,
+        ].join("\n");
+
+  const params = new URLSearchParams({
+    title,
+    labels: "new-card",
+    body,
+  });
+  return `${SITE_CONFIG.repoUrl}/issues/new?${params.toString()}`;
+}

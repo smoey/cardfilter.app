@@ -1,6 +1,8 @@
 import type { CryptoCard, ScenarioDefinition } from "@/types/card";
 import { EXTRA_CRYPTO_CARDS } from "./cards-extra";
 import { WAVE2_CRYPTO_CARDS } from "./cards-wave2";
+import { WAVE3_CRYPTO_CARDS } from "./cards-wave3";
+import { WAVE4_CRYPTO_CARDS } from "./cards-wave4";
 
 export const SCENARIOS: ScenarioDefinition[] = [
   {
@@ -103,6 +105,7 @@ export const SCENARIOS: ScenarioDefinition[] = [
 const CORE_CRYPTO_CARDS: CryptoCard[] = [
   {
     slug: "etherfi-cash",
+    pricingUrl: "https://help.ether.fi/en/articles/833743-why-is-there-a-10-fee-for-my-virtual-cash-card",
     name: "ether.fi Cash",
     issuer: "ether.fi",
     network: "Visa",
@@ -206,6 +209,7 @@ const CORE_CRYPTO_CARDS: CryptoCard[] = [
   },
   {
     slug: "redotpay",
+    pricingUrl: "https://helpcenter.redotpay.com/en/articles/10566200-are-there-any-fees-for-getting-a-card",
     name: "RedotPay Card",
     issuer: "RedotPay",
     network: "Visa",
@@ -311,6 +315,7 @@ const CORE_CRYPTO_CARDS: CryptoCard[] = [
   },
   {
     slug: "kast-card",
+    pricingUrl: "https://concierge.kast.xyz/hc/en-us/articles/9850062738703-What-Are-the-Fees-and-Conditions-for-KAST-Cards-and-Accounts",
     name: "KAST Card",
     issuer: "KAST",
     network: "Visa",
@@ -414,6 +419,7 @@ const CORE_CRYPTO_CARDS: CryptoCard[] = [
   },
   {
     slug: "bybit-card",
+    pricingUrl: "https://www.bybit.com/en/help-center/article/Fees-and-Spending-Limits-Bybit-Card",
     name: "Bybit Card",
     issuer: "Bybit",
     network: "Mastercard",
@@ -517,6 +523,7 @@ const CORE_CRYPTO_CARDS: CryptoCard[] = [
   },
   {
     slug: "bitget-wallet-card",
+    pricingUrl: "https://www.bitget.com/support/articles/12560603803519",
     name: "Bitget Wallet Card",
     issuer: "Bitget Wallet",
     network: "Visa",
@@ -620,6 +627,7 @@ const CORE_CRYPTO_CARDS: CryptoCard[] = [
   },
   {
     slug: "plasma-one",
+    pricingUrl: "https://www.plasma.org/learn/plasma-one-memberships",
     name: "Plasma One",
     issuer: "Plasma",
     network: "Visa",
@@ -822,6 +830,7 @@ const CORE_CRYPTO_CARDS: CryptoCard[] = [
   },
   {
     slug: "nexo-card",
+    pricingUrl: "https://support.nexo.com/article/what-are-the-limits-and-fees-of-the-nexo-card",
     name: "Nexo Card",
     issuer: "Nexo",
     network: "Mastercard",
@@ -923,6 +932,7 @@ const CORE_CRYPTO_CARDS: CryptoCard[] = [
   },
   {
     slug: "tria-signature",
+    pricingUrl: "https://docs.tria.so/card-terms-international",
     name: "Tria Signature",
     issuer: "Tria",
     network: "Visa",
@@ -1022,6 +1032,7 @@ const CORE_CRYPTO_CARDS: CryptoCard[] = [
   },
   {
     slug: "coca-card",
+    pricingUrl: "https://help.coca.xyz/support/solutions/articles/205000075586-coca-fees-and-limits",
     name: "COCA Visa Card",
     issuer: "COCA",
     network: "Visa",
@@ -1121,6 +1132,7 @@ const CORE_CRYPTO_CARDS: CryptoCard[] = [
   },
   {
     slug: "cryptocom-pro",
+    pricingUrl: "https://help.crypto.com/en/articles/5966563-crypto-com-prepaid-visa-card-fees-and-limits-united-states",
     name: "Crypto.com Pro",
     issuer: "Crypto.com",
     network: "Visa",
@@ -1323,6 +1335,8 @@ export const CRYPTO_CARDS: CryptoCard[] = [
   ...CORE_CRYPTO_CARDS,
   ...EXTRA_CRYPTO_CARDS,
   ...WAVE2_CRYPTO_CARDS,
+  ...WAVE3_CRYPTO_CARDS,
+  ...WAVE4_CRYPTO_CARDS,
 ];
 
 export function getCardBySlug(slug: string): CryptoCard | undefined {

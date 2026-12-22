@@ -7,11 +7,18 @@ import {
   ArrowRight,
   ArrowUpRight,
   CheckCircle2,
+  Flag,
   GitCompare,
+  Plus,
   ShieldCheck,
 } from "lucide-react";
 import { CRYPTO_CARDS, getCardBySlug } from "@/data/cards";
 import { getAffiliateLink } from "@/config/affiliates";
+import {
+  buildCardFeedbackUrl,
+  buildSubmitCardUrl,
+  isFieldUnverified,
+} from "@/lib/card-catalog";
 import { isValidLocale, UI_COPY, localePath } from "@/lib/i18n";
 import {
   buildBreadcrumbSchema,
@@ -20,7 +27,11 @@ import {
 } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
 import { CardVisual } from "@/components/CardVisual";
-import { CnEligibilityBadge, MerchantStatusBadge } from "@/components/StatusPill";
+import {
+  CardStatusBadge,
+  CnEligibilityBadge,
+  MerchantStatusBadge,
+} from "@/components/StatusPill";
 import { FavoriteButton } from "@/components/FavoriteButton";
 
 export function generateStaticParams() {
@@ -70,7 +81,12 @@ export default async function CardDetailPage({
   const t = UI_COPY[locale].detail;
   const cardT = UI_COPY[locale].card;
   const affiliate = getAffiliateLink(card.slug);
-  const peers = CRYPTO_CARDS.filter((c) => c.slug !== card.slug).slice(0, 4);
+  const peers = CRYPTO_CARDS.filter(
+    (c) => c.slug !== card.slug && c.status !== "discontinued"
+  ).slice(0, 4);
+  const replacements = (card.replacementSlugs ?? [])
+    .map((s) => getCardBySlug(s))
+    .filter((c): c is NonNullable<typeof c> => Boolean(c));
   const { productSchema, faqSchema, faqs } = buildCardSchemas(card, locale);
   const breadcrumbSchema = buildBreadcrumbSchema([
     { name: locale === "en" ? "Home" : "首页", url: `${localePath(locale, "/")}` },
@@ -80,6 +96,41 @@ export default async function CardDetailPage({
   return (
     <div className="mx-auto max-w-6xl px-3.5 py-4 sm:px-6 sm:py-6 space-y-6 sm:space-y-8 min-w-0">
       <JsonLd data={[productSchema, faqSchema, breadcrumbSchema]} />
+
+      {/* Discontinued Tombstone Banner with Active Replacements */}
+      {card.status === "discontinued" && (
+        <section className="rounded-2xl border border-rose-200/80 dark:border-rose-500/30 bg-rose-50/70 dark:bg-rose-500/10 p-4 sm:p-5 space-y-3">
+          <div className="flex items-start gap-2.5">
+            <AlertTriangle className="h-4 w-4 shrink-0 text-rose-600 dark:text-rose-400 mt-0.5" />
+            <div className="space-y-1">
+              <h2 className="text-sm font-bold text-rose-950 dark:text-rose-200">
+                {locale === "zh"
+                  ? `${card.name} 已停发或停止新用户申请`
+                  : `${card.name} is discontinued or closed to new applicants`}
+              </h2>
+              <p className="text-xs text-rose-800/90 dark:text-rose-200/80 leading-relaxed">
+                {locale === "zh"
+                  ? "本页面保留作历史费率归档。建议优先选择下方当前活跃、实测可用的替代卡片："
+                  : "This page is preserved for historical fee reference. Consider these active, audited alternatives instead:"}
+              </p>
+            </div>
+          </div>
+          {replacements.length > 0 && (
+            <div className="grid gap-2 sm:grid-cols-3 pt-1">
+              {replacements.map((alt) => (
+                <Link
+                  key={alt.slug}
+                  href={`${localePath(locale, `/cards/${alt.slug}`)}`}
+                  className="flex items-center justify-between rounded-xl border border-rose-200/70 dark:border-rose-500/20 bg-white dark:bg-zinc-900 px-3 py-2 text-xs font-semibold text-zinc-900 dark:text-zinc-100 hover:border-emerald-500 transition-colors"
+                >
+                  <span className="truncate">{alt.name}</span>
+                  <ArrowRight className="h-3.5 w-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" />
+                </Link>
+              ))}
+            </div>
+          )}
+        </section>
+      )}
 
       {/* Compact Hero */}
       <section className="rounded-2xl lg-backdrop-hero p-4 sm:p-6 space-y-5">
@@ -109,10 +160,14 @@ export default async function CardDetailPage({
 
           <div className="md:col-span-7 space-y-3.5">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="inline-flex items-center gap-1.5 rounded-md bg-emerald-500/10 px-2 py-0.5 text-[11px] font-semibold text-emerald-700 dark:text-emerald-400">
-                <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-                {locale === "zh" ? "实测核验" : "Audited"}
-              </span>
+              {card.status === "active" ? (
+                <span className="inline-flex items-center gap-1.5 rounded-md bg-emerald-500/10 px-2 py-0.5 text-[11px] font-semibold text-emerald-700 dark:text-emerald-400">
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+                  {locale === "zh" ? "实测核验" : "Audited"}
+                </span>
+              ) : (
+                <CardStatusBadge status={card.status} locale={locale} />
+              )}
               <CnEligibilityBadge
                 status={card.eligibility.cnEligibility}
                 locale={locale}
@@ -177,9 +232,13 @@ export default async function CardDetailPage({
                 {locale === "en" ? "Virtual Card Issue" : "虚拟卡开卡费"}
               </dt>
               <dd className="font-mono font-semibold text-zinc-900 dark:text-zinc-100 tabular-nums">
-                {card.fees.virtualIssuanceUsd === 0
-                  ? cardT.free
-                  : `$${card.fees.virtualIssuanceUsd}`}
+                {isFieldUnverified(card, "issuance")
+                  ? locale === "zh"
+                    ? "待核验"
+                    : "Pending"
+                  : card.fees.virtualIssuanceUsd === 0
+                    ? cardT.free
+                    : `$${card.fees.virtualIssuanceUsd}`}
               </dd>
             </div>
             <div className="flex justify-between py-2.5">
@@ -187,11 +246,15 @@ export default async function CardDetailPage({
                 {locale === "en" ? "Physical Card Issue" : "实体卡开卡/邮寄费"}
               </dt>
               <dd className="font-mono font-semibold text-zinc-900 dark:text-zinc-100 tabular-nums">
-                {card.fees.physicalIssuanceUsd === null
-                  ? "—"
-                  : card.fees.physicalIssuanceUsd === 0
-                    ? cardT.free
-                    : `$${card.fees.physicalIssuanceUsd}`}
+                {isFieldUnverified(card, "issuance")
+                  ? locale === "zh"
+                    ? "待核验"
+                    : "Pending"
+                  : card.fees.physicalIssuanceUsd === null
+                    ? "—"
+                    : card.fees.physicalIssuanceUsd === 0
+                      ? cardT.free
+                      : `$${card.fees.physicalIssuanceUsd}`}
               </dd>
             </div>
             <div className="flex justify-between py-2.5">
@@ -199,9 +262,13 @@ export default async function CardDetailPage({
                 {cardT.annualFee}
               </dt>
               <dd className="font-mono font-semibold text-zinc-900 dark:text-zinc-100 tabular-nums">
-                {card.fees.annualFeeUsd === 0
-                  ? cardT.free
-                  : `$${card.fees.annualFeeUsd}/yr`}
+                {isFieldUnverified(card, "annualFee")
+                  ? locale === "zh"
+                    ? "待核验"
+                    : "Pending"
+                  : card.fees.annualFeeUsd === 0
+                    ? cardT.free
+                    : `$${card.fees.annualFeeUsd}/yr`}
               </dd>
             </div>
             <div className="flex justify-between py-2.5">
@@ -209,7 +276,11 @@ export default async function CardDetailPage({
                 {locale === "en" ? "Crypto Conversion Fee" : "加密货币兑换费"}
               </dt>
               <dd className="font-mono font-semibold text-zinc-900 dark:text-zinc-100 tabular-nums">
-                {card.fees.cryptoConversionPct}%
+                {isFieldUnverified(card, "fx")
+                  ? locale === "zh"
+                    ? "待核验"
+                    : "Pending"
+                  : `${card.fees.cryptoConversionPct}%`}
               </dd>
             </div>
             <div className="flex justify-between py-2.5">
@@ -217,7 +288,11 @@ export default async function CardDetailPage({
                 {locale === "en" ? "USD / Non-USD FX Fee" : "美元 / 非美元换汇费"}
               </dt>
               <dd className="font-mono font-semibold text-zinc-900 dark:text-zinc-100 tabular-nums">
-                {card.fees.fxUsdPct}% / {card.fees.fxNonUsdPct}%
+                {isFieldUnverified(card, "fx")
+                  ? locale === "zh"
+                    ? "待核验"
+                    : "Pending"
+                  : `${card.fees.fxUsdPct}% / ${card.fees.fxNonUsdPct}%`}
               </dd>
             </div>
             <div className="pt-2.5">
@@ -372,6 +447,42 @@ export default async function CardDetailPage({
               </p>
             </div>
           ))}
+        </div>
+      </section>
+
+      {/* Crowd-sourced Fee / KYC Correction & New Card Submission Strip */}
+      <section className="rounded-2xl border border-zinc-200/80 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/50 p-4 sm:p-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="space-y-1">
+          <h2 className="text-sm font-bold text-zinc-950 dark:text-zinc-50">
+            {locale === "zh"
+              ? "发现费率涨价、返现变更或 CN KYC 政策调整？"
+              : "Spotted a fee hike, cap change, or KYC update?"}
+          </h2>
+          <p className="text-xs text-zinc-600 dark:text-zinc-400">
+            {locale === "zh"
+              ? `当前核验日期 ${card.verifiedAt} · 一键提交变动反馈，帮助维护全站实测数据。`
+              : `Last verified ${card.verifiedAt} · Submit a quick report to keep CardFilter accurate.`}
+          </p>
+        </div>
+        <div className="flex flex-wrap items-center gap-2 shrink-0">
+          <a
+            href={buildCardFeedbackUrl(card, locale)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-3 text-xs font-semibold text-zinc-800 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
+          >
+            <Flag className="h-3.5 w-3.5 text-amber-600 dark:text-amber-400" />
+            <span>{locale === "zh" ? "一键纠错" : "Report Update"}</span>
+          </a>
+          <a
+            href={buildSubmitCardUrl(locale)}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-zinc-950 dark:bg-zinc-100 px-3 text-xs font-semibold text-white dark:text-zinc-950 hover:bg-zinc-800 dark:hover:bg-zinc-200 transition-colors"
+          >
+            <Plus className="h-3.5 w-3.5" />
+            <span>{locale === "zh" ? "提交新卡" : "Submit Card"}</span>
+          </a>
         </div>
       </section>
 

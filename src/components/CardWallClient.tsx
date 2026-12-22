@@ -10,6 +10,7 @@ import {
   CheckCircle2,
   ChevronDown,
   GitCompare,
+  Plus,
   RotateCcw,
   Search,
   X,
@@ -17,10 +18,11 @@ import {
 import type { CryptoCard, CustodyType, Locale, ScenarioSlug } from "@/types/card";
 import { SCENARIOS } from "@/data/cards";
 import { UI_COPY, localePath } from "@/lib/i18n";
+import { buildSubmitCardUrl, isFieldUnverified } from "@/lib/card-catalog";
 import { getAffiliateLink } from "@/config/affiliates";
 import { useFavorites } from "@/hooks/useFavorites";
 import { CardVisual } from "./CardVisual";
-import { CnEligibilityBadge } from "./StatusPill";
+import { CardStatusBadge, CnEligibilityBadge } from "./StatusPill";
 import { FavoriteButton } from "./FavoriteButton";
 import { toast } from "@/components/liquid-glass/glass-toast";
 
@@ -48,7 +50,12 @@ export function CardWallClient({
   const [applePayOnly, setApplePayOnly] = useState(false);
   const [aiVerifiedOnly, setAiVerifiedOnly] = useState(false);
   const [savedOnly, setSavedOnly] = useState(false);
+  const [showDiscontinued, setShowDiscontinued] = useState(false);
   const [sortBy, setSortBy] = useState<SortKey>("volume");
+  const hasDiscontinued = useMemo(
+    () => cards.some((c) => c.status === "discontinued"),
+    [cards]
+  );
   const [selectedSlugs, setSelectedSlugs] = useState<string[]>([]);
   const { favorites, count: favCount, hydrated: favHydrated } = useFavorites();
 
@@ -69,6 +76,7 @@ export function CardWallClient({
   const filteredCards = useMemo(() => {
     const q = query.trim().toLowerCase();
     const list = cards.filter((card) => {
+      if (card.status === "discontinued" && !showDiscontinued && !q) return false;
       if (scenario !== "all" && !card.scenarios.includes(scenario)) return false;
       if (network !== "all" && card.network !== network) return false;
       if (custody !== "all" && card.custody !== custody) return false;
@@ -127,6 +135,7 @@ export function CardWallClient({
     applePayOnly,
     aiVerifiedOnly,
     savedOnly,
+    showDiscontinued,
     favorites,
     sortBy,
     locale,
@@ -365,6 +374,21 @@ export function CardWallClient({
               </span>
             </button>
 
+            {hasDiscontinued && (
+              <button
+                type="button"
+                aria-pressed={showDiscontinued}
+                onClick={() => setShowDiscontinued((v) => !v)}
+                className={`inline-flex h-7 items-center gap-1 rounded-md border px-2.5 text-[11px] font-medium transition-colors ${
+                  showDiscontinued
+                    ? "border-rose-500/40 bg-rose-500/10 text-rose-700 dark:text-rose-300"
+                    : "border-zinc-200 dark:border-zinc-800 bg-transparent text-zinc-600 dark:text-zinc-400 hover:border-zinc-300 dark:hover:border-zinc-700"
+                }`}
+              >
+                {locale === "zh" ? "含已停发卡" : "Include Discontinued"}
+              </button>
+            )}
+
             {hasActiveFilter && (
               <button
                 type="button"
@@ -377,13 +401,24 @@ export function CardWallClient({
             )}
           </div>
 
-          <span className="text-[11px] font-medium text-zinc-500 dark:text-zinc-400 tabular-nums">
-            {t.filters.showing}{" "}
-            <strong className="text-zinc-950 dark:text-zinc-100">
-              {filteredCards.length}
-            </strong>{" "}
-            {t.filters.cardsUnit}
-          </span>
+          <div className="flex items-center gap-3">
+            <a
+              href={buildSubmitCardUrl(locale)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex h-7 items-center gap-1 rounded-md border border-zinc-200 dark:border-zinc-800 px-2 text-[11px] font-medium text-zinc-600 dark:text-zinc-400 hover:border-zinc-300 dark:hover:border-zinc-700 hover:text-zinc-950 dark:hover:text-zinc-100 transition-colors"
+            >
+              <Plus className="h-3 w-3" />
+              <span>{locale === "zh" ? "提交新卡" : "Submit Card"}</span>
+            </a>
+            <span className="text-[11px] font-medium text-zinc-500 dark:text-zinc-400 tabular-nums">
+              {t.filters.showing}{" "}
+              <strong className="text-zinc-950 dark:text-zinc-100">
+                {filteredCards.length}
+              </strong>{" "}
+              {t.filters.cardsUnit}
+            </span>
+          </div>
         </div>
       </div>
 
@@ -413,7 +448,8 @@ export function CardWallClient({
 
               {/* Header badges + Quick Bookmark */}
               <div className="mt-3 flex items-center justify-between gap-2 min-w-0">
-                <div className="min-w-0 truncate">
+                <div className="flex items-center gap-1.5 min-w-0 truncate">
+                  <CardStatusBadge status={card.status} locale={locale} />
                   <CnEligibilityBadge
                     status={card.eligibility.cnEligibility}
                     locale={locale}
@@ -462,12 +498,20 @@ export function CardWallClient({
                     {t.card.baseCashback}
                   </p>
                   <p className="mt-0.5 text-[13px] font-bold text-emerald-700 dark:text-emerald-400 tabular-nums truncate">
-                    {card.rewards.baseCashbackPct}%
-                    {card.rewards.maxCashbackPct >
-                      card.rewards.baseCashbackPct && (
-                      <span className="ml-1 text-[10px] font-normal text-zinc-500 dark:text-zinc-400">
-                        ({t.card.upTo} {card.rewards.maxCashbackPct}%)
+                    {isFieldUnverified(card, "cashback") ? (
+                      <span className="text-zinc-400 dark:text-zinc-500 font-medium">
+                        {locale === "zh" ? "待核验" : "TBD"}
                       </span>
+                    ) : (
+                      <>
+                        {card.rewards.baseCashbackPct}%
+                        {card.rewards.maxCashbackPct >
+                          card.rewards.baseCashbackPct && (
+                          <span className="ml-1 text-[10px] font-normal text-zinc-500 dark:text-zinc-400">
+                            ({t.card.upTo} {card.rewards.maxCashbackPct}%)
+                          </span>
+                        )}
+                      </>
                     )}
                   </p>
                 </div>
@@ -477,10 +521,18 @@ export function CardWallClient({
                     {t.card.fxConv}
                   </p>
                   <p className="mt-0.5 text-[13px] font-bold text-zinc-900 dark:text-zinc-100 tabular-nums truncate">
-                    {card.fees.cryptoConversionPct}%+{card.fees.fxNonUsdPct}%
-                    <span className="ml-1 text-[10px] font-normal text-zinc-400 dark:text-zinc-500">
-                      ({combinedFx.toFixed(1)}%)
-                    </span>
+                    {isFieldUnverified(card, "fx") ? (
+                      <span className="text-zinc-400 dark:text-zinc-500 font-medium">
+                        {locale === "zh" ? "待核验" : "TBD"}
+                      </span>
+                    ) : (
+                      <>
+                        {card.fees.cryptoConversionPct}%+{card.fees.fxNonUsdPct}%
+                        <span className="ml-1 text-[10px] font-normal text-zinc-400 dark:text-zinc-500">
+                          ({combinedFx.toFixed(1)}%)
+                        </span>
+                      </>
+                    )}
                   </p>
                 </div>
 
@@ -489,9 +541,13 @@ export function CardWallClient({
                     {t.card.annualFee}
                   </p>
                   <p className="mt-0.5 text-xs font-semibold text-zinc-900 dark:text-zinc-100 tabular-nums">
-                    {card.fees.annualFeeUsd === 0
-                      ? t.card.free
-                      : `$${card.fees.annualFeeUsd}/yr`}
+                    {isFieldUnverified(card, "annualFee")
+                      ? locale === "zh"
+                        ? "待核验"
+                        : "TBD"
+                      : card.fees.annualFeeUsd === 0
+                        ? t.card.free
+                        : `$${card.fees.annualFeeUsd}/yr`}
                   </p>
                 </div>
 
@@ -500,9 +556,13 @@ export function CardWallClient({
                     {t.card.virtualFee}
                   </p>
                   <p className="mt-0.5 text-xs font-semibold text-zinc-900 dark:text-zinc-100 tabular-nums">
-                    {card.fees.virtualIssuanceUsd === 0
-                      ? t.card.free
-                      : `$${card.fees.virtualIssuanceUsd}`}
+                    {isFieldUnverified(card, "issuance")
+                      ? locale === "zh"
+                        ? "待核验"
+                        : "TBD"
+                      : card.fees.virtualIssuanceUsd === 0
+                        ? t.card.free
+                        : `$${card.fees.virtualIssuanceUsd}`}
                   </p>
                 </div>
               </div>

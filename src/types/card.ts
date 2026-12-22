@@ -8,11 +8,22 @@ export interface LocalizedText {
 export type CardNetwork = "Visa" | "Mastercard";
 export type CustodyType = "self-custody" | "custodial" | "hybrid";
 export type CardType = "debit" | "credit" | "prepaid";
+export type CardStatus = "active" | "waitlist" | "discontinued" | "watchlist";
+export type CardCategory = "crypto" | "neobank" | "hk-bank" | "brokerage";
+export type MaintenanceTier = 1 | 2 | 3;
+export type UnverifiedField =
+  | "issuance"
+  | "annualFee"
+  | "fx"
+  | "cashback"
+  | "kyc";
+
 export type CnEligibility =
   | "supported"
   | "passport-only"
   | "restricted"
-  | "not-supported";
+  | "not-supported"
+  | "unknown";
 export type MerchantSupport = "verified" | "partial" | "blocked" | "untested";
 
 export type ScenarioSlug =
@@ -28,11 +39,29 @@ export interface CryptoCard {
   slug: string;
   name: string;
   issuer: string;
+  /** Stable issuer key for grouping multiple tiers/regional variants (e.g. "etherfi", "kast") */
+  issuerId?: string;
+  /** Optional product tier label (e.g. "Core", "Luxe", "Metal") */
+  tierName?: string;
+  /** Product category for scaling beyond crypto cards into neobanks, HK banks & brokerages */
+  category?: CardCategory;
+  /** 1 = Core high-conversion card (weekly/biweekly audit), 2 = Long-tail active (monthly), 3 = Waitlist/Discontinued */
+  maintenanceTier?: MaintenanceTier;
   network: CardNetwork;
   cardType: CardType;
   custody: CustodyType;
-  status: "active" | "watchlist";
+  status: CardStatus;
   verifiedAt: string;
+  /** Last automated URL/hash monitor timestamp (YYYY-MM-DD) */
+  lastCheckedAt?: string;
+  /** Official fee/pricing schedule URL for automated diff monitoring */
+  pricingUrl?: string;
+  /** Official terms or KYC eligibility URL */
+  termsUrl?: string;
+  /** Honest markers for long-tail cards where specific fields are pending verification */
+  unverifiedFields?: UnverifiedField[];
+  /** Recommended active alternative card slugs when status === "discontinued" */
+  replacementSlugs?: string[];
   monthlyVolumeUsd: number | null;
   visual: {
     /** Explicit CSS background gradient so it never gets purged by Tailwind */

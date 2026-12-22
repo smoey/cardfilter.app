@@ -7,6 +7,7 @@ export const SITE_CONFIG = {
   brandShort: "CardFilter",
   domain: SITE_DOMAIN,
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL || `https://${SITE_DOMAIN}`,
+  repoUrl: "https://github.com/smoey/cardfilter.app",
   twitterHandle: "@cardfilterapp",
   contactEmail: `hello@${SITE_DOMAIN}`,
   tagline: {
