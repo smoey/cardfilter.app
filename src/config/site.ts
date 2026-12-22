@@ -1,0 +1,26 @@
+import type { Locale } from "@/types/card";
+
+const SITE_DOMAIN = "cardfilter.app";
+
+export const SITE_CONFIG = {
+  brandName: "CardFilter",
+  brandShort: "CardFilter",
+  domain: SITE_DOMAIN,
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || `https://${SITE_DOMAIN}`,
+  twitterHandle: "@cardfilterapp",
+  contactEmail: `hello@${SITE_DOMAIN}`,
+  tagline: {
+    en: "Compare 80+ Crypto Cards: True Fees, Cashback, AI Billing & Tools (2026)",
+    zh: "2026 全球加密卡与 U 卡实测筛选：真实损耗、返现、AI 订阅与实用工具",
+  },
+  description: {
+    en: "Compare 80+ live crypto cards & stablecoin debit cards on CardFilter. Calculate true net cost after FX spreads and monthly caps, verify ChatGPT/Claude billing, read opening guides, and use 10 free card tools.",
+    zh: "CardFilter 收录 80+ 全球活跃加密卡与 U 卡，透明测算换汇点差、返现上限与 CN 申请门槛，提供 ChatGPT/Claude 扣费实测、开卡攻略资讯以及 10 款免费实用工具。",
+  },
+  defaultLocale: "en" as Locale,
+  locales: ["en", "zh"] as const,
+  dataUpdatedLabel: {
+    en: "Verified Dec 2026",
+    zh: "数据核验于 2026 年 12 月",
+  },
+};

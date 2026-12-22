@@ -1,0 +1,631 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import {
+  ArrowUpRight,
+  Bookmark,
+  Check,
+  CheckCircle2,
+  ChevronDown,
+  GitCompare,
+  RotateCcw,
+  Search,
+  X,
+} from "lucide-react";
+import type { CryptoCard, CustodyType, Locale, ScenarioSlug } from "@/types/card";
+import { SCENARIOS } from "@/data/cards";
+import { UI_COPY } from "@/lib/i18n";
+import { getAffiliateLink } from "@/config/affiliates";
+import { useFavorites } from "@/hooks/useFavorites";
+import { CardVisual } from "./CardVisual";
+import { CnEligibilityBadge } from "./StatusPill";
+import { FavoriteButton } from "./FavoriteButton";
+import { toast } from "@/components/liquid-glass/glass-toast";
+
+interface CardWallClientProps {
+  cards: CryptoCard[];
+  locale: Locale;
+  initialScenario?: ScenarioSlug | "all";
+}
+
+type SortKey = "cashback" | "volume" | "lowest-fee";
+
+export function CardWallClient({
+  cards,
+  locale,
+  initialScenario = "all",
+}: CardWallClientProps) {
+  const router = useRouter();
+  const t = UI_COPY[locale];
+
+  const [query, setQuery] = useState("");
+  const [scenario, setScenario] = useState<ScenarioSlug | "all">(initialScenario);
+  const [network, setNetwork] = useState<"all" | "Visa" | "Mastercard">("all");
+  const [custody, setCustody] = useState<"all" | CustodyType>("all");
+  const [cnOnly, setCnOnly] = useState(false);
+  const [applePayOnly, setApplePayOnly] = useState(false);
+  const [aiVerifiedOnly, setAiVerifiedOnly] = useState(false);
+  const [savedOnly, setSavedOnly] = useState(false);
+  const [sortBy, setSortBy] = useState<SortKey>("volume");
+  const [selectedSlugs, setSelectedSlugs] = useState<string[]>([]);
+  const { favorites, count: favCount, hydrated: favHydrated } = useFavorites();
+
+  const scenarioOptions = useMemo(
+    () => [
+      {
+        value: "all" as const,
+        label: locale === "en" ? "All Live" : "全部活跃",
+      },
+      ...SCENARIOS.map((s) => ({
+        value: s.slug,
+        label: s.shortLabel[locale],
+      })),
+    ],
+    [locale]
+  );
+
+  const filteredCards = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    const list = cards.filter((card) => {
+      if (scenario !== "all" && !card.scenarios.includes(scenario)) return false;
+      if (network !== "all" && card.network !== network) return false;
+      if (custody !== "all" && card.custody !== custody) return false;
+      if (
+        cnOnly &&
+        card.eligibility.cnEligibility !== "supported" &&
+        card.eligibility.cnEligibility !== "passport-only"
+      ) {
+        return false;
+      }
+      if (applePayOnly && !card.wallets.applePay) return false;
+      if (savedOnly && !favorites.includes(card.slug)) return false;
+      if (
+        aiVerifiedOnly &&
+        !(
+          card.aiSaasMatrix.chatgpt === "verified" &&
+          card.aiSaasMatrix.claude === "verified"
+        )
+      ) {
+        return false;
+      }
+      if (q) {
+        const haystack = [
+          card.name,
+          card.issuer,
+          card.network,
+          card.custody,
+          card.summary[locale],
+          ...card.supportedAssets,
+        ]
+          .join(" ")
+          .toLowerCase();
+        if (!haystack.includes(q)) return false;
+      }
+      return true;
+    });
+
+    return [...list].sort((a, b) => {
+      if (sortBy === "cashback") {
+        return b.rewards.baseCashbackPct - a.rewards.baseCashbackPct;
+      }
+      if (sortBy === "lowest-fee") {
+        const feeA = a.fees.cryptoConversionPct + a.fees.fxNonUsdPct;
+        const feeB = b.fees.cryptoConversionPct + b.fees.fxNonUsdPct;
+        return feeA - feeB;
+      }
+      return (b.monthlyVolumeUsd ?? 0) - (a.monthlyVolumeUsd ?? 0);
+    });
+  }, [
+    cards,
+    query,
+    scenario,
+    network,
+    custody,
+    cnOnly,
+    applePayOnly,
+    aiVerifiedOnly,
+    savedOnly,
+    favorites,
+    sortBy,
+    locale,
+  ]);
+
+  const toggleCompare = (slug: string) => {
+    const card = cards.find((c) => c.slug === slug);
+    setSelectedSlugs((prev) => {
+      if (prev.includes(slug)) {
+        if (card) {
+          toast.info(
+            locale === "zh"
+              ? `已移出对比：${card.name}`
+              : `Removed ${card.name} from compare`
+          );
+        }
+        return prev.filter((s) => s !== slug);
+      }
+      if (prev.length >= 4) {
+        toast.warning(
+          locale === "zh"
+            ? "最多同时对比 4 张卡"
+            : "You can compare up to 4 cards at once"
+        );
+        return prev;
+      }
+      if (card) {
+        toast.success(
+          locale === "zh"
+            ? `已加入对比：${card.name}`
+            : `Added ${card.name} to compare`
+        );
+      }
+      return [...prev, slug];
+    });
+  };
+
+  const resetFilters = () => {
+    setQuery("");
+    setScenario("all");
+    setNetwork("all");
+    setCustody("all");
+    setCnOnly(false);
+    setApplePayOnly(false);
+    setAiVerifiedOnly(false);
+    setSavedOnly(false);
+  };
+
+  const handleGoCompare = () => {
+    if (selectedSlugs.length === 2) {
+      router.push(
+        `/${locale}/compare/${selectedSlugs[0]}-vs-${selectedSlugs[1]}`
+      );
+      return;
+    }
+    router.push(`/${locale}/compare?cards=${selectedSlugs.join(",")}`);
+  };
+
+  const hasActiveFilter =
+    query !== "" ||
+    scenario !== "all" ||
+    network !== "all" ||
+    custody !== "all" ||
+    cnOnly ||
+    applePayOnly ||
+    aiVerifiedOnly ||
+    savedOnly;
+
+  const selectClass =
+    "h-9 w-full min-w-0 appearance-none rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 pl-2.5 pr-7 text-xs font-medium text-zinc-900 dark:text-zinc-100 focus:border-zinc-400 dark:focus:border-zinc-600 focus:outline-none truncate";
+
+  return (
+    <div className="space-y-4 min-w-0">
+      {/* Compact, zero-bloat Fintech Filter Bar */}
+      <div className="rounded-2xl surface-card p-3 sm:p-4 space-y-3 min-w-0">
+        {/* Single-row horizontally scrollable scenario pills (never wraps into a stadium blob) */}
+        <div
+          role="tablist"
+          aria-label={locale === "zh" ? "场景筛选" : "Scenario filter"}
+          className="flex items-center gap-1.5 overflow-x-auto no-scrollbar -mx-0.5 px-0.5 pb-0.5"
+        >
+          {scenarioOptions.map((opt) => {
+            const active = scenario === opt.value;
+            return (
+              <button
+                key={opt.value}
+                type="button"
+                role="tab"
+                aria-selected={active}
+                onClick={() => setScenario(opt.value)}
+                className={`shrink-0 h-8 rounded-lg px-3 text-xs font-medium transition-[background-color,color,transform] duration-150 active:scale-[0.97] ${
+                  active
+                    ? "bg-zinc-950 text-white dark:bg-zinc-100 dark:text-zinc-950"
+                    : "bg-zinc-100/80 dark:bg-zinc-800/70 text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-100"
+                }`}
+              >
+                {opt.label}
+              </button>
+            );
+          })}
+        </div>
+
+        {/* Search + 3 compact selects in one crisp responsive grid */}
+        <div className="grid grid-cols-3 gap-2 md:grid-cols-12">
+          <div className="relative col-span-3 md:col-span-5 min-w-0">
+            <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-zinc-400" />
+            <input
+              id="card-search-input"
+              type="text"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder={t.filters.searchPlaceholder}
+              aria-label={locale === "zh" ? "关键词搜索" : "Search cards"}
+              className="h-9 w-full min-w-0 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 pl-8 pr-8 text-xs text-zinc-950 dark:text-zinc-100 placeholder:text-zinc-400 dark:placeholder:text-zinc-500 focus:border-zinc-400 dark:focus:border-zinc-600 focus:outline-none"
+            />
+            {query && (
+              <button
+                type="button"
+                onClick={() => setQuery("")}
+                aria-label={locale === "zh" ? "清空搜索" : "Clear search"}
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200"
+              >
+                <X className="h-3.5 w-3.5" />
+              </button>
+            )}
+          </div>
+
+          <div className="relative col-span-1 md:col-span-2 min-w-0">
+            <select
+              aria-label={locale === "zh" ? "卡组织" : "Network"}
+              value={network}
+              onChange={(e) =>
+                setNetwork(e.target.value as "all" | "Visa" | "Mastercard")
+              }
+              className={selectClass}
+            >
+              <option value="all">
+                {locale === "zh" ? "卡组织" : "Network"}
+              </option>
+              <option value="Visa">Visa</option>
+              <option value="Mastercard">Mastercard</option>
+            </select>
+            <ChevronDown className="pointer-events-none absolute right-2 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-zinc-400" />
+          </div>
+
+          <div className="relative col-span-1 md:col-span-2 min-w-0">
+            <select
+              aria-label={locale === "zh" ? "托管模式" : "Custody"}
+              value={custody}
+              onChange={(e) =>
+                setCustody(e.target.value as "all" | CustodyType)
+              }
+              className={selectClass}
+            >
+              <option value="all">
+                {locale === "zh" ? "托管模式" : "Custody"}
+              </option>
+              <option value="self-custody">{t.filters.selfCustody}</option>
+              <option value="custodial">{t.filters.custodial}</option>
+              <option value="hybrid">{t.filters.hybrid}</option>
+            </select>
+            <ChevronDown className="pointer-events-none absolute right-2 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-zinc-400" />
+          </div>
+
+          <div className="relative col-span-1 md:col-span-3 min-w-0">
+            <select
+              aria-label={t.filters.sortLabel}
+              value={sortBy}
+              onChange={(e) => setSortBy(e.target.value as SortKey)}
+              className={selectClass}
+            >
+              <option value="volume">{t.filters.sortVolume}</option>
+              <option value="cashback">{t.filters.sortNet}</option>
+              <option value="lowest-fee">{t.filters.sortLowestFee}</option>
+            </select>
+            <ChevronDown className="pointer-events-none absolute right-2 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-zinc-400" />
+          </div>
+        </div>
+
+        {/* Compact toggle chips + result count */}
+        <div className="flex flex-wrap items-center justify-between gap-2 pt-0.5">
+          <div className="flex flex-wrap items-center gap-1.5">
+            {[
+              {
+                active: aiVerifiedOnly,
+                onClick: () => setAiVerifiedOnly((v) => !v),
+                label: locale === "zh" ? "AI 订阅实测" : "ChatGPT/Claude",
+              },
+              {
+                active: cnOnly,
+                onClick: () => setCnOnly((v) => !v),
+                label: locale === "zh" ? "CN 友好" : "CN Friendly",
+              },
+              {
+                active: applePayOnly,
+                onClick: () => setApplePayOnly((v) => !v),
+                label: "Apple Pay",
+              },
+            ].map((chip) => (
+              <button
+                key={chip.label}
+                type="button"
+                aria-pressed={chip.active}
+                onClick={chip.onClick}
+                className={`inline-flex h-7 items-center gap-1 rounded-md border px-2.5 text-[11px] font-medium transition-[background-color,border-color,color,transform] duration-150 active:scale-[0.97] ${
+                  chip.active
+                    ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400"
+                    : "border-zinc-200 dark:border-zinc-800 bg-transparent text-zinc-600 dark:text-zinc-400 hover:border-zinc-300 dark:hover:border-zinc-700"
+                }`}
+              >
+                {chip.active && <Check className="h-3 w-3" />}
+                <span>{chip.label}</span>
+              </button>
+            ))}
+
+            <button
+              type="button"
+              aria-pressed={savedOnly}
+              onClick={() => setSavedOnly((v) => !v)}
+              className={`inline-flex h-7 items-center gap-1 rounded-md border px-2.5 text-[11px] font-medium transition-[background-color,border-color,color,transform] duration-150 active:scale-[0.97] ${
+                savedOnly
+                  ? "border-amber-500/40 bg-amber-500/12 text-amber-700 dark:text-amber-300"
+                  : "border-zinc-200 dark:border-zinc-800 bg-transparent text-zinc-600 dark:text-zinc-400 hover:border-zinc-300 dark:hover:border-zinc-700"
+              }`}
+            >
+              <Bookmark
+                className={`h-3 w-3 ${
+                  savedOnly || (favHydrated && favCount > 0)
+                    ? "fill-amber-500 text-amber-500"
+                    : ""
+                }`}
+              />
+              <span>
+                {locale === "zh" ? "已收藏" : "Saved"}
+                {favHydrated && favCount > 0 ? ` (${favCount})` : ""}
+              </span>
+            </button>
+
+            {hasActiveFilter && (
+              <button
+                type="button"
+                onClick={resetFilters}
+                className="inline-flex h-7 items-center gap-1 rounded-md px-2 text-[11px] font-medium text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100"
+              >
+                <RotateCcw className="h-3 w-3" />
+                {t.filters.reset}
+              </button>
+            )}
+          </div>
+
+          <span className="text-[11px] font-medium text-zinc-500 dark:text-zinc-400 tabular-nums">
+            {t.filters.showing}{" "}
+            <strong className="text-zinc-950 dark:text-zinc-100">
+              {filteredCards.length}
+            </strong>{" "}
+            {t.filters.cardsUnit}
+          </span>
+        </div>
+      </div>
+
+      {/* Card Grid: strict min-w-0 columns, tight padding, zero horizontal overflow */}
+      <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
+        {filteredCards.map((card) => {
+          const isSelected = selectedSlugs.includes(card.slug);
+          const affiliate = getAffiliateLink(card.slug);
+          const combinedFx = card.fees.cryptoConversionPct + card.fees.fxNonUsdPct;
+
+          return (
+            <article
+              key={card.slug}
+              className={`group flex min-w-0 flex-col rounded-2xl p-3.5 sm:p-4 surface-card-interactive ${
+                isSelected
+                  ? "ring-2 ring-emerald-500/70 dark:ring-emerald-400/70"
+                  : ""
+              }`}
+            >
+              {/* Visual Card Artwork (concentric 12px radius inside 16px card) */}
+              <Link
+                href={`/${locale}/cards/${card.slug}`}
+                className="block w-full min-w-0 transition-transform duration-200 ease-[cubic-bezier(0.2,0,0,1)] group-hover:-translate-y-0.5 active:scale-[0.985]"
+              >
+                <CardVisual card={card} />
+              </Link>
+
+              {/* Header badges + Quick Bookmark */}
+              <div className="mt-3 flex items-center justify-between gap-2 min-w-0">
+                <div className="min-w-0 truncate">
+                  <CnEligibilityBadge
+                    status={card.eligibility.cnEligibility}
+                    locale={locale}
+                  />
+                </div>
+                <div className="flex items-center gap-2 shrink-0">
+                  <span className="inline-flex items-center gap-1 text-[11px] text-zinc-400 dark:text-zinc-500 tabular-nums">
+                    <CheckCircle2 className="h-3 w-3 text-emerald-500" />
+                    {card.verifiedAt}
+                  </span>
+                  <FavoriteButton
+                    slug={card.slug}
+                    name={card.name}
+                    locale={locale}
+                    variant="icon"
+                  />
+                </div>
+              </div>
+
+              {/* Title + Summary */}
+              <div className="mt-2.5 min-w-0">
+                <div className="flex items-baseline justify-between gap-2 min-w-0">
+                  <Link
+                    href={`/${locale}/cards/${card.slug}`}
+                    className="truncate text-[15px] font-bold text-zinc-950 dark:text-zinc-50 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
+                  >
+                    {card.name}
+                  </Link>
+                  <span className="shrink-0 text-[10px] font-medium uppercase tracking-wide text-zinc-400 dark:text-zinc-500">
+                    {card.custody === "self-custody"
+                      ? t.filters.selfCustody
+                      : card.custody === "hybrid"
+                        ? t.filters.hybrid
+                        : t.filters.custodial}
+                  </span>
+                </div>
+                <p className="mt-1 text-xs leading-relaxed text-zinc-600 dark:text-zinc-400 line-clamp-2">
+                  {card.summary[locale]}
+                </p>
+              </div>
+
+              {/* Key Metrics Grid (tight concentric 10px container) */}
+              <div className="mt-3 grid grid-cols-2 gap-x-3 gap-y-2 rounded-xl bg-zinc-50 dark:bg-zinc-900/70 p-2.5 ring-1 ring-zinc-900/[0.05] dark:ring-white/[0.06]">
+                <div className="min-w-0">
+                  <p className="text-[10px] text-zinc-500 dark:text-zinc-400">
+                    {t.card.baseCashback}
+                  </p>
+                  <p className="mt-0.5 text-[13px] font-bold text-emerald-700 dark:text-emerald-400 tabular-nums truncate">
+                    {card.rewards.baseCashbackPct}%
+                    {card.rewards.maxCashbackPct >
+                      card.rewards.baseCashbackPct && (
+                      <span className="ml-1 text-[10px] font-normal text-zinc-500 dark:text-zinc-400">
+                        ({t.card.upTo} {card.rewards.maxCashbackPct}%)
+                      </span>
+                    )}
+                  </p>
+                </div>
+
+                <div className="min-w-0">
+                  <p className="text-[10px] text-zinc-500 dark:text-zinc-400">
+                    {t.card.fxConv}
+                  </p>
+                  <p className="mt-0.5 text-[13px] font-bold text-zinc-900 dark:text-zinc-100 tabular-nums truncate">
+                    {card.fees.cryptoConversionPct}%+{card.fees.fxNonUsdPct}%
+                    <span className="ml-1 text-[10px] font-normal text-zinc-400 dark:text-zinc-500">
+                      ({combinedFx.toFixed(1)}%)
+                    </span>
+                  </p>
+                </div>
+
+                <div className="min-w-0">
+                  <p className="text-[10px] text-zinc-500 dark:text-zinc-400">
+                    {t.card.annualFee}
+                  </p>
+                  <p className="mt-0.5 text-xs font-semibold text-zinc-900 dark:text-zinc-100 tabular-nums">
+                    {card.fees.annualFeeUsd === 0
+                      ? t.card.free
+                      : `$${card.fees.annualFeeUsd}/yr`}
+                  </p>
+                </div>
+
+                <div className="min-w-0">
+                  <p className="text-[10px] text-zinc-500 dark:text-zinc-400">
+                    {t.card.virtualFee}
+                  </p>
+                  <p className="mt-0.5 text-xs font-semibold text-zinc-900 dark:text-zinc-100 tabular-nums">
+                    {card.fees.virtualIssuanceUsd === 0
+                      ? t.card.free
+                      : `$${card.fees.virtualIssuanceUsd}`}
+                  </p>
+                </div>
+              </div>
+
+              {/* Compact compatibility tags */}
+              <div className="mt-2.5 flex flex-wrap gap-1 text-[10px]">
+                {card.aiSaasMatrix.chatgpt === "verified" && (
+                  <span className="rounded-md bg-zinc-100 dark:bg-zinc-800/90 px-2 py-0.5 font-medium text-zinc-700 dark:text-zinc-300">
+                    ChatGPT / Claude ✓
+                  </span>
+                )}
+                {card.wallets.applePay && (
+                  <span className="rounded-md bg-zinc-100 dark:bg-zinc-800/90 px-2 py-0.5 font-medium text-zinc-700 dark:text-zinc-300">
+                    Apple Pay ✓
+                  </span>
+                )}
+                {card.wallets.alipayWechat === "verified" && (
+                  <span className="rounded-md bg-emerald-500/10 px-2 py-0.5 font-medium text-emerald-700 dark:text-emerald-400">
+                    {locale === "en" ? "Alipay/WeChat ✓" : "微信/支付宝 ✓"}
+                  </span>
+                )}
+              </div>
+
+              {/* Crisp, zero-overflow 3-button action row */}
+              <div className="mt-auto pt-3 flex items-center gap-1.5 min-w-0">
+                <button
+                  type="button"
+                  onClick={() => toggleCompare(card.slug)}
+                  className={`inline-flex h-8 flex-1 items-center justify-center gap-1 rounded-lg border px-2 text-xs font-medium transition-[background-color,border-color,color,transform] duration-150 active:scale-[0.97] ${
+                    isSelected
+                      ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-700 dark:text-emerald-400"
+                      : "border-zinc-200 dark:border-zinc-800 bg-transparent text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800"
+                  }`}
+                >
+                  {isSelected ? (
+                    <Check className="h-3.5 w-3.5 shrink-0" />
+                  ) : (
+                    <GitCompare className="h-3.5 w-3.5 shrink-0" />
+                  )}
+                  <span className="truncate">
+                    {isSelected ? t.card.addedCompare : t.card.addCompare}
+                  </span>
+                </button>
+
+                <Link
+                  href={`/${locale}/cards/${card.slug}`}
+                  className="inline-flex h-8 items-center justify-center rounded-lg border border-zinc-200 dark:border-zinc-800 px-2.5 text-xs font-medium text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-[background-color,transform] duration-150 active:scale-[0.97] shrink-0"
+                >
+                  {t.card.details}
+                </Link>
+
+                <a
+                  href={affiliate.url}
+                  target="_blank"
+                  rel="noopener noreferrer sponsored"
+                  className="inline-flex h-8 items-center justify-center gap-1 rounded-lg bg-zinc-950 dark:bg-zinc-100 px-3 text-xs font-semibold text-white dark:text-zinc-950 hover:bg-zinc-800 dark:hover:bg-zinc-200 transition-[background-color,transform] duration-150 active:scale-[0.97] shrink-0"
+                >
+                  <span>{t.card.apply}</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" />
+                </a>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+
+      {/* Floating Compare Dock (crisp monochrome surface above mobile bottom bar) */}
+      {selectedSlugs.length > 0 && (
+        <div className="fixed bottom-[calc(4.25rem+env(safe-area-inset-bottom))] md:bottom-4 left-1/2 z-50 w-[calc(100%-1.5rem)] max-w-xl -translate-x-1/2">
+          <div className="rounded-xl surface-card p-3 shadow-xl">
+            <div className="flex flex-wrap items-center justify-between gap-2.5">
+              <div className="flex flex-wrap items-center gap-1.5 min-w-0">
+                <span className="text-xs font-semibold text-zinc-500 dark:text-zinc-400 tabular-nums">
+                  {selectedSlugs.length} {t.compareBar.selected}
+                </span>
+                {selectedSlugs.map((slug) => {
+                  const c = cards.find((x) => x.slug === slug);
+                  if (!c) return null;
+                  return (
+                    <span
+                      key={slug}
+                      className="inline-flex items-center gap-1 rounded-md bg-zinc-100 dark:bg-zinc-800 px-2 py-0.5 text-xs font-medium text-zinc-900 dark:text-zinc-100"
+                    >
+                      {c.name}
+                      <button
+                        type="button"
+                        onClick={() => toggleCompare(slug)}
+                        className="relative text-zinc-500 hover:text-zinc-950 dark:hover:text-white after:absolute after:-inset-2"
+                        aria-label={`Remove ${c.name}`}
+                      >
+                        <X className="h-3 w-3" />
+                      </button>
+                    </span>
+                  );
+                })}
+              </div>
+
+              <div className="flex items-center gap-1.5 shrink-0">
+                <button
+                  type="button"
+                  onClick={() => setSelectedSlugs([])}
+                  className="h-8 rounded-lg border border-zinc-200 dark:border-zinc-700 px-2.5 text-xs font-medium text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800"
+                >
+                  {t.compareBar.clear}
+                </button>
+                <button
+                  type="button"
+                  disabled={selectedSlugs.length < 2}
+                  onClick={handleGoCompare}
+                  className="h-8 rounded-lg bg-emerald-600 px-3 text-xs font-semibold text-white hover:bg-emerald-500 disabled:opacity-40"
+                >
+                  {t.compareBar.compareNow}
+                </button>
+              </div>
+            </div>
+            {selectedSlugs.length < 2 && (
+              <p className="mt-1.5 text-[11px] text-zinc-500 dark:text-zinc-400">
+                {t.compareBar.hint}
+              </p>
+            )}
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

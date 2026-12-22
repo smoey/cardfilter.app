@@ -1,0 +1,77 @@
+import { Suspense } from "react";
+import { notFound } from "next/navigation";
+import type { Metadata } from "next";
+import { CRYPTO_CARDS } from "@/data/cards";
+import { isValidLocale } from "@/lib/i18n";
+import { buildBreadcrumbSchema, buildPageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
+import { FavoritesClient } from "@/components/FavoritesClient";
+
+export function generateStaticParams() {
+  return [{ locale: "en" }, { locale: "zh" }];
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  if (!isValidLocale(locale)) return {};
+  return buildPageMetadata({
+    locale,
+    path: "/favorites",
+    title:
+      locale === "zh"
+        ? "我的收藏夹（免登录本地收藏）"
+        : "Saved Cards & Favorites (No Login Required)",
+    description:
+      locale === "zh"
+        ? "免登录本地保存你关注的加密卡与 U 卡，支持一键横向对比与分享链接跨设备同步。"
+        : "Bookmark crypto cards locally in your browser without logging in. Compare saved cards side-by-side or sync via share link.",
+  });
+}
+
+export default async function FavoritesPage({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}) {
+  const { locale } = await params;
+  if (!isValidLocale(locale)) notFound();
+
+  const breadcrumbSchema = buildBreadcrumbSchema([
+    { name: locale === "en" ? "Home" : "首页", url: `/${locale}` },
+    {
+      name: locale === "en" ? "Favorites" : "我的收藏",
+      url: `/${locale}/favorites`,
+    },
+  ]);
+
+  return (
+    <div className="mx-auto max-w-6xl px-3.5 py-5 sm:px-6 sm:py-7 space-y-5">
+      <JsonLd data={breadcrumbSchema} />
+
+      <div className="space-y-1">
+        <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight text-zinc-950 dark:text-zinc-50">
+          {locale === "zh" ? "我的收藏夹" : "Saved Cards"}
+        </h1>
+        <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">
+          {locale === "zh"
+            ? "随时回看心仪的加密卡，一键对比费率或生成同步链接。"
+            : "Review your bookmarked crypto cards, compare them side-by-side, or copy a sync link."}
+        </p>
+      </div>
+
+      <Suspense
+        fallback={
+          <div className="rounded-2xl surface-card p-6 text-xs text-zinc-500">
+            {locale === "zh" ? "加载收藏夹..." : "Loading favorites..."}
+          </div>
+        }
+      >
+        <FavoritesClient allCards={CRYPTO_CARDS} locale={locale} />
+      </Suspense>
+    </div>
+  );
+}
