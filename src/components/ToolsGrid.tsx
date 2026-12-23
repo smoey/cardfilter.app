@@ -33,12 +33,14 @@ interface ToolsGridProps {
   locale: Locale;
   showHeader?: boolean;
   showAllLink?: boolean;
+  tools?: ToolMeta[];
 }
 
 export function ToolsGrid({
   locale,
   showHeader = true,
   showAllLink = true,
+  tools,
 }: ToolsGridProps) {
   return (
     <section className="space-y-3">
@@ -67,8 +69,14 @@ export function ToolsGrid({
       )}
 
       {/* Compact 2-col mobile / 5-col desktop tool launcher grid */}
-      <div className="grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-5">
-        {TOOLS_CATALOG.map((tool) => {
+      <div
+        className={
+          tools
+            ? "grid gap-3 sm:grid-cols-2 lg:grid-cols-3"
+            : "grid grid-cols-2 gap-2.5 sm:grid-cols-3 lg:grid-cols-5"
+        }
+      >
+        {(tools ?? TOOLS_CATALOG).map((tool) => {
           const Icon = ICON_MAP[tool.icon];
           const href = tool.href(locale);
 
@@ -76,7 +84,7 @@ export function ToolsGrid({
             <Link
               key={tool.id}
               href={href}
-              className="group flex min-w-0 flex-col justify-between gap-2 rounded-xl surface-card-interactive p-3 active:scale-[0.98]"
+              className={`group flex min-w-0 flex-col rounded-xl surface-card-interactive active:scale-[0.98] ${tools ? "gap-3 p-5" : "justify-between gap-2 p-3"}`}
             >
               <div className="flex items-center justify-between gap-2">
                 <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-zinc-100 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200 group-hover:bg-emerald-500/15 group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
@@ -86,10 +94,22 @@ export function ToolsGrid({
               </div>
 
               <div className="min-w-0">
-                <h3 className="truncate text-[13px] font-semibold text-zinc-950 dark:text-zinc-50">
+                <h3
+                  className={
+                    tools
+                      ? "text-base font-semibold"
+                      : "truncate text-[13px] font-semibold"
+                  }
+                >
                   {tool.title[locale]}
                 </h3>
-                <p className="mt-0.5 text-[11px] leading-snug text-zinc-500 dark:text-zinc-400 line-clamp-1">
+                <p
+                  className={
+                    tools
+                      ? "mt-1 text-sm text-zinc-600 dark:text-zinc-400"
+                      : "mt-0.5 text-[11px] leading-snug text-zinc-500 dark:text-zinc-400 line-clamp-1"
+                  }
+                >
                   {tool.description[locale]}
                 </p>
               </div>

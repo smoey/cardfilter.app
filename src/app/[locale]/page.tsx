@@ -109,9 +109,6 @@ export default async function HomePage({
         </div>
       </section>
 
-      {/* Practical Tools Launcher */}
-      <ToolsGrid locale={locale} />
-
       {/* Interactive Card Wall */}
       <section className="min-w-0">
         <CardWallClient
@@ -119,6 +116,9 @@ export default async function HomePage({
           locale={locale}
         />
       </section>
+
+      {/* Practical Tools Launcher */}
+      <ToolsGrid locale={locale} />
 
       {/* Featured Card News & Opening Guides */}
       <section className="space-y-3">

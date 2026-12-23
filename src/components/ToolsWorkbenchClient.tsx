@@ -34,6 +34,7 @@ import { GlassInput } from "@/components/liquid-glass/glass-input";
 import { GlassSelect } from "@/components/liquid-glass/glass-select";
 import { RangeSlider } from "@/components/liquid-glass/controls/RangeSlider";
 import { Switch } from "@/components/liquid-glass/controls/Switch";
+import { annualBreakEven, depositQuote } from "@/lib/calculator";
 import { localePath } from "@/lib/i18n";
 
 interface ToolsWorkbenchClientProps {
@@ -234,20 +235,14 @@ function SpendFrictionTool({ locale }: { locale: Locale }) {
 /* 3. 入金到账计算 — Deposit & Arrival Calculator */
 function DepositCalcTool({ locale }: { locale: Locale }) {
   const [mode, setMode] = useState<"budget" | "target">("budget");
-  const [inputAmount, setInputAmount] = useState(1000);
-  const [topupFeePct, setTopupFeePct] = useState(1.2);
-  const [networkGasUsd, setNetworkGasUsd] = useState(1.0);
-  const [fixedFeeUsd, setFixedFeeUsd] = useState(0);
+  const [inputAmount, setInputAmount] = useState("1000");
+  const [topupFeePct, setTopupFeePct] = useState("1.2");
+  const [networkGasUsd, setNetworkGasUsd] = useState("1");
+  const [fixedFeeUsd, setFixedFeeUsd] = useState("");
 
-  const feeMultiplier = Math.max(0.01, 1 - topupFeePct / 100);
-  const received =
-    mode === "budget"
-      ? Math.max(0, inputAmount * feeMultiplier - fixedFeeUsd - networkGasUsd)
-      : inputAmount;
-  const requiredSend =
-    mode === "target"
-      ? (inputAmount + fixedFeeUsd) / feeMultiplier + networkGasUsd
-      : inputAmount;
+  const { received, requiredSend, insufficient } = depositQuote(
+    mode, Number(inputAmount), Number(topupFeePct), Number(networkGasUsd), Number(fixedFeeUsd)
+  );
   const totalFees = Math.max(0, requiredSend - received);
   const totalFeePct = requiredSend > 0 ? (totalFees / requiredSend) * 100 : 0;
 
@@ -276,53 +271,34 @@ function DepositCalcTool({ locale }: { locale: Locale }) {
           />
         </div>
 
-        <RangeSlider
-          label={
-            mode === "budget"
-              ? locale === "zh"
-                ? "准备转出的总金额 (USDT/USDC)"
-                : "Total Budget to Send (USD)"
-              : locale === "zh"
-                ? "希望卡内实际到账 (USD)"
-                : "Desired Arrival Amount (USD)"
-          }
-          min={50}
-          max={10000}
-          step={50}
-          value={inputAmount}
-          onChange={setInputAmount}
-          color="#0d9488"
-        />
-
-        <div className="grid gap-5 sm:grid-cols-3">
-          <RangeSlider
-            label={locale === "zh" ? "平台入金费率 (%)" : "Top-up Fee (%)"}
-            min={0}
-            max={5}
-            step={0.1}
-            value={topupFeePct}
-            onChange={setTopupFeePct}
-            color="#6366f1"
-          />
-          <RangeSlider
-            label={locale === "zh" ? "链上 Gas (USD)" : "Chain Gas (USD)"}
-            min={0}
-            max={15}
-            step={0.5}
-            value={networkGasUsd}
-            onChange={setNetworkGasUsd}
-            color="#0ea5e9"
-          />
-          <RangeSlider
-            label={locale === "zh" ? "固定入账费 (USD)" : "Fixed Fee (USD)"}
-            min={0}
-            max={10}
-            step={0.5}
-            value={fixedFeeUsd}
-            onChange={setFixedFeeUsd}
-            color="#f59e0b"
-          />
+        <div className="grid gap-4 sm:grid-cols-2">
+          {[
+            { label: mode === "budget"
+                ? locale === "zh" ? "钱包总预算 (USD)" : "Wallet budget (USD)"
+                : locale === "zh" ? "目标到账 (USD)" : "Target arrival (USD)",
+              value: inputAmount, set: setInputAmount, max: 1000000 },
+            { label: locale === "zh" ? "平台入金费率 (%)" : "Top-up fee (%)", value: topupFeePct, set: setTopupFeePct, max: 99.99 },
+            { label: locale === "zh" ? "链上 Gas (USD)" : "Chain gas (USD)", value: networkGasUsd, set: setNetworkGasUsd, max: 10000 },
+            { label: locale === "zh" ? "固定入账费 (USD)" : "Fixed fee (USD)", value: fixedFeeUsd, set: setFixedFeeUsd, max: 10000 },
+          ].map(field => (
+            <label key={field.label} className="text-sm font-medium">{field.label}
+              <input type="number" min={0} max={field.max} step="0.01" inputMode="decimal"
+                value={field.value} placeholder="0" onFocus={e => e.currentTarget.select()}
+                onChange={e => {
+                  const raw = e.target.value;
+                  if (/^\d*(\.\d{0,2})?$/.test(raw) && Number(raw) <= field.max) field.set(raw);
+                }}
+                className="mt-2 w-full rounded-xl border border-zinc-300 bg-transparent p-3 text-base tabular-nums dark:border-zinc-700" />
+            </label>
+          ))}
         </div>
+        <p className="text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">
+          {locale === "zh" ? "从预算先扣 Gas，再按余额收取比例费，最后扣固定费。到账向下取整到美分，目标反推向上取整。" :
+            "Subtract gas, apply the percentage fee, then subtract the fixed fee. Arrival rounds down and required budget rounds up to cents."}
+        </p>
+        {insufficient && <p role="alert" className="text-sm text-amber-700 dark:text-amber-300">
+          {locale === "zh" ? "到账金额为零，请提高预算或目标金额。" : "Zero arrival. Increase the budget or target."}
+        </p>}
       </div>
 
       <div className="lg:col-span-5 rounded-[28px] border border-white/80 dark:border-white/12 lg-backdrop-hero p-6 space-y-5">
@@ -336,7 +312,7 @@ function DepositCalcTool({ locale }: { locale: Locale }) {
                 ? "需要准备的总转出金额"
                 : "Required Total to Send"}
           </p>
-          <p className="text-4xl font-extrabold text-teal-700 dark:text-teal-400 tabular-nums">
+          <p className="break-words text-3xl sm:text-4xl font-extrabold text-teal-700 dark:text-teal-400 tabular-nums">
             ${(mode === "budget" ? received : requiredSend).toFixed(2)}
           </p>
         </GlassCard>
@@ -384,18 +360,19 @@ function BreakevenTool({
   const [issuanceFee, setIssuanceFee] = useState(10);
   const [cashbackPct, setCashbackPct] = useState(2.5);
   const [convFeePct, setConvFeePct] = useState(0.5);
+  const [monthlyCap, setMonthlyCap] = useState("");
   const [includeIssuance, setIncludeIssuance] = useState(true);
 
   const paidCards = useMemo(
-    () => cards.filter((c) => c.fees.annualFeeUsd > 0 || c.fees.virtualIssuanceUsd > 0).slice(0, 8),
+    () => cards.filter((c) => c.fees.annualFeeUsd > 0 || c.fees.monthlyFeeUsd > 0 || c.fees.virtualIssuanceUsd > 0).slice(0, 8),
     [cards]
   );
 
   const fixedCost = annualFee + (includeIssuance ? issuanceFee : 0);
   const netMarginPct = cashbackPct - convFeePct;
-  const breakEvenAnnual =
-    netMarginPct > 0 ? fixedCost / (netMarginPct / 100) : null;
-  const breakEvenMonthly = breakEvenAnnual ? breakEvenAnnual / 12 : null;
+  const breakEvenAnnual = annualBreakEven(fixedCost, cashbackPct, convFeePct,
+    monthlyCap === "" ? null : Number(monthlyCap));
+  const breakEvenMonthly = breakEvenAnnual === null ? null : breakEvenAnnual / 12;
 
   return (
     <div className="space-y-6">
@@ -418,7 +395,7 @@ function BreakevenTool({
 
           <div className="grid gap-5 sm:grid-cols-2">
             <RangeSlider
-              label={locale === "zh" ? "年费 (USD/yr)" : "Annual Fee (USD/yr)"}
+              label={locale === "zh" ? "年费及全年月费 (USD)" : "Annual + 12 monthly fees (USD)"}
               min={0}
               max={500}
               step={1}
@@ -453,6 +430,12 @@ function BreakevenTool({
               onChange={setConvFeePct}
               color="#f59e0b"
             />
+            <label className="text-sm font-medium sm:col-span-2">
+              {locale === "zh" ? "每月返现金额上限 (USD，留空不限)" : "Monthly cashback cap (USD, blank for unlimited)"}
+              <input type="number" min="0" step="0.01" value={monthlyCap}
+                onChange={e => setMonthlyCap(Number(e.target.value) < 0 ? "0" : e.target.value)}
+                className="mt-2 w-full rounded-xl border border-zinc-300 bg-transparent p-3 dark:border-zinc-700"/>
+            </label>
           </div>
         </div>
 
@@ -470,6 +453,11 @@ function BreakevenTool({
                   ? "无法回本"
                   : "Never"}
             </p>
+            {breakEvenAnnual === null && <p className="text-xs">
+              {netMarginPct <= 0
+                ? locale === "zh" ? "每笔返现不足以抵消费率。" : "Rewards do not exceed transaction fees."
+                : locale === "zh" ? "即使每月拿满返现，也无法覆盖费用。" : "Even the maximum monthly reward cannot cover fees."}
+            </p>}
             {breakEvenAnnual !== null && (
               <p className="text-xs text-slate-500 dark:text-slate-400 tabular-nums">
                 {locale === "zh"
@@ -521,13 +509,14 @@ function BreakevenTool({
               size="sm"
               material="clear"
               onClick={() => {
-                setAnnualFee(c.fees.annualFeeUsd);
+                setAnnualFee(c.fees.annualFeeUsd + 12 * c.fees.monthlyFeeUsd);
+                setMonthlyCap(c.rewards.monthlyCapUsd?.toString() ?? "");
                 setIssuanceFee(c.fees.virtualIssuanceUsd);
                 setCashbackPct(c.rewards.baseCashbackPct);
                 setConvFeePct(c.fees.cryptoConversionPct);
               }}
             >
-              {c.name} (${c.fees.annualFeeUsd}/yr · {c.rewards.baseCashbackPct}%)
+              {c.name} (${c.fees.annualFeeUsd + 12 * c.fees.monthlyFeeUsd}/yr · {c.rewards.baseCashbackPct}%)
             </GlassButton>
           ))}
         </div>
@@ -542,11 +531,11 @@ function BinLookupTool({ locale }: { locale: Locale }) {
   const cleanDigits = binQuery.replace(/\D/g, "").slice(0, 8);
 
   const exactMatch = useMemo(() => {
-    if (cleanDigits.length < 4) return null;
+    if (cleanDigits.length < 6) return null;
     return (
       BIN_SAMPLE_DB.find(
         (b) =>
-          b.prefix.startsWith(cleanDigits) || cleanDigits.startsWith(b.prefix)
+          cleanDigits.startsWith(b.prefix)
       ) ?? null
     );
   }, [cleanDigits]);
@@ -571,14 +560,14 @@ function BinLookupTool({ locale }: { locale: Locale }) {
             className="text-sm font-medium text-neutral-900 dark:text-white"
           >
             {locale === "zh"
-              ? "输入卡号前 6 位（或 4–8 位前缀，纯本地识别不上传卡号）"
-              : "Enter first 6 digits (local lookup only — never upload full card numbers)"}
+              ? "仅输入前 6–8 位，查询本地样本，切勿输入完整卡号"
+              : "Enter 6–8 digits for local sample lookup. Never enter a full card number."}
           </label>
           <GlassInput
             id="bin-input"
             size="lg"
             value={binQuery}
-            onValueChange={(v) => setBinQuery(v)}
+            onValueChange={(v) => setBinQuery(v.replace(/\D/g, "").slice(0, 8))}
             placeholder="491722 / 535599 / 428837..."
             clearLabel={locale === "zh" ? "清空" : "Clear"}
             start={<CreditCard />}
@@ -603,7 +592,10 @@ function BinLookupTool({ locale }: { locale: Locale }) {
         </div>
       </div>
 
-      {cleanDigits.length > 0 && (
+      {cleanDigits.length > 0 && cleanDigits.length < 6 && <p role="status" className="text-sm">
+        {locale === "zh" ? "至少输入 6 位才能匹配样本。" : "Enter at least 6 digits to match a sample."}
+      </p>}
+      {cleanDigits.length >= 6 && (
         <div className="rounded-[28px] border border-slate-200/80 dark:border-white/10 bg-white dark:bg-[#0e1424] p-6 space-y-4">
           {exactMatch ? (
             <>
@@ -817,6 +809,16 @@ function NoKycCardsTool({
 /* 8. 地址证明 — Proof of Address Guide */
 function PoaGuideTool({ locale }: { locale: Locale }) {
   const [filter, setFilter] = useState<"all" | "high" | "rejected">("all");
+  const [checked, setChecked] = useState<number[]>([]);
+  const checks = locale === "zh" ? [
+    "发卡方接受这类证明文件", "文件签发日期在要求的有效期内",
+    "姓名与申请资料一致", "完整住址与申请时填写的地址一致",
+    "文件清晰完整，格式符合上传要求",
+  ] : [
+    "The issuer accepts this document type", "Issue date falls within the required period",
+    "Name matches the application", "Full address matches the application",
+    "File is legible, complete and in an accepted format",
+  ];
   const docs = useMemo(
     () =>
       filter === "all"
@@ -827,6 +829,20 @@ function PoaGuideTool({ locale }: { locale: Locale }) {
 
   return (
     <div className="space-y-6">
+      <section className="space-y-4 rounded-2xl lg-backdrop-toolbar p-5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h2 className="font-bold">{locale === "zh" ? "提交前自查" : "Before you submit"} · {checked.length}/{checks.length}</h2>
+          <button className="text-sm underline" onClick={() => setChecked([])}>{locale === "zh" ? "重置" : "Reset"}</button>
+        </div>
+        <progress aria-label={locale === "zh" ? "自查进度" : "Checklist progress"} className="block h-2 w-full accent-emerald-600" max={checks.length} value={checked.length} />
+        <div className="grid gap-3 sm:grid-cols-2">
+          {checks.map((item, i) => <label key={item} className="flex cursor-pointer items-center gap-3 text-sm">
+            <input type="checkbox" className="size-4 shrink-0 accent-emerald-600" checked={checked.includes(i)}
+              onChange={() => setChecked(old => old.includes(i) ? old.filter(n => n !== i) : [...old, i])} />
+            {item}
+          </label>)}
+        </div>
+      </section>
       <div className="rounded-[28px] border border-white/80 dark:border-white/12 lg-backdrop-toolbar p-5 flex flex-wrap items-center justify-between gap-4">
         <GlassTabs
           aria-label="POA filter"
@@ -841,8 +857,8 @@ function PoaGuideTool({ locale }: { locale: Locale }) {
         />
         <span className="text-xs font-medium text-slate-600 dark:text-slate-300">
           {locale === "zh"
-            ? "核心原则：90 天内 · 原始 PDF · 四角完整 · 姓名地址完全一致"
-            : "Golden rule: <90 days · Original PDF · Uncropped · Exact name/address match"}
+            ? "以下为常见材料示例，以发卡方最新要求为准。"
+            : "Examples only. Check your issuer’s current requirements."}
         </span>
       </div>
 

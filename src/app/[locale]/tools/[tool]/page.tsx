@@ -90,7 +90,7 @@ export default async function ToolDetailPage({
 
       <ToolsWorkbenchClient
         tool={meta.slug}
-        cards={CRYPTO_CARDS}
+        cards={["net-cashback", "breakeven", "no-kyc"].includes(tool) ? CRYPTO_CARDS : []}
         locale={locale}
       />
     </div>
