@@ -1,147 +1,48 @@
-"use client";
-
 import { SITE_CONFIG } from "@/config/site";
+import { C_PATH, F_PATH } from "./BrandMark";
+import styles from "./BrandLogo.module.css";
+
+const heights = { sm: 24, md: 28, lg: 38 };
 
 interface BrandLogoProps {
-  size?: "sm" | "md" | "lg";
+  size?: keyof typeof heights;
   showWordmark?: boolean;
-  showBadge?: boolean;
   className?: string;
 }
 
-const SIZE_MAP = {
-  sm: { box: 26, text: "text-sm" },
-  md: { box: 30, text: "text-[15px]" },
-  lg: { box: 38, text: "text-lg" },
-};
-
-/**
- * Animated geometric SVG mark for CardFilter:
- * A precision payment card housing 3 live filter sliders + an emerald verified focal node.
- * Motion is interruptible CSS transition on hover + ultra-subtle ambient pulse, respecting reduced-motion.
- */
-export function BrandLogo({
-  size = "md",
-  showWordmark = true,
-  showBadge = false,
-  className = "",
-}: BrandLogoProps) {
-  const { box, text } = SIZE_MAP[size];
-
+export function BrandLogo({ size = "md", showWordmark = true, className = "" }: BrandLogoProps) {
+  const height = heights[size];
+  const width = showWordmark ? 310 : 64;
   return (
-    <span
-      className={`group/logo inline-flex items-center gap-2 select-none ${className}`}
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox={`0 0 ${width} 64`}
+      width={width * height / 64}
+      height={height}
+      role="img"
+      aria-label={SITE_CONFIG.brandName}
+      className={`${styles.logo} ${className}`}
+      fill="currentColor"
     >
-      <svg
-        width={box}
-        height={box}
-        viewBox="0 0 32 32"
-        fill="none"
-        xmlns="http://www.w3.org/2000/svg"
-        aria-hidden="true"
-        className="shrink-0 overflow-visible"
-      >
-        <defs>
-          <linearGradient
-            id="cf-logo-sheen"
-            x1="0"
-            y1="0"
-            x2="32"
-            y2="32"
-            gradientUnits="userSpaceOnUse"
-          >
-            <stop offset="0%" stopColor="currentColor" stopOpacity="0" />
-            <stop offset="50%" stopColor="currentColor" stopOpacity="0.22" />
-            <stop offset="100%" stopColor="currentColor" stopOpacity="0" />
-          </linearGradient>
-          <clipPath id="cf-card-clip">
-            <rect x="2.5" y="4.5" width="27" height="23" rx="6.5" />
-          </clipPath>
-        </defs>
-
-        {/* Base card body */}
-        <rect
-          x="2.5"
-          y="4.5"
-          width="27"
-          height="23"
-          rx="6.5"
-          className="fill-zinc-950 dark:fill-zinc-100 transition-colors duration-200"
-        />
-
-        {/* Diagonal specular sheen sweep on hover */}
-        <g clipPath="url(#cf-card-clip)">
-          <rect
-            x="-28"
-            y="0"
-            width="22"
-            height="32"
-            transform="skewX(-20)"
-            fill="url(#cf-logo-sheen)"
-            className="text-white dark:text-zinc-950 transition-transform duration-700 ease-[cubic-bezier(0.2,0,0,1)] group-hover/logo:translate-x-[68px]"
-          />
-        </g>
-
-        {/* Precision inner hairline */}
-        <rect
-          x="3.25"
-          y="5.25"
-          width="25.5"
-          height="21.5"
-          rx="5.75"
-          strokeWidth="1"
-          className="stroke-white/15 dark:stroke-zinc-950/15"
-        />
-
-        {/* 3 Filter Tracks (horizontal lines representing Card + Filter) */}
-        <g
-          strokeWidth="1.8"
-          strokeLinecap="round"
-          className="stroke-white/40 dark:stroke-zinc-950/35"
-        >
-          <line x1="8" y1="11.5" x2="24" y2="11.5" />
-          <line x1="8" y1="16" x2="24" y2="16" />
-          <line x1="8" y1="20.5" x2="24" y2="20.5" />
-        </g>
-
-        {/* Active Top Filter Node (glides right on hover) */}
-        <circle
-          cx="13"
-          cy="11.5"
-          r="2.2"
-          className="fill-white dark:fill-zinc-950 cf-node-1 transition-transform duration-300 ease-[cubic-bezier(0.2,0,0,1)] group-hover/logo:translate-x-[6px]"
-        />
-
-        {/* Signature Emerald Center Filter Node (glides left on hover) */}
-        <circle
-          cx="20"
-          cy="16"
-          r="2.45"
-          className="fill-emerald-400 dark:fill-emerald-600 cf-node-2 transition-transform duration-300 delay-[40ms] ease-[cubic-bezier(0.2,0,0,1)] group-hover/logo:-translate-x-[6.5px]"
-        />
-
-        {/* Bottom Filter Node (glides right on hover) */}
-        <circle
-          cx="11.5"
-          cy="20.5"
-          r="2.2"
-          className="fill-white/85 dark:fill-zinc-950/85 cf-node-3 transition-transform duration-300 delay-[80ms] ease-[cubic-bezier(0.2,0,0,1)] group-hover/logo:translate-x-[8.5px]"
-        />
-      </svg>
-
+      <path className={styles.arc} d={C_PATH} />
+      <g className={styles.facet}>
+        <path className={styles.inlay} d={F_PATH} />
+      </g>
       {showWordmark && (
-        <span
-          className={`${text} font-extrabold tracking-tight text-zinc-950 dark:text-zinc-50 leading-none`}
-        >
-          {SITE_CONFIG.brandName}
-        </span>
+        <g fillRule="evenodd">
+          {/* Card — heavier geometric lettering */}
+          <path d="M112 18.8 106 25A10.7 10.7 0 0 0 98 21C84 21 83 44 98 44Q103 44 106.5 39.5L112.5 45.5Q107 52 97.5 52C71 52 71 13 98 13Q107 13 112 18.8Z" />
+          <path d="M114 27Q119 22.5 127.5 22.5Q140 22.5 140 35V51H132V48C126 55 113 52.5 113 43C113 34 124 33 132 33Q131 25.5 118.5 32ZM132 38.5C128 38.5 121.5 38.5 121.5 42.5C121.5 47.2 132 46.7 132 39.5Z" />
+          <path d="M144 51V23.3H152.5V28Q155.4 21.8 163.5 22.8V31Q153 29 153 39V51Z" />
+          <path d="M186 11H195V51H186.5V47.5C178 57 164 50.6 164 37.2C164 24 177.5 18 186 26ZM179.5 30C170.5 30 170.5 44.5 179.5 44.5S188.5 30 179.5 30Z" />
+          {/* Filter — lighter strokes with an independent dot */}
+          <path d="M200 51V14H223V19H205.5V30H222V35H205.5V51Z" />
+          <circle className={styles.dot} cx="229.5" cy="15.5" r="3.5" />
+          <path d="M227 24H232V51H227ZM238 11H243V51H238ZM250 17H255V24H262V28.5H255V42Q255 48.5 262 46.4V51Q250 54 250 43V28.5H246V24H250Z" />
+          <path d="M290 39H269C270 48 281 50.5 286 44L289.5 46.7C282 56.4 263.7 52.4 263.7 37.7C263.7 19 291.7 17.5 290 39ZM269 35H285C284 25 270.7 25 269 35Z" />
+          <path d="M294 51V24H299V28.6Q302 22.6 310 23.5V28.5Q299 27 299 38V51Z" />
+        </g>
       )}
-
-      {showBadge && (
-        <span className="hidden sm:inline-flex items-center rounded-md bg-emerald-500/12 px-1.5 py-0.5 text-[10px] font-semibold text-emerald-700 dark:text-emerald-400 leading-none">
-          2026
-        </span>
-      )}
-    </span>
+    </svg>
   );
 }

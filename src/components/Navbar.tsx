@@ -94,7 +94,7 @@ export function Navbar({ locale }: NavbarProps) {
             href={localePath(locale, "/")}
             className="transition-transform duration-150 active:scale-[0.97]"
           >
-            <BrandLogo size="md" showBadge />
+            <BrandLogo size="md" />
           </Link>
 
           {/* Clean single-row desktop segmented nav */}
@@ -109,14 +109,14 @@ export function Navbar({ locale }: NavbarProps) {
                   key={key}
                   href={href}
                   aria-current={isActive ? "page" : undefined}
-                  className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-[background-color,color] duration-150 ${
+                  className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-md px-2 lg:px-3 py-1.5 text-xs font-medium transition-[background-color,color] duration-150 ${
                     isActive
                       ? "bg-white dark:bg-zinc-800 text-zinc-950 dark:text-white shadow-xs"
                       : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-100"
                   }`}
                 >
                   <Icon
-                    className={`h-3.5 w-3.5 ${
+                    className={`hidden lg:block h-3.5 w-3.5 ${
                       isActive
                         ? "text-emerald-600 dark:text-emerald-400"
                         : "opacity-70"
@@ -152,7 +152,7 @@ export function Navbar({ locale }: NavbarProps) {
                     : "text-zinc-500 dark:text-zinc-400"
                 }`}
               />
-              <span className="hidden sm:inline">
+              <span className="hidden lg:inline">
                 {locale === "zh" ? "收藏" : "Saved"}
               </span>
               {favHydrated && favCount > 0 && (

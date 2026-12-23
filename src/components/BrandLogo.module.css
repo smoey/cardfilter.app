@@ -1,0 +1,36 @@
+.logo {
+  --jade: #0ca17b;
+  color: #0d3029;
+  display: block;
+  max-width: 100%;
+  overflow: visible;
+}
+:global(.dark) .logo,
+:global([data-theme="dark"]) .logo {
+  --jade: #46d6a8;
+  color: #eff9f3;
+}
+.facet { fill: var(--jade); }
+.arc { transform-origin: 32px 32px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .arc { animation: turn .72s cubic-bezier(.2,.85,.25,1) both; }
+  .inlay { animation: fit .63s .12s cubic-bezier(.2,.82,.25,1) both; }
+  .dot { animation: glint .55s .43s ease-out; }
+  .facet, .dot { transition: transform .28s ease, fill .28s ease; }
+  .logo:hover .facet, a:focus-visible .logo .facet { transform: translate(3px,-3px); }
+  .logo:hover .dot, a:focus-visible .logo .dot { fill: var(--jade); }
+}
+@keyframes turn {
+  from { transform: rotate(-72deg) scale(.78); opacity: 0; }
+  70% { transform: rotate(4deg); opacity: 1; }
+  to { transform: none; opacity: 1; }
+}
+@keyframes fit {
+  from { transform: translate(9px,-12px); opacity: 0; }
+  65% { transform: translate(-1px,1px); opacity: 1; }
+  to { transform: none; opacity: 1; }
+}
+@keyframes glint {
+  36% { fill: var(--jade); transform: translateY(-3px); }
+}

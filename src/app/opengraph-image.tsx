@@ -1,3 +1,4 @@
+import { BrandMark } from "@/components/BrandMark";
 import { ImageResponse } from "next/og";
 import { SITE_CONFIG } from "@/config/site";
 
@@ -32,22 +33,7 @@ export default function OpenGraphImage() {
           }}
         >
           <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-            <div
-              style={{
-                width: 48,
-                height: 48,
-                borderRadius: 999,
-                background: "#10b981",
-                display: "flex",
-                alignItems: "center",
-                justifyContent: "center",
-                fontWeight: 800,
-                fontSize: 22,
-                color: "#061314",
-              }}
-            >
-              CF
-            </div>
+            <BrandMark size={48} />
             <span style={{ fontSize: 32, fontWeight: 800 }}>
               {SITE_CONFIG.brandName}
             </span>
