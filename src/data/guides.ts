@@ -25,6 +25,7 @@ export interface GuideArticle {
   updatedAt: string;
   readMinutes: number;
   title: Record<Locale, string>;
+  headline?: Record<Locale, string>;
   description: Record<Locale, string>;
   tldr: Record<Locale, string>;
   relatedCards: string[];
@@ -50,6 +51,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     publishedAt: "2026-11-18",
     updatedAt: "2026-12-20",
     readMinutes: 7,
+    headline: { en: "Your first crypto card, step by step", zh: "第一张加密卡，怎么选、怎么开？" },
     title: {
       en: "2026 Crypto Card Opening Guide: KYC, Funding & Avoiding Freeze Traps",
       zh: "2026 全球加密卡 / U 卡开卡全攻略：选卡、KYC 过审、入金与防风控清单",
@@ -180,6 +182,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     publishedAt: "2026-11-26",
     updatedAt: "2026-12-21",
     readMinutes: 6,
+    headline: { en: "Paying for ChatGPT, Claude and Cursor with a crypto card", zh: "ChatGPT、Claude 和 Cursor 订阅绑卡指南" },
     title: {
       en: "How to Pay for ChatGPT Plus, Claude Pro & Cursor with Crypto Cards (Zero-Decline Setup)",
       zh: "ChatGPT Plus / Claude / Cursor 绑卡防拒付实战：卡段选择、账单地址与 0 磨损配置",
@@ -264,6 +267,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     publishedAt: "2026-12-01",
     updatedAt: "2026-12-22",
     readMinutes: 6,
+    headline: { en: "Four fees that can eat into your cashback", zh: "四项隐形费用，能吃掉多少返现？" },
     title: {
       en: "The 4 Hidden Crypto Card Fees That Wipe Out 'Up to 5% Cashback' Claims",
       zh: "拆穿「最高 5% 返现」套路：加密卡 4 大隐形损耗（点差、FX、封顶与质押锁仓）",
@@ -326,6 +330,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     publishedAt: "2026-12-05",
     updatedAt: "2026-12-20",
     readMinutes: 5,
+    headline: { en: "Self-custody or custodial cards? How to choose", zh: "自托管卡和平台托管卡，哪种适合你？" },
     title: {
       en: "Self-Custody vs. Custodial Crypto Cards: Security, Speed & Real Trade-offs",
       zh: "链上自托管卡 vs 平台托管 U 卡：安全性、流畅度与适用人群深度对比",
@@ -388,6 +393,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     publishedAt: "2026-12-10",
     updatedAt: "2026-12-22",
     readMinutes: 5,
+    headline: { en: "Preparing proof of address and an eSIM for KYC", zh: "开卡前如何准备地址证明和境外 eSIM" },
     title: {
       en: "Proof of Address (POA) & Overseas eSIM Playbook for Global Fintech KYC",
       zh: "海外开卡基础设施攻略：地址证明（POA）合规准备与低成本保号 eSIM 指南",
@@ -450,6 +456,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     publishedAt: "2026-12-18",
     updatedAt: "2026-12-22",
     readMinutes: 5,
+    headline: { en: "December 2026 card trends in custody, yield and FX", zh: "12 月行业观察：自托管、生息消费与换汇费" },
     title: {
       en: "Dec 2026 Crypto Card Market Radar: Self-Custody Boom, Yield-Backed Spend & Fee Compression",
       zh: "2026 年 12 月全球加密卡行业观察：自托管爆发、生息消费与 0 FX 价格战",
@@ -512,6 +519,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
     publishedAt: "2026-12-23",
     updatedAt: "2026-12-23",
     readMinutes: 9,
+    headline: { en: "Year-end changes at Gnosis Pay, ether.fi and Plasma One", zh: "年末追踪：Gnosis Pay、ether.fi 和 Plasma One 有哪些变化？" },
     title: {
       en: "Year-End Crypto Card Shake-Up: Gnosis Pay Consumer Card Closes, ether.fi Cuts Core Cashback, Plasma One Reprices Tiers",
       zh: "2026 年末 U 卡洗牌：Gnosis Pay 消费卡关停、ether.fi 下调 Core 返现、Plasma One 会员重新定价",

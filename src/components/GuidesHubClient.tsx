@@ -1,157 +1,351 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
-import { localePath } from "@/lib/i18n";
-import { ArrowRight, BookOpen, Clock, Search, X } from "lucide-react";
-import type { Locale } from "@/types/card";
 import {
-  GUIDE_CATEGORIES,
-  type GuideArticle,
-  type GuideCategory,
-} from "@/data/guides";
+  ArrowRight,
+  Bookmark,
+  ChevronDown,
+  Clock3,
+  Search,
+  X,
+  BookOpen,
+  WalletCards,
+  Radio,
+  ReceiptText,
+  Sparkles,
+} from "lucide-react";
+import type { GuideCategory } from "@/data/guides";
+import type { Locale } from "@/types/card";
+import { localePath } from "@/lib/i18n";
+import { GuideCover } from "./GuideCover";
+import styles from "./GuidesHub.module.css";
 
-interface GuidesHubClientProps {
-  articles: GuideArticle[];
-  locale: Locale;
+interface Story {
+  slug: string;
+  category: GuideCategory;
+  title: string;
+  headline: string;
+  description: string;
+  summary: string;
+  minutes: number;
+  updated: string;
+  related: string;
 }
 
-const CATEGORY_BADGE_MAP: Record<GuideCategory, string> = {
-  "opening-guide":
-    "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400",
-  "ai-billing":
-    "bg-zinc-100 text-zinc-700 dark:bg-zinc-800 dark:text-zinc-300",
-  "fee-audit":
-    "bg-amber-500/10 text-amber-700 dark:text-amber-400",
-  "market-news":
-    "bg-sky-500/10 text-sky-700 dark:text-sky-400",
+type Topic = { id: GuideCategory | "all"; name: string };
+const storageKey = "cardfilter-saved-guides";
+const icons = {
+  "opening-guide": WalletCards,
+  "market-news": Radio,
+  "fee-audit": ReceiptText,
+  "ai-billing": Sparkles,
+};
+const labels = {
+  en: {
+    all: "All",
+    "opening-guide": "Opening",
+    "ai-billing": "AI billing",
+    "fee-audit": "Fees",
+    "market-news": "News",
+  },
+  zh: {
+    all: "全部",
+    "opening-guide": "开卡",
+    "ai-billing": "AI 订阅",
+    "fee-audit": "费率",
+    "market-news": "资讯",
+  },
 };
 
-export function GuidesHubClient({ articles, locale }: GuidesHubClientProps) {
-  const [category, setCategory] = useState<GuideCategory | "all">("all");
+export function GuidesHubClient({
+  articles,
+  topics,
+  locale,
+}: {
+  articles: Story[];
+  topics: Topic[];
+  locale: Locale;
+}) {
+  const zh = locale === "zh";
+  const [category, setCategory] = useState<Topic["id"]>("all");
   const [query, setQuery] = useState("");
+  const [saved, setSaved] = useState<string[]>([]);
+  const [savedOnly, setSavedOnly] = useState(false);
+  const [shortest, setShortest] = useState(false);
+  const [temporary, setTemporary] = useState(false);
 
-  const filtered = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    return articles.filter((article) => {
+  useEffect(() => {
+    try {
+      const slugs = JSON.parse(localStorage.getItem(storageKey) ?? "[]");
+      if (Array.isArray(slugs))
+        setSaved(
+          articles.filter((a) => slugs.includes(a.slug)).map((a) => a.slug),
+        );
+    } catch {
+      setTemporary(true);
+    }
+  }, [articles]);
+
+  function bookmark(article: Story) {
+    const active = saved.includes(article.slug);
+    const label = active
+      ? zh
+        ? "取消收藏"
+        : "Unsave"
+      : zh
+        ? "收藏文章"
+        : "Save";
+    return (
+      <button
+        type="button"
+        className={styles.bookmark}
+        aria-label={label + " · " + article.headline}
+        title={label}
+        aria-pressed={active}
+        onClick={() => {
+          const next = active
+            ? saved.filter((s) => s !== article.slug)
+            : [...saved, article.slug];
+          setSaved(next);
+          try {
+            localStorage.setItem(storageKey, JSON.stringify(next));
+          } catch {
+            setTemporary(true);
+          }
+        }}
+      >
+        <Bookmark size={18} fill={active ? "currentColor" : "none"} />
+      </button>
+    );
+  }
+
+  const terms = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const matches = articles
+    .filter((article) => {
+      if (savedOnly && !saved.includes(article.slug)) return false;
       if (category !== "all" && article.category !== category) return false;
-      if (q) {
-        const text = `${article.title[locale]} ${article.description[locale]} ${article.tldr[locale]}`.toLowerCase();
-        if (!text.includes(q)) return false;
-      }
-      return true;
-    });
-  }, [articles, category, query, locale]);
-
-  const categoryLabel = (cat: GuideCategory) =>
-    GUIDE_CATEGORIES.find((c) => c.id === cat)?.label[locale] ?? cat;
+      const text = [
+        article.title,
+        article.headline,
+        article.description,
+        article.summary,
+        article.related,
+        article.related.replaceAll("-", " "),
+        topics.find((t) => t.id === article.category)?.name,
+      ]
+        .join(" ")
+        .toLowerCase();
+      return terms.every(
+        (term) =>
+          text.includes(term) ||
+          (term.length > 1 &&
+            term.includes(".") &&
+            article.related.includes(term.replaceAll(".", ""))),
+      );
+    })
+    .sort(
+      (a, b) =>
+        (shortest ? a.minutes - b.minutes : 0) ||
+        b.updated.localeCompare(a.updated),
+    );
+  const feature =
+    !terms.length && !savedOnly && category === "all" && !shortest
+      ? matches.find((a) => a.slug === "crypto-card-opening-guide-2026")
+      : undefined;
+  const readTime = (article: Story) =>
+    `${article.minutes} ${zh ? "分钟" : "min read"}`;
+  const href = (article: Story) =>
+    localePath(locale, "/guides/" + article.slug);
 
   return (
-    <div className="space-y-4">
-      {/* Compact Filter Toolbar */}
-      <div className="rounded-2xl surface-card p-3 sm:p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div
-          role="tablist"
-          aria-label={locale === "zh" ? "文章分类" : "Article categories"}
-          className="flex items-center gap-1.5 overflow-x-auto no-scrollbar"
-        >
-          {GUIDE_CATEGORIES.map((c) => {
-            const active = category === c.id;
-            return (
-              <button
-                key={c.id}
-                type="button"
-                role="tab"
-                aria-selected={active}
-                onClick={() => setCategory(c.id as GuideCategory | "all")}
-                className={`shrink-0 h-8 rounded-lg px-3 text-xs font-medium transition-[background-color,color,transform] duration-150 active:scale-[0.97] ${
-                  active
-                    ? "bg-zinc-950 text-white dark:bg-zinc-100 dark:text-zinc-950"
-                    : "bg-zinc-100/80 dark:bg-zinc-800/70 text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-100"
-                }`}
-              >
-                {c.label[locale]}
-              </button>
-            );
-          })}
-        </div>
-
-        <div className="relative w-full sm:w-64 shrink-0">
-          <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-zinc-400" />
-          <input
-            type="text"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder={
-              locale === "zh"
-                ? "搜索开卡、KYC、ChatGPT..."
-                : "Search KYC, ChatGPT, FX..."
-            }
-            className="h-9 w-full rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 pl-8 pr-8 text-xs text-zinc-950 dark:text-zinc-100 placeholder:text-zinc-400 focus:border-zinc-400 dark:focus:border-zinc-600 focus:outline-none"
-          />
+    <div className={styles.hub}>
+      <div className={styles.mast}>
+        <h1>{zh ? "卡片攻略与资讯" : "Guides & news"}</h1>
+        <div className={styles.controls}>
+          <label className={styles.search}>
+            <Search size={17} />
+            <input
+              type="text"
+              inputMode="search"
+              aria-label={zh ? "搜索攻略" : "Search guides"}
+              placeholder={zh ? "搜索攻略或卡名" : "Search guides"}
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+            />
+          </label>
           {query && (
             <button
-              type="button"
+              aria-label={zh ? "清空搜索" : "Clear search"}
+              className={styles.clear}
               onClick={() => setQuery("")}
-              aria-label={locale === "zh" ? "清空" : "Clear"}
-              className="absolute right-2.5 top-1/2 -translate-y-1/2 text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200"
             >
-              <X className="h-3.5 w-3.5" />
+              <X size={16} />
             </button>
           )}
+          <button
+            className={styles.saved}
+            aria-pressed={savedOnly}
+            onClick={() => {
+              setSavedOnly(!savedOnly);
+              setQuery("");
+              setCategory("all");
+            }}
+          >
+            <Bookmark size={15} fill={savedOnly ? "currentColor" : "none"} />
+            {zh ? "收藏" : "Saved"} {saved.length}
+          </button>
         </div>
       </div>
-
-      {/* Articles Grid */}
-      <div className="grid gap-3.5 md:grid-cols-2 lg:grid-cols-3">
-        {filtered.map((article) => (
-          <Link
-            key={article.slug}
-            href={`${localePath(locale, `/guides/${article.slug}`)}`}
-            className="group flex min-w-0 flex-col rounded-2xl surface-card-interactive p-4 active:scale-[0.985]"
+      {temporary && (
+        <p role="status">
+          {zh
+            ? "浏览器存储不可用，收藏仅在当前页面有效。"
+            : "Storage unavailable. Saved guides will only last on this page."}
+        </p>
+      )}
+      <div className={styles.filters}>
+        <div
+          className={styles.topics}
+          role="group"
+          aria-label={zh ? "文章分类" : "Topics"}
+        >
+          {topics.map(({ id }) => (
+            <button
+              key={id}
+              aria-pressed={id === category}
+              onClick={() => setCategory(id)}
+            >
+              {labels[locale][id]}
+            </button>
+          ))}
+        </div>
+        <label className={styles.sort}>
+          <select
+            aria-label={zh ? "排序方式" : "Sort by"}
+            value={shortest ? "short" : "latest"}
+            onChange={(e) => setShortest(e.target.value === "short")}
           >
-            <div className="flex items-center justify-between gap-2 text-[11px]">
-              <span
-                className={`rounded-md px-2 py-0.5 font-semibold ${CATEGORY_BADGE_MAP[article.category]}`}
-              >
-                {categoryLabel(article.category)}
-              </span>
-              <span className="inline-flex items-center gap-1 text-zinc-400 dark:text-zinc-500 tabular-nums">
-                <Clock className="h-3 w-3" />
-                {article.readMinutes} {locale === "zh" ? "分钟" : "min"}
-              </span>
-            </div>
-
-            <h2 className="mt-3 text-[15px] font-bold text-zinc-950 dark:text-zinc-50 leading-snug group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors">
-              {article.title[locale]}
-            </h2>
-
-            <p className="mt-1.5 text-xs leading-relaxed text-zinc-600 dark:text-zinc-400 line-clamp-2">
-              {article.description[locale]}
-            </p>
-
-            <div className="mt-3 rounded-xl bg-zinc-50 dark:bg-zinc-900/70 p-3 text-[11px] leading-relaxed text-zinc-700 dark:text-zinc-300 ring-1 ring-zinc-900/[0.05] dark:ring-white/[0.06]">
-              <span className="font-semibold text-emerald-700 dark:text-emerald-400">
-                TL;DR:{" "}
-              </span>
-              <span className="line-clamp-2">{article.tldr[locale]}</span>
-            </div>
-
-            <div className="mt-auto pt-3.5 flex items-center justify-between text-[11px] text-zinc-500 dark:text-zinc-400">
-              <span className="tabular-nums">{article.updatedAt}</span>
-              <span className="inline-flex items-center gap-1 font-semibold text-zinc-900 dark:text-zinc-100 group-hover:text-emerald-600 dark:group-hover:text-emerald-400">
-                {locale === "zh" ? "阅读全文" : "Read Guide"}
-                <ArrowRight className="h-3 w-3" />
-              </span>
-            </div>
-          </Link>
-        ))}
+            <option value="latest">{zh ? "最近更新" : "Latest first"}</option>
+            <option value="short">{zh ? "短文优先" : "Shortest first"}</option>
+          </select>
+          <ChevronDown size={14} />
+        </label>
       </div>
-
-      {filtered.length === 0 && (
-        <div className="rounded-2xl surface-card p-8 text-center text-xs text-zinc-500 dark:text-zinc-400">
-          <BookOpen className="mx-auto h-5 w-5 mb-2 opacity-60" />
-          {locale === "zh" ? "暂无匹配的文章" : "No matching guides found."}
+      {feature && (
+        <article className={styles.feature}>
+          <div className={styles.cover}>
+            <GuideCover />
+          </div>
+          <div className={styles.lead}>
+            <div className={styles.byline}>
+              <span>{zh ? "新手入门" : "Start here"}</span> <Clock3 size={14} />
+              {readTime(feature)}
+            </div>
+            <h2>
+              <Link href={href(feature)}>
+                {zh
+                  ? feature.headline.split(/(?<=，)/).map((part) => (
+                      <span className="inline-block" key={part}>
+                        {part}
+                      </span>
+                    ))
+                  : feature.headline}
+              </Link>
+            </h2>
+            <p>
+              {zh
+                ? "从选择托管方式、准备身份和地址证明，到完成第一笔入金，逐步核对开卡流程。"
+                : "Compare custody options, prepare your identity and address documents, and plan your first top-up."}
+            </p>
+            <div className="flex items-center gap-2">
+              <span className={styles.read}>
+                {zh ? "阅读开卡指南" : "Read the guide"}
+                <ArrowRight size={16} />
+              </span>
+              {bookmark(feature)}
+            </div>
+          </div>
+        </article>
+      )}
+      <div className={styles.listTitle}>
+        <h2>
+          {savedOnly
+            ? zh
+              ? "我的收藏"
+              : "Saved guides"
+            : terms.length
+              ? zh
+                ? "搜索结果"
+                : "Search results"
+              : feature
+                ? zh
+                  ? "最近更新"
+                  : "Latest updates"
+                : zh
+                  ? "文章列表"
+                  : "Articles"}
+        </h2>
+        <span role="status">
+          {matches.length - Number(Boolean(feature))}{" "}
+          {zh ? "篇" : matches.length === 1 ? "article" : "articles"}
+        </span>
+      </div>
+      <div className={styles.grid}>
+        {matches
+          .filter((a) => a !== feature)
+          .map((article) => {
+            const Icon = icons[article.category];
+            return (
+              <article className={styles.story} key={article.slug}>
+                <div className="flex items-center justify-between gap-2">
+                  <span className={styles.tag} data-topic={article.category}>
+                    <Icon size={16} />
+                    {topics.find((t) => t.id === article.category)?.name}
+                  </span>
+                  {bookmark(article)}
+                </div>
+                <h3>
+                  <Link href={href(article)}>{article.headline}</Link>
+                </h3>
+                <div className={styles.meta}>
+                  <time dateTime={article.updated}>{article.updated}</time>
+                  <Clock3 size={13} />
+                  {readTime(article)}
+                </div>
+                <details>
+                  <summary>
+                    {zh ? "速览要点" : "Quick summary"}
+                    <ChevronDown size={15} />
+                  </summary>
+                  <p>{article.summary}</p>
+                </details>
+              </article>
+            );
+          })}
+      </div>
+      {!matches.length && (
+        <div className={styles.empty}>
+          <BookOpen size={28} />
+          <p>
+            {savedOnly && !saved.length
+              ? zh
+                ? "点击文章上的书签，即可在本机收藏。"
+                : "Tap a bookmark to save a guide on this device."
+              : zh
+                ? "没有符合条件的攻略"
+                : "No guides match your filters."}
+          </p>
+          <button
+            onClick={() => {
+              setSavedOnly(false);
+              setQuery("");
+              setCategory("all");
+              setShortest(false);
+            }}
+          >
+            {zh ? "查看全部攻略" : "Show all guides"}
+          </button>
         </div>
       )}
     </div>
