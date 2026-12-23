@@ -13,6 +13,7 @@ export function GlassRuntime({ locale }: { locale: Locale }) {
   return (
     <GlassToaster
       side="top"
+      className="max-md:mt-14"
       align="end"
       title={locale === "zh" ? "通知" : "Updates"}
       labels={

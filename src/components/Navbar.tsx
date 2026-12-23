@@ -1,6 +1,8 @@
 "use client";
 
-import Link from "next/link";
+import { useEffect, type CSSProperties } from "react";
+import Link, { useLinkStatus } from "next/link";
+import styles from "./Navbar.module.css";
 import { usePathname } from "next/navigation";
 import { Globe } from "lucide-react";
 import type { Locale } from "@/types/card";
@@ -22,6 +24,22 @@ interface NavbarProps {
 }
 
 type NavKey = "explore" | "calculator" | "compare" | "tools" | "guides";
+
+function TabContent({
+  Icon,
+  label,
+}: {
+  Icon: typeof IconCardWall;
+  label: string;
+}) {
+  const { pending } = useLinkStatus();
+  return (
+    <span className={styles.content} data-pending={pending || undefined}>
+      <Icon />
+      {label}
+    </span>
+  );
+}
 
 export function Navbar({ locale }: NavbarProps) {
   const pathname = usePathname();
@@ -86,9 +104,38 @@ export function Navbar({ locale }: NavbarProps) {
     },
   ];
 
+  const activeIndex = navItems.findIndex((item) => item.key === activeKey);
+
+  // On mobile the visual viewport shrinks independently of the fixed layout.
+  useEffect(() => {
+    const viewport = window.visualViewport;
+    if (!viewport) return;
+    const root = document.documentElement;
+    const syncKeyboard = () => {
+      const editing = document.activeElement?.matches(
+        "input, textarea, [contenteditable=true]",
+      );
+      const open =
+        editing && window.innerHeight - viewport.height * viewport.scale > 140;
+      root.toggleAttribute("data-nav-keyboard", Boolean(open));
+    };
+    syncKeyboard();
+    viewport.addEventListener("resize", syncKeyboard);
+    document.addEventListener("focusin", syncKeyboard);
+    document.addEventListener("focusout", syncKeyboard);
+    return () => {
+      viewport.removeEventListener("resize", syncKeyboard);
+      document.removeEventListener("focusin", syncKeyboard);
+      document.removeEventListener("focusout", syncKeyboard);
+      root.removeAttribute("data-nav-keyboard");
+    };
+  }, []);
+
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-zinc-200/80 dark:border-zinc-800/80 lg-backdrop-nav">
+      <header
+        className={`${styles.header} sticky top-0 z-40 border-b border-zinc-200/80 dark:border-zinc-800/80 lg-backdrop-nav`}
+      >
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 px-3.5 sm:px-6">
           <Link
             href={localePath(locale, "/")}
@@ -129,9 +176,10 @@ export function Navbar({ locale }: NavbarProps) {
           </nav>
 
           {/* Right utilities: Favorites + Theme + Locale */}
-          <div className="flex items-center gap-1.5">
+          <div className={`${styles.actions} flex items-center gap-1.5`}>
             <Link
               href={localePath(locale, "/favorites")}
+              aria-current={isFavoritesPage ? "page" : undefined}
               aria-label={locale === "zh" ? "我的收藏夹" : "Saved cards"}
               title={
                 locale === "zh"
@@ -156,7 +204,9 @@ export function Navbar({ locale }: NavbarProps) {
                 {locale === "zh" ? "收藏" : "Saved"}
               </span>
               {favHydrated && favCount > 0 && (
-                <span className="inline-flex min-w-[18px] h-[18px] items-center justify-center rounded-md bg-amber-500/15 px-1 text-[10px] font-bold text-amber-700 dark:text-amber-300 tabular-nums">
+                <span
+                  className={`${styles.count} inline-flex min-w-[18px] h-[18px] items-center justify-center rounded-md bg-amber-500/15 px-1 text-[10px] font-bold text-amber-700 dark:text-amber-300 tabular-nums`}
+                >
                   {favCount}
                 </span>
               )}
@@ -164,6 +214,9 @@ export function Navbar({ locale }: NavbarProps) {
             <ThemeToggle locale={locale} />
             <Link
               href={switchedPath}
+              aria-label={
+                otherLocale === "zh" ? "切换到中文" : "Switch to English"
+              }
               title={otherLocale === "zh" ? "切换到中文" : "Switch to English"}
               className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-2.5 text-xs font-semibold text-zinc-700 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-[transform,background-color] duration-150 active:scale-[0.96]"
             >
@@ -174,36 +227,34 @@ export function Navbar({ locale }: NavbarProps) {
         </div>
       </header>
 
-      {/* Slim native-feeling Mobile Bottom Tab Bar */}
       <nav
         aria-label={locale === "zh" ? "移动端底部导航" : "Mobile navigation"}
-        className="md:hidden fixed bottom-0 inset-x-0 z-40 mobile-bottom-bar px-1.5 pt-1"
+        className={styles.dock}
       >
-        <div className="mx-auto grid max-w-md grid-cols-5 gap-0.5">
-          {navItems.map(({ key, href, mobileLabel, Icon }) => {
-            const isActive = activeKey === key && !isFavoritesPage;
-            return (
+        <div className={styles.shell}>
+          <div
+            className={styles.track}
+            style={{ "--tab": activeIndex } as CSSProperties}
+          >
+            {navItems.map(({ key, href, mobileLabel, Icon }) => (
               <Link
                 key={key}
                 href={href}
-                aria-current={isActive ? "page" : undefined}
-                className={`flex min-h-[46px] flex-col items-center justify-center gap-1 rounded-xl px-1 py-1 text-[10px] font-semibold transition-[transform,color] duration-150 active:scale-[0.95] ${
-                  isActive
-                    ? "text-zinc-950 dark:text-white"
-                    : "text-zinc-500 dark:text-zinc-500"
-                }`}
+                aria-current={
+                  activeKey === key && !isFavoritesPage ? "page" : undefined
+                }
+                onNavigate={(event) => {
+                  // A second tap returns to the top without resetting filters.
+                  if (basePath === stripLocale(href)) {
+                    event.preventDefault();
+                    window.scrollTo({ top: 0 });
+                  }
+                }}
               >
-                <Icon
-                  className={`h-[18px] w-[18px] ${
-                    isActive
-                      ? "text-emerald-600 dark:text-emerald-400"
-                      : "text-current"
-                  }`}
-                />
-                <span className="leading-none">{mobileLabel}</span>
+                <TabContent Icon={Icon} label={mobileLabel} />
               </Link>
-            );
-          })}
+            ))}
+          </div>
         </div>
       </nav>
     </>

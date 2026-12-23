@@ -13,7 +13,7 @@ export function Footer({ locale }: FooterProps) {
   const t = UI_COPY[locale];
 
   return (
-    <footer className="mt-10 sm:mt-14 border-t border-zinc-200/80 dark:border-zinc-800/80 bg-white dark:bg-[#0c0c0e] pb-[calc(4.75rem+env(safe-area-inset-bottom))] md:pb-0">
+    <footer className="mt-10 sm:mt-14 border-t border-zinc-200/80 dark:border-zinc-800/80 bg-white dark:bg-[#0c0c0e] pb-[var(--dock-clearance)] md:pb-0">
       <div className="mx-auto max-w-6xl px-3.5 py-8 sm:px-6 sm:py-10">
         <div className="grid gap-6 md:grid-cols-4">
           <div className="md:col-span-2">

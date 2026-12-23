@@ -722,11 +722,11 @@ export function CardWallClient({
 
       {/* Floating Compare Dock (crisp monochrome surface above mobile bottom bar) */}
       {selectedSlugs.length > 0 && (
-        <div className="fixed bottom-[calc(4.25rem+env(safe-area-inset-bottom))] md:bottom-4 left-1/2 z-50 w-[calc(100%-1.5rem)] max-w-xl -translate-x-1/2">
+        <div className="fixed bottom-[var(--dock-clearance)] max-md:in-[html[data-nav-keyboard]]:hidden md:bottom-4 left-1/2 z-50 w-[calc(100%-1.5rem)] max-w-xl -translate-x-1/2">
           <div className="rounded-xl surface-card p-3 shadow-xl">
             <div className="flex flex-wrap items-center justify-between gap-2.5">
-              <div className="flex flex-wrap items-center gap-1.5 min-w-0">
-                <span className="text-xs font-semibold text-zinc-500 dark:text-zinc-400 tabular-nums">
+              <div className="flex w-full items-center gap-1.5 min-w-0 overflow-x-auto no-scrollbar md:w-auto md:flex-wrap">
+                <span className="shrink-0 text-xs font-semibold text-zinc-500 dark:text-zinc-400 tabular-nums">
                   {selectedSlugs.length} {t.compareBar.selected}
                 </span>
                 {selectedSlugs.map((slug) => {
@@ -735,7 +735,7 @@ export function CardWallClient({
                   return (
                     <span
                       key={slug}
-                      className="inline-flex items-center gap-1 rounded-md bg-zinc-100 dark:bg-zinc-800 px-2 py-0.5 text-xs font-medium text-zinc-900 dark:text-zinc-100"
+                      className="inline-flex shrink-0 items-center gap-2 rounded-md bg-zinc-100 dark:bg-zinc-800 px-2 py-1.5 md:py-0.5 text-xs font-medium text-zinc-900 dark:text-zinc-100"
                     >
                       {c.name}
                       <button
@@ -751,7 +751,7 @@ export function CardWallClient({
                 })}
               </div>
 
-              <div className="flex items-center gap-1.5 shrink-0">
+              <div className="flex items-center gap-1.5 shrink-0 max-md:w-full max-md:[&>button]:h-10 max-md:[&>button:last-child]:flex-1">
                 <button
                   type="button"
                   onClick={() => setSelectedSlugs([])}
