@@ -1,0 +1,281 @@
+.comparison {
+  --paper: #fff;
+  --quiet: #f5f7f6;
+  --ink: #53615d;
+  --rule: #e4e9e7;
+  --accent: #047857;
+  --tint: #ecf8f3;
+  min-width: 0;
+}
+:global(.dark) .comparison {
+  --paper: #121416;
+  --quiet: #1a1d20;
+  --ink: #b1baba;
+  --rule: #2a2e30;
+  --accent: #64e3ba;
+  --tint: #102d26;
+}
+.panel {
+  margin-top: 16px;
+  background: var(--paper);
+  border-radius: 18px;
+  box-shadow: 0 0 0 1px var(--rule);
+}
+.matrix {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: 14px;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.matrix :is(th, td) {
+  padding: 14px;
+}
+.matrix .toolbar td {
+  padding: 0 16px;
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 600;
+}
+.toggle {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  cursor: pointer;
+}
+.toggle span {
+  display: flex;
+  align-items: center;
+  width: 36px;
+  height: 21px;
+  padding: 3px;
+  background: #858e98;
+  border-radius: 24px;
+}
+.toggle span::before {
+  content: "";
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 1px 3px #0002;
+}
+.toggle[aria-checked="true"] span {
+  background: #098363;
+}
+.toggle[aria-checked="true"] span::before {
+  transform: translateX(15px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .toggle span,
+  .toggle span::before {
+    transition:
+      background-color 0.2s,
+      transform 0.22s;
+  }
+}
+.names th {
+  vertical-align: top;
+}
+.name {
+  overflow-wrap: anywhere;
+  line-height: 1.35;
+}
+.name:hover {
+  color: var(--accent);
+}
+.metric > th,
+.dimension {
+  color: var(--ink);
+  text-align: left;
+  font-weight: 500;
+}
+.metric > :is(td, th),
+.apply > :is(td, th) {
+  border-top: 1px solid var(--rule);
+}
+.metric td {
+  font-weight: 600;
+}
+.metric small {
+  display: block;
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--ink);
+}
+.green {
+  color: var(--accent);
+  font-weight: 700;
+}
+.group th {
+  background: var(--tint);
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 13px;
+  text-align: left;
+  padding: 10px 16px;
+}
+.apply a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  min-height: 42px;
+  width: 100%;
+  border-radius: 11px;
+  background: var(--tint);
+  color: var(--accent);
+  font-weight: 600;
+}
+
+@media (width >= 48rem) {
+  .panel {
+    overflow-x: auto;
+  }
+  .matrix {
+    table-layout: fixed;
+    min-width: calc(168px + var(--cards) * 218px);
+  }
+  .matrix .dimension,
+  .metric th {
+    position: sticky;
+    left: 0;
+    z-index: 1;
+    background: var(--paper);
+    width: 168px;
+    box-shadow: 1px 0 var(--rule);
+  }
+  .names .dimension {
+    vertical-align: bottom;
+  }
+  .toolbar div {
+    position: sticky;
+    left: 16px;
+    width: fit-content;
+    gap: 24px;
+  }
+}
+
+@media (width < 48rem) {
+  .matrix,
+  .matrix :is(thead, tbody, tfoot),
+  .matrix .toolbar,
+  .toolbar td,
+  .group,
+  .group th {
+    display: block;
+  }
+  .matrix {
+    font-size: 13px;
+  }
+  .matrix thead {
+    position: sticky;
+    top: calc(var(--mobile-header-height) + env(safe-area-inset-top, 0px));
+    z-index: 20;
+    background: var(--paper);
+    border-radius: 18px 18px 0 0;
+    box-shadow:
+      0 1px var(--rule),
+      0 5px 12px #00000008;
+  }
+  .names,
+  .metric,
+  .apply {
+    display: grid;
+    grid-template-columns: repeat(var(--cards), minmax(0, 1fr));
+  }
+  .matrix .dimension {
+    display: none;
+  }
+  .names th {
+    padding: 5px 4px 10px;
+    min-width: 0;
+  }
+  .name {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    font-size: 12px;
+  }
+  .metric th {
+    grid-column: 1 / -1;
+    padding: 10px 10px 6px;
+    font-size: 12px;
+    font-weight: 500;
+    text-align: center;
+  }
+  .metric td {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 2px 4px;
+    margin-bottom: 12px;
+    overflow-wrap: anywhere;
+    line-height: 1.4;
+    border-top: none;
+  }
+  .metric td + td {
+    border-left: 1px solid var(--rule);
+  }
+  .metric td > span {
+    max-width: 100%;
+  }
+  .metric td > span[class*="ring-inset"] {
+    padding: 4px 5px;
+    font-size: 11px;
+    border-radius: 8px;
+    line-height: 1.35;
+    text-wrap: balance;
+  }
+  .metric small {
+    margin-top: 3px;
+  }
+  .apply td {
+    min-width: 0;
+    padding: 10px 4px;
+  }
+  .apply a {
+    font-size: 12px;
+  }
+  .matrix tfoot {
+    scroll-margin-bottom: var(--dock-clearance);
+  }
+}
+
+/* Four narrow columns split English words. Keep each card in the same
+   quadrant and repeat its letter so values stay identifiable mid-scroll. */
+@media (width < 460px) {
+  .comparison[data-count="4"] :is(.names, .metric, .apply) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .comparison[data-count="4"] .names th > div {
+    flex-direction: row;
+    gap: 5px;
+    text-align: left;
+  }
+  .comparison[data-count="4"] [data-slot] {
+    position: relative;
+    padding-inline: 21px 5px;
+  }
+  .comparison[data-count="4"] [data-slot]::before {
+    content: attr(data-slot);
+    position: absolute;
+    left: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--accent);
+  }
+  .comparison[data-count="4"] .metric td:nth-of-type(odd) {
+    border-left: 0;
+  }
+  .comparison[data-count="4"] .names th {
+    padding-block: 6px;
+  }
+}

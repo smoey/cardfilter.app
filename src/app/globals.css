@@ -184,6 +184,7 @@
 
 @media (width < 48rem) {
   html {
+    --mobile-header-height: 61px;
     --dock-height: 62px;
     --dock-inset: max(12px, env(safe-area-inset-bottom, 0px));
     --dock-clearance: calc(var(--dock-height) + var(--dock-inset) + 10px);

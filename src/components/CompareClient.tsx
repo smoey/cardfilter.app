@@ -1,15 +1,22 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState, type CSSProperties, type ReactNode } from "react";
 import Link from "next/link";
-import { ArrowUpRight, Plus, X } from "lucide-react";
-import type { CryptoCard, Locale } from "@/types/card";
+import {
+  ArrowUpRight,
+  Check,
+  ChevronDown,
+  Plus,
+  SlidersHorizontal,
+  X,
+} from "lucide-react";
+import type { CryptoCard, Locale, MerchantSupport } from "@/types/card";
 import { UI_COPY, localePath } from "@/lib/i18n";
 import { getAffiliateLink } from "@/config/affiliates";
 import { CardVisual } from "./CardVisual";
+import { CalculatorCard, CardPreview } from "./CalculatorCard";
 import { CnEligibilityBadge, MerchantStatusBadge } from "./StatusPill";
-import { GlassButton } from "@/components/liquid-glass";
-import { GlassSelect } from "@/components/liquid-glass/glass-select";
+import styles from "./CompareClient.module.css";
 
 interface CompareClientProps {
   allCards: CryptoCard[];
@@ -17,389 +24,395 @@ interface CompareClientProps {
   locale: Locale;
 }
 
+type Metric = {
+  label: string;
+  value: (card: CryptoCard) => string | number | boolean | null;
+  render?: (card: CryptoCard) => ReactNode;
+};
+
+function comparisonGroups(locale: Locale): { title: string; rows: Metric[] }[] {
+  const { comparePage: t, card, filters } = UI_COPY[locale];
+  const zh = locale === "zh";
+  const money = (usd: number | null) =>
+    usd === null ? "—" : usd === 0 ? card.free : `$${usd}`;
+  const fee = (
+    label: string,
+    get: (c: CryptoCard) => number | null,
+  ): Metric => ({
+    label,
+    value: get,
+    render: (c) => money(get(c)),
+  });
+  const rate = (label: string, get: (c: CryptoCard) => number): Metric => ({
+    label,
+    value: get,
+    render: (c) => (
+      <span className={get(c) === 0 ? styles.green : undefined}>{get(c)}%</span>
+    ),
+  });
+  const merchant = (
+    label: string,
+    get: (c: CryptoCard) => MerchantSupport,
+  ): Metric => ({
+    label,
+    value: get,
+    render: (c) => <MerchantStatusBadge status={get(c)} locale={locale} />,
+  });
+  const wallet = (label: string, get: (c: CryptoCard) => boolean): Metric => ({
+    label,
+    value: get,
+    render: (c) =>
+      get(c) ? (
+        <span className={styles.green}>
+          <Check size={16} className="inline" aria-hidden />
+          <span className="sr-only">{zh ? "支持" : "Supported"}</span>
+        </span>
+      ) : (
+        <span>
+          —<span className="sr-only">{zh ? "不支持" : "Unsupported"}</span>
+        </span>
+      ),
+  });
+
+  return [
+    {
+      title: zh ? "费用与返现" : "Fees & rewards",
+      rows: [
+        fee(
+          zh ? "虚拟卡开卡费" : "Virtual card issuance",
+          (c) => c.fees.virtualIssuanceUsd,
+        ),
+        fee(
+          zh ? "实体卡开卡费" : "Physical card issuance",
+          (c) => c.fees.physicalIssuanceUsd,
+        ),
+        fee(t.rowAnnual, (c) => c.fees.annualFeeUsd),
+        fee(zh ? "月费" : "Monthly fee", (c) => c.fees.monthlyFeeUsd),
+        rate(t.rowConversion, (c) => c.fees.cryptoConversionPct),
+        rate(t.rowFxNonUsd, (c) => c.fees.fxNonUsdPct),
+        {
+          label: t.rowCashback,
+          value: (c) =>
+            [
+              c.rewards.baseCashbackPct,
+              c.rewards.maxCashbackPct,
+              c.rewards.rewardToken,
+            ].join("|"),
+          render: ({ rewards }) => (
+            <>
+              <span className={styles.green}>
+                {rewards.baseCashbackPct}% / {rewards.maxCashbackPct}%
+              </span>
+              <small>{rewards.rewardToken}</small>
+            </>
+          ),
+        },
+        {
+          label: t.rowCap,
+          value: (c) => c.rewards.monthlyCapUsd,
+          render: (c) =>
+            c.rewards.monthlyCapUsd === null
+              ? "∞"
+              : `$${c.rewards.monthlyCapUsd}`,
+        },
+      ],
+    },
+    {
+      title: zh ? "申请与托管" : "Eligibility & custody",
+      rows: [
+        {
+          label: t.rowNetwork,
+          value: (c) => c.network + c.cardType,
+          render: (c) => (
+            <>
+              {c.network}
+              <small>{c.cardType.toUpperCase()}</small>
+            </>
+          ),
+        },
+        {
+          label: t.rowCustody,
+          value: (c) =>
+            c.custody === "self-custody"
+              ? filters.selfCustody
+              : c.custody === "hybrid"
+                ? filters.hybrid
+                : filters.custodial,
+        },
+        {
+          label: t.rowCnKyc,
+          value: (c) => c.eligibility.cnEligibility,
+          render: (c) => (
+            <CnEligibilityBadge
+              status={c.eligibility.cnEligibility}
+              locale={locale}
+            />
+          ),
+        },
+        {
+          label: t.rowVolume,
+          value: (c) => c.monthlyVolumeUsd,
+          render: (c) => {
+            const vol = c.monthlyVolumeUsd;
+            if (vol === null) return "—";
+            return vol >= 1000000
+              ? `$${(vol / 1000000).toFixed(1)}M`
+              : `$${vol.toLocaleString("en-US")}`;
+          },
+        },
+      ],
+    },
+    {
+      title: zh ? "支付与订阅" : "Payments & subscriptions",
+      rows: [
+        wallet("Apple Pay", (c) => c.wallets.applePay),
+        wallet("Google Pay", (c) => c.wallets.googlePay),
+        merchant(t.rowAlipay, (c) => c.wallets.alipayWechat),
+        merchant(t.rowChatgpt, (c) => c.aiSaasMatrix.chatgpt),
+        merchant(t.rowClaude, (c) => c.aiSaasMatrix.claude),
+        merchant("Cursor / GitHub", (c) => c.aiSaasMatrix.cursorGithub),
+        merchant("Cloudflare / Vercel", (c) => c.aiSaasMatrix.cloudflareVercel),
+        merchant("X Premium", (c) => c.aiSaasMatrix.xPremium),
+      ],
+    },
+  ];
+}
+
 export function CompareClient({
   allCards,
   initialSlugs,
   locale,
 }: CompareClientProps) {
-  const t = UI_COPY[locale].comparePage;
-  const cardT = UI_COPY[locale].card;
-  const filterT = UI_COPY[locale].filters;
-
-  const validInitial = initialSlugs.filter((s) =>
-    allCards.some((c) => c.slug === s)
+  const zh = locale === "zh";
+  const [selectedSlugs, setSelectedSlugs] = useState(() => {
+    const valid = [...new Set(initialSlugs)].filter((s) =>
+      allCards.some((c) => c.slug === s),
+    );
+    return valid.length >= 2
+      ? valid.slice(0, 4)
+      : ["etherfi-cash", "redotpay", "kast-card"];
+  });
+  const [editing, setEditing] = useState(false);
+  const [diffOnly, setDiffOnly] = useState(false);
+  const [preview, setPreview] = useState<CryptoCard | null>(null);
+  const cards = selectedSlugs
+    .map((slug) => allCards.find((c) => c.slug === slug)!)
+    .filter(Boolean);
+  const groups = comparisonGroups(locale).map((group) => ({
+    ...group,
+    rows: group.rows.map((row) => ({
+      ...row,
+      different: new Set(cards.map(row.value)).size > 1,
+    })),
+  }));
+  const count = groups.reduce(
+    (sum, g) => sum + g.rows.filter((r) => r.different).length,
+    0,
   );
-  const [selectedSlugs, setSelectedSlugs] = useState<string[]>(
-    validInitial.length >= 2
-      ? validInitial.slice(0, 4)
-      : ["etherfi-cash", "redotpay", "kast-card"]
-  );
-
-  const cardOptions = useMemo(
-    () => allCards.map((c) => ({ value: c.slug, label: c.name })),
-    [allCards]
-  );
-
-  const selectedCards = selectedSlugs
-    .map((slug) => allCards.find((c) => c.slug === slug))
-    .filter((c): c is CryptoCard => Boolean(c));
-
-  const swapCard = (index: number, newSlug: string | null) => {
-    if (!newSlug) return;
-    setSelectedSlugs((prev) => {
-      const next = [...prev];
-      next[index] = newSlug;
-      return next;
-    });
-  };
 
   const addSlot = () => {
-    if (selectedSlugs.length >= 4) return;
     const candidate = allCards.find((c) => !selectedSlugs.includes(c.slug));
-    if (candidate) setSelectedSlugs((prev) => [...prev, candidate.slug]);
-  };
-
-  const removeSlot = (index: number) => {
-    if (selectedSlugs.length <= 2) return;
-    setSelectedSlugs((prev) => prev.filter((_, i) => i !== index));
-  };
-
-  const formatVolume = (vol: number | null) => {
-    if (!vol) return "—";
-    if (vol >= 1_000_000) return `$${(vol / 1_000_000).toFixed(1)}M/mo`;
-    return `$${vol.toLocaleString()}/mo`;
+    if (candidate && selectedSlugs.length < 4)
+      setSelectedSlugs([...selectedSlugs, candidate.slug]);
   };
 
   return (
-    <div className="space-y-6">
-      {/* Crisp Selector Bar (zero overflow on 360px phones) */}
-      <div className="rounded-2xl surface-card p-3.5 sm:p-4">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:flex lg:flex-wrap items-end gap-2.5">
+    <div
+      className={styles.comparison}
+      data-count={cards.length}
+      style={{ "--cards": cards.length } as CSSProperties}
+    >
+      {preview && (
+        <CardPreview
+          card={preview}
+          locale={locale}
+          onClose={() => setPreview(null)}
+        />
+      )}
+      <div className="surface-card rounded-2xl p-3 md:p-4">
+        <button
+          type="button"
+          aria-expanded={editing}
+          aria-controls="compare-pickers"
+          onClick={() => setEditing(!editing)}
+          className="flex min-h-10 w-full items-center justify-between text-sm font-semibold md:hidden"
+        >
+          <span className="flex items-center gap-2">
+            <SlidersHorizontal size={16} />
+            {UI_COPY[locale].comparePage.addCard}
+          </span>
+          <ChevronDown size={16} className={editing ? "rotate-180" : ""} />
+        </button>
+        <div
+          id="compare-pickers"
+          className={`${editing ? "grid" : "hidden"} gap-2 pt-2 md:grid md:grid-cols-2 md:pt-0 lg:flex lg:flex-wrap`}
+        >
           {selectedSlugs.map((slug, idx) => (
-            <div key={`${slug}-${idx}`} className="flex items-center gap-1.5 min-w-0 lg:w-52">
+            <div
+              key={idx}
+              className="flex min-w-0 items-center gap-1.5 lg:w-52"
+            >
               <select
-                aria-label={
-                  locale === "zh" ? `对比卡 #${idx + 1}` : `Card #${idx + 1}`
-                }
+                aria-label={zh ? `对比卡 #${idx + 1}` : `Card #${idx + 1}`}
                 value={slug}
-                onChange={(e) => swapCard(idx, e.target.value)}
-                className="h-9 flex-1 min-w-0 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 px-2.5 text-xs font-medium text-zinc-900 dark:text-zinc-100 focus:border-zinc-400 dark:focus:border-zinc-600 focus:outline-none truncate"
+                onChange={(e) =>
+                  setSelectedSlugs(
+                    selectedSlugs.map((s, i) =>
+                      i === idx ? e.target.value : s,
+                    ),
+                  )
+                }
+                className="h-11 min-w-0 flex-1 truncate rounded-xl border border-zinc-200 bg-zinc-50 px-2 text-sm dark:border-zinc-800 dark:bg-zinc-900"
               >
-                {cardOptions.map((opt) => (
-                  <option key={opt.value} value={opt.value}>
-                    {opt.label}
+                {allCards.map((c) => (
+                  <option
+                    key={c.slug}
+                    value={c.slug}
+                    disabled={slug !== c.slug && selectedSlugs.includes(c.slug)}
+                  >
+                    {c.name}
                   </option>
                 ))}
               </select>
               {selectedSlugs.length > 2 && (
                 <button
                   type="button"
-                  onClick={() => removeSlot(idx)}
-                  aria-label={locale === "zh" ? "移除对比卡" : "Remove card"}
-                  className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-zinc-200 dark:border-zinc-800 text-zinc-500 hover:bg-zinc-100 dark:hover:bg-zinc-800 hover:text-zinc-900 dark:hover:text-zinc-100"
+                  className="grid size-11 place-items-center rounded-xl bg-zinc-500/10"
+                  aria-label={`${zh ? "移除" : "Remove"} ${cards[idx].name}`}
+                  onClick={() =>
+                    setSelectedSlugs(selectedSlugs.filter((s) => s !== slug))
+                  }
                 >
-                  <X className="h-3.5 w-3.5" />
+                  <X size={16} />
                 </button>
               )}
             </div>
           ))}
-
           {selectedSlugs.length < 4 && (
             <button
               type="button"
               onClick={addSlot}
-              className="inline-flex h-9 items-center justify-center gap-1.5 rounded-lg bg-zinc-950 dark:bg-zinc-100 px-3.5 text-xs font-semibold text-white dark:text-zinc-950 hover:bg-zinc-800 dark:hover:bg-zinc-200 transition-[background-color,transform] duration-150 active:scale-[0.97]"
+              className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-zinc-950 px-4 text-sm font-semibold text-white dark:bg-zinc-100 dark:text-zinc-950"
             >
-              <Plus className="h-3.5 w-3.5" />
-              <span>{locale === "en" ? "Add Card" : "添加对比卡"}</span>
+              <Plus size={16} />
+              {zh ? "添加对比卡" : "Add Card"}
             </button>
           )}
         </div>
       </div>
 
-      {/* Mobile horizontal swipe hint */}
-      <p className="sm:hidden text-center text-xs font-medium text-slate-500 dark:text-slate-400">
-        {locale === "zh"
-          ? "← 左右滑动表格对比全部卡片 →"
-          : "← Swipe horizontally to compare cards →"}
-      </p>
-
-      {/* Comparison Matrix (elevated panel with sticky first column on mobile) */}
-      <div className="overflow-hidden rounded-[24px] surface-card">
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[640px] border-collapse text-left text-sm">
-            <thead>
-              <tr className="border-b border-slate-200 dark:border-white/10 bg-slate-50/90 dark:bg-[#12192b]">
-                <th className="sticky left-0 z-10 w-36 sm:w-48 bg-slate-50/95 dark:bg-[#12192b] p-3.5 sm:p-4 align-bottom text-xs font-semibold uppercase tracking-wider text-slate-400 dark:text-slate-500 shadow-[1px_0_0_rgba(15,23,42,0.06)] dark:shadow-[1px_0_0_rgba(255,255,255,0.08)]">
-                  {locale === "en" ? "Audit Dimension" : "对比维度"}
+      <div className={styles.panel}>
+        <table className={styles.matrix}>
+          <caption className="sr-only">
+            {UI_COPY[locale].comparePage.title}
+          </caption>
+          <thead>
+            <tr className={styles.toolbar}>
+              <td colSpan={cards.length + 1}>
+                <div className="flex items-center justify-between gap-2">
+                  <span aria-live="polite">
+                    {zh ? `${count} 项差异` : `${count} differences`}
+                  </span>
+                  <button
+                    type="button"
+                    role="switch"
+                    aria-checked={diffOnly}
+                    onClick={() => setDiffOnly(!diffOnly)}
+                    className={styles.toggle}
+                  >
+                    {zh ? "只看差异" : "Differences only"}
+                    <span aria-hidden />
+                  </button>
+                </div>
+              </td>
+            </tr>
+            <tr className={styles.names}>
+              <th scope="col" className={styles.dimension}>
+                {zh ? "对比维度" : "Features"}
+              </th>
+              {cards.map((c, i) => (
+                <th scope="col" key={c.slug} data-slot={"ABCD"[i]}>
+                  <div className="flex flex-col items-center gap-2">
+                    <div className="hidden w-full max-w-48 md:block">
+                      <Link href={localePath(locale, `/cards/${c.slug}`)}>
+                        <CardVisual card={c} compact />
+                      </Link>
+                    </div>
+                    <div className="flex md:hidden">
+                      <CalculatorCard
+                        card={c}
+                        locale={locale}
+                        onPreview={setPreview}
+                      />
+                    </div>
+                    <Link
+                      title={c.name}
+                      className={styles.name}
+                      href={localePath(locale, `/cards/${c.slug}`)}
+                    >
+                      {c.name}
+                    </Link>
+                  </div>
                 </th>
-                {selectedCards.map((card) => {
-                  const affiliate = getAffiliateLink(card.slug);
-                  return (
-                    <th key={card.slug} className="p-4 align-top">
-                      <div className="max-w-[210px] space-y-3">
-                        <Link href={`${localePath(locale, `/cards/${card.slug}`)}`}>
-                          <CardVisual card={card} compact />
-                        </Link>
-                        <div>
-                          <Link
-                            href={`${localePath(locale, `/cards/${card.slug}`)}`}
-                            className="text-sm font-bold text-slate-950 dark:text-white hover:text-indigo-600 dark:hover:text-indigo-400"
-                          >
-                            {card.name}
-                          </Link>
-                          <p className="text-[11px] font-normal text-slate-500 dark:text-slate-400">
-                            {card.issuer}
-                          </p>
-                        </div>
-                        <GlassButton
-                          asChild
-                          size="sm"
-                          material="tinted"
-                          icon={<ArrowUpRight />}
-                          className="w-full bg-slate-950 text-white dark:bg-indigo-500 dark:text-white"
-                        >
-                          <a
-                            href={affiliate.url}
-                            target="_blank"
-                            rel="noopener noreferrer sponsored"
-                          >
-                            {cardT.apply}
-                          </a>
-                        </GlassButton>
-                      </div>
-                    </th>
-                  );
-                })}
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-100 dark:divide-white/10">
-              <tr>
-                <td className="p-4 font-medium text-slate-500 dark:text-slate-400">
-                  {t.rowNetwork}
-                </td>
-                {selectedCards.map((c) => (
-                  <td
-                    key={c.slug}
-                    className="p-4 font-semibold text-slate-900 dark:text-slate-100"
-                  >
-                    {c.network} · {c.cardType.toUpperCase()}
-                  </td>
+              ))}
+            </tr>
+          </thead>
+          {groups.map((group) => {
+            const rows = group.rows.filter((row) => !diffOnly || row.different);
+            if (!rows.length) return null;
+            return (
+              <tbody key={group.title}>
+                <tr className={styles.group}>
+                  <th scope="rowgroup" colSpan={cards.length + 1}>
+                    {group.title}
+                  </th>
+                </tr>
+                {rows.map((row) => (
+                  <tr className={styles.metric} key={row.label}>
+                    <th scope="row">{row.label}</th>
+                    {cards.map((c, i) => (
+                      <td key={c.slug} data-slot={"ABCD"[i]}>
+                        {row.render ? row.render(c) : row.value(c)}
+                      </td>
+                    ))}
+                  </tr>
                 ))}
-              </tr>
+              </tbody>
+            );
+          })}
+          {diffOnly && !count && (
+            <tbody>
               <tr>
-                <td className="p-4 font-medium text-slate-500 dark:text-slate-400">
-                  {t.rowCustody}
+                <td
+                  colSpan={cards.length + 1}
+                  className="block p-5 text-center md:table-cell"
+                >
+                  {zh ? "当前对比指标均相同" : "All compared values match."}
                 </td>
-                {selectedCards.map((c) => (
-                  <td
-                    key={c.slug}
-                    className="p-4 text-slate-800 dark:text-slate-200"
-                  >
-                    {c.custody === "self-custody"
-                      ? filterT.selfCustody
-                      : c.custody === "hybrid"
-                        ? filterT.hybrid
-                        : filterT.custodial}
-                  </td>
-                ))}
-              </tr>
-              <tr>
-                <td className="p-4 font-medium text-slate-500 dark:text-slate-400">
-                  {t.rowIssuance}
-                </td>
-                {selectedCards.map((c) => (
-                  <td
-                    key={c.slug}
-                    className="p-4 font-mono tabular-nums text-slate-900 dark:text-slate-100"
-                  >
-                    {c.fees.virtualIssuanceUsd === 0
-                      ? cardT.free
-                      : `$${c.fees.virtualIssuanceUsd}`}{" "}
-                    /{" "}
-                    {c.fees.physicalIssuanceUsd === null
-                      ? "—"
-                      : c.fees.physicalIssuanceUsd === 0
-                        ? cardT.free
-                        : `$${c.fees.physicalIssuanceUsd}`}
-                  </td>
-                ))}
-              </tr>
-              <tr>
-                <td className="p-4 font-medium text-slate-500 dark:text-slate-400">
-                  {t.rowAnnual}
-                </td>
-                {selectedCards.map((c) => (
-                  <td
-                    key={c.slug}
-                    className="p-4 font-mono tabular-nums text-slate-900 dark:text-slate-100"
-                  >
-                    {c.fees.annualFeeUsd === 0
-                      ? cardT.free
-                      : `$${c.fees.annualFeeUsd}/yr`}
-                  </td>
-                ))}
-              </tr>
-              <tr>
-                <td className="p-4 font-medium text-slate-500 dark:text-slate-400">
-                  {t.rowConversion}
-                </td>
-                {selectedCards.map((c) => (
-                  <td
-                    key={c.slug}
-                    className={`p-4 font-mono font-semibold tabular-nums ${
-                      c.fees.cryptoConversionPct === 0
-                        ? "text-emerald-700 dark:text-emerald-400"
-                        : "text-slate-900 dark:text-slate-100"
-                    }`}
-                  >
-                    {c.fees.cryptoConversionPct}%
-                  </td>
-                ))}
-              </tr>
-              <tr>
-                <td className="p-4 font-medium text-slate-500 dark:text-slate-400">
-                  {t.rowFxNonUsd}
-                </td>
-                {selectedCards.map((c) => (
-                  <td
-                    key={c.slug}
-                    className={`p-4 font-mono font-semibold tabular-nums ${
-                      c.fees.fxNonUsdPct === 0
-                        ? "text-emerald-700 dark:text-emerald-400"
-                        : "text-slate-900 dark:text-slate-100"
-                    }`}
-                  >
-                    {c.fees.fxNonUsdPct}%
-                  </td>
-                ))}
-              </tr>
-              <tr>
-                <td className="p-4 font-medium text-slate-500 dark:text-slate-400">
-                  {t.rowCashback}
-                </td>
-                {selectedCards.map((c) => (
-                  <td
-                    key={c.slug}
-                    className="p-4 font-mono font-bold text-emerald-700 dark:text-emerald-400 tabular-nums"
-                  >
-                    {c.rewards.baseCashbackPct}% / {c.rewards.maxCashbackPct}%{" "}
-                    <span className="text-xs font-normal text-slate-500 dark:text-slate-400">
-                      ({c.rewards.rewardToken})
-                    </span>
-                  </td>
-                ))}
-              </tr>
-              <tr>
-                <td className="p-4 font-medium text-slate-500 dark:text-slate-400">
-                  {t.rowCap}
-                </td>
-                {selectedCards.map((c) => (
-                  <td
-                    key={c.slug}
-                    className="p-4 font-mono tabular-nums text-slate-800 dark:text-slate-200"
-                  >
-                    {c.rewards.monthlyCapUsd === null
-                      ? "∞"
-                      : `$${c.rewards.monthlyCapUsd}/mo`}
-                  </td>
-                ))}
-              </tr>
-              <tr>
-                <td className="p-4 font-medium text-slate-500 dark:text-slate-400">
-                  {t.rowCnKyc}
-                </td>
-                {selectedCards.map((c) => (
-                  <td key={c.slug} className="p-4">
-                    <CnEligibilityBadge
-                      status={c.eligibility.cnEligibility}
-                      locale={locale}
-                    />
-                  </td>
-                ))}
-              </tr>
-              <tr>
-                <td className="p-4 font-medium text-slate-500 dark:text-slate-400">
-                  {t.rowWallets}
-                </td>
-                {selectedCards.map((c) => (
-                  <td
-                    key={c.slug}
-                    className="p-4 text-xs text-slate-700 dark:text-slate-300"
-                  >
-                    Apple Pay: {c.wallets.applePay ? "✓" : "—"} · Google Pay:{" "}
-                    {c.wallets.googlePay ? "✓" : "—"}
-                  </td>
-                ))}
-              </tr>
-              <tr>
-                <td className="p-4 font-medium text-slate-500 dark:text-slate-400">
-                  {t.rowAlipay}
-                </td>
-                {selectedCards.map((c) => (
-                  <td key={c.slug} className="p-4">
-                    <MerchantStatusBadge
-                      status={c.wallets.alipayWechat}
-                      locale={locale}
-                    />
-                  </td>
-                ))}
-              </tr>
-              <tr>
-                <td className="p-4 font-medium text-slate-500 dark:text-slate-400">
-                  {t.rowChatgpt}
-                </td>
-                {selectedCards.map((c) => (
-                  <td key={c.slug} className="p-4">
-                    <MerchantStatusBadge
-                      status={c.aiSaasMatrix.chatgpt}
-                      locale={locale}
-                    />
-                  </td>
-                ))}
-              </tr>
-              <tr>
-                <td className="p-4 font-medium text-slate-500 dark:text-slate-400">
-                  {t.rowClaude}
-                </td>
-                {selectedCards.map((c) => (
-                  <td key={c.slug} className="p-4">
-                    <MerchantStatusBadge
-                      status={c.aiSaasMatrix.claude}
-                      locale={locale}
-                    />
-                  </td>
-                ))}
-              </tr>
-              <tr>
-                <td className="p-4 font-medium text-slate-500 dark:text-slate-400">
-                  {t.rowDev}
-                </td>
-                {selectedCards.map((c) => (
-                  <td key={c.slug} className="p-4">
-                    <MerchantStatusBadge
-                      status={c.aiSaasMatrix.cursorGithub}
-                      locale={locale}
-                    />
-                  </td>
-                ))}
-              </tr>
-              <tr>
-                <td className="p-4 font-medium text-slate-500 dark:text-slate-400">
-                  {t.rowVolume}
-                </td>
-                {selectedCards.map((c) => (
-                  <td
-                    key={c.slug}
-                    className="p-4 font-mono tabular-nums text-slate-700 dark:text-slate-300"
-                  >
-                    {formatVolume(c.monthlyVolumeUsd)}
-                  </td>
-                ))}
               </tr>
             </tbody>
-          </table>
-        </div>
+          )}
+          <tfoot>
+            <tr className={styles.apply}>
+              <th scope="row" className={styles.dimension}>
+                {zh ? "申请入口" : "Application"}
+              </th>
+              {cards.map((c, i) => (
+                <td key={c.slug} data-slot={"ABCD"[i]}>
+                  <a
+                    href={getAffiliateLink(c.slug).url}
+                    target="_blank"
+                    rel="noopener noreferrer sponsored"
+                    aria-label={`${UI_COPY[locale].card.apply} · ${c.name}`}
+                  >
+                    {UI_COPY[locale].card.apply}
+                    <ArrowUpRight size={13} aria-hidden />
+                  </a>
+                </td>
+              ))}
+            </tr>
+          </tfoot>
+        </table>
       </div>
     </div>
   );

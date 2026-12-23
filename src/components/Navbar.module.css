@@ -30,7 +30,7 @@
     box-shadow: 0 3px 18px rgb(13 48 41 / 3%);
   }
   .header > div {
-    height: 60px;
+    height: calc(var(--mobile-header-height) - 1px);
     gap: 6px;
   }
   .header > div > a {
