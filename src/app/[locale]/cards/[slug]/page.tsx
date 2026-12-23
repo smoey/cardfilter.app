@@ -80,7 +80,7 @@ export default async function CardDetailPage({
 
   const t = UI_COPY[locale].detail;
   const cardT = UI_COPY[locale].card;
-  const affiliate = getAffiliateLink(card.slug);
+  const affiliate = getAffiliateLink(card.slug, card);
   const peers = CRYPTO_CARDS.filter(
     (c) => c.slug !== card.slug && c.status !== "discontinued"
   ).slice(0, 4);

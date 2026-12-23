@@ -194,7 +194,7 @@ export function CalculatorClient({ cards, locale }: CalculatorClientProps) {
       <div className="space-y-3 md:hidden">
         {ranked.map((row, idx) => {
           const isPositive = row.netAnnualUsd >= 0;
-          const affiliate = getAffiliateLink(row.card.slug);
+          const affiliate = getAffiliateLink(row.card.slug, row.card);
 
           return (
             <article
@@ -340,7 +340,7 @@ export function CalculatorClient({ cards, locale }: CalculatorClientProps) {
             <tbody className="divide-y divide-slate-100 dark:divide-white/10 text-sm">
               {ranked.map((row, idx) => {
                 const isPositive = row.netAnnualUsd >= 0;
-                const affiliate = getAffiliateLink(row.card.slug);
+                const affiliate = getAffiliateLink(row.card.slug, row.card);
 
                 return (
                   <tr

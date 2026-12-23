@@ -400,7 +400,7 @@ export function CompareClient({
               {cards.map((c, i) => (
                 <td key={c.slug} data-slot={"ABCD"[i]}>
                   <a
-                    href={getAffiliateLink(c.slug).url}
+                    href={getAffiliateLink(c.slug, c).url}
                     target="_blank"
                     rel="noopener noreferrer sponsored"
                     aria-label={`${UI_COPY[locale].card.apply} · ${c.name}`}

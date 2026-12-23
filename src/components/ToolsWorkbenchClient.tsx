@@ -751,7 +751,7 @@ function NoKycCardsTool({
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         {filtered.slice(0, 24).map((card) => {
-          const aff = getAffiliateLink(card.slug);
+          const aff = getAffiliateLink(card.slug, card);
           return (
             <div
               key={card.slug}

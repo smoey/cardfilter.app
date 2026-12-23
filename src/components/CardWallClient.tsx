@@ -470,7 +470,7 @@ export function CardWallClient({
       <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
         {visibleCards.map((card) => {
           const isSelected = selectedSlugs.includes(card.slug);
-          const affiliate = getAffiliateLink(card.slug);
+          const affiliate = getAffiliateLink(card.slug, card);
           const combinedFx = card.fees.cryptoConversionPct + card.fees.fxNonUsdPct;
 
           return (

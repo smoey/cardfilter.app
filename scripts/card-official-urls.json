@@ -1,8 +1,26 @@
 {
-  "$comment": "Verified official issuer & card fee/product URLs for automated weekly monitoring in scripts/card-monitor.mjs. Inline pricingUrl on a card always takes precedence.",
+  "$comment": "Verified official issuer & card fee/product URLs used by both scripts/card-monitor.mjs and scripts/sync-card-urls.mjs. Inline pricingUrl on a card always takes precedence.",
   "slugUrls": {
     "chase-sapphire-preferred": "https://creditcards.chase.com/rewards-credit-cards/sapphire/preferred",
-    "chase-sapphire-reserve": "https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve"
+    "chase-sapphire-reserve": "https://creditcards.chase.com/rewards-credit-cards/sapphire/reserve",
+    "tria-signature": "https://www.tria.so/",
+    "coca-card": "https://www.coca.xyz/",
+    "ypt-card": "https://www.ypt.com/",
+    "bleap-card": "https://www.bleap.finance/",
+    "solid-prime": "https://www.solid.xyz/",
+    "jupiter-card": "https://docs.jup.ag/user-docs/global/spend/jupiter-card",
+    "ethena-pay": "https://pay.ethena.fi/",
+    "lava-card": "https://www.lava.xyz/",
+    "avici-signature": "https://avici.money/",
+    "rizon-emerald": "https://www.getrizon.com/",
+    "kucard": "https://www.kucoin.com/kucard",
+    "wirex-one": "https://www.wirexapp.com/",
+    "safepal-fiat24": "https://www.safepal.com/",
+    "pokepay-virtual": "https://pokepay.cc/",
+    "phantom-card": "https://phantom.com/cash",
+    "exa-card": "https://www.exactly.app/exa-card",
+    "pulsar-pro": "https://pulsar.money/",
+    "gnosis-pay": "https://gnosispay.com/"
   },
   "issuerUrls": {
     "chase-us": "https://creditcards.chase.com/rewards-credit-cards/sapphire",
@@ -40,6 +58,21 @@
     "ibkr": "https://www.interactivebrokers.com/support/faq/content/request-debit-card-730707421",
     "qonto": "https://qonto.com/en/pricing",
     "trading212": "https://www.trading212.com/cards",
-    "hsbc-uk": "https://www.hsbc.co.uk/current-accounts/products/global-money/"
+    "hsbc-uk": "https://www.hsbc.co.uk/current-accounts/products/global-money/",
+    "tria": "https://www.tria.so/",
+    "coca": "https://www.coca.xyz/",
+    "ypt": "https://www.ypt.com/",
+    "solid": "https://www.solid.xyz/",
+    "jupiter": "https://docs.jup.ag/user-docs/global/spend/jupiter-card",
+    "ethena": "https://pay.ethena.fi/",
+    "lava": "https://www.lava.xyz/",
+    "avici": "https://avici.money/",
+    "rizon": "https://www.getrizon.com/",
+    "kucoin": "https://www.kucoin.com/kucard",
+    "safepal": "https://www.safepal.com/",
+    "pokepay": "https://pokepay.cc/",
+    "phantom": "https://phantom.com/cash",
+    "exa": "https://www.exactly.app/exa-card",
+    "pulsar": "https://pulsar.money/"
   }
 }

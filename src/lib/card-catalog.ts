@@ -42,6 +42,7 @@ export interface CardWallItem {
   slug: CryptoCard["slug"];
   name: CryptoCard["name"];
   issuer: CryptoCard["issuer"];
+  issuerId?: CryptoCard["issuerId"];
   network: CryptoCard["network"];
   cardType: CryptoCard["cardType"];
   custody: CryptoCard["custody"];
@@ -84,6 +85,7 @@ export function toCardWallItems(
     slug: card.slug,
     name: card.name,
     issuer: card.issuer,
+    issuerId: card.issuerId,
     network: card.network,
     cardType: card.cardType,
     custody: card.custody,
