@@ -12,6 +12,7 @@ import {
   GlassCard,
   GlassTabs,
 } from "@/components/liquid-glass";
+import { CalculatorCard, CardPreview } from "./CalculatorCard";
 import { RangeSlider } from "@/components/liquid-glass/controls/RangeSlider";
 import { Switch } from "@/components/liquid-glass/controls/Switch";
 
@@ -63,6 +64,7 @@ export function CalculatorClient({ cards, locale }: CalculatorClientProps) {
   const t = UI_COPY[locale].calculator;
   const cardT = UI_COPY[locale].card;
 
+  const [preview, setPreview] = useState<CryptoCard | null>(null);
   const [preset, setPreset] = useState<PresetId>("everyday");
   const [monthlyUsdSpend, setMonthlyUsdSpend] = useState(1200);
   const [monthlyNonUsdSpend, setMonthlyNonUsdSpend] = useState(500);
@@ -92,6 +94,9 @@ export function CalculatorClient({ cards, locale }: CalculatorClientProps) {
 
   return (
     <div className="space-y-8">
+      {preview && (
+        <CardPreview card={preview} locale={locale} onClose={() => setPreview(null)} />
+      )}
       {/* Crisp Controls Panel */}
       <div className="rounded-2xl surface-card p-4 sm:p-5 space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -205,14 +210,11 @@ export function CalculatorClient({ cards, locale }: CalculatorClientProps) {
                   <span className="font-mono text-xs font-bold text-slate-500 dark:text-slate-400 tabular-nums">
                     #{idx + 1}
                   </span>
-                  <span
-                    className="h-7 w-11 shrink-0 rounded-md artwork-outline shadow-sm"
-                    style={{ background: row.card.visual.bgStyle }}
-                  />
+                  <CalculatorCard card={row.card} locale={locale} onPreview={setPreview} />
                   <div className="min-w-0">
                     <Link
                       href={`${localePath(locale, `/cards/${row.card.slug}`)}`}
-                      className="block truncate text-sm font-bold text-slate-950 dark:text-white"
+                      className="line-clamp-2 break-words text-sm font-bold leading-tight text-slate-950 dark:text-white"
                     >
                       {row.card.name}
                     </Link>
@@ -353,10 +355,7 @@ export function CalculatorClient({ cards, locale }: CalculatorClientProps) {
 
                     <td className="py-4 px-3">
                       <div className="flex items-center gap-2.5">
-                        <span
-                          className="h-7 w-11 shrink-0 rounded-md ring-1 ring-black/15 dark:ring-white/20 shadow-sm"
-                          style={{ background: row.card.visual.bgStyle }}
-                        />
+                        <CalculatorCard card={row.card} locale={locale} onPreview={setPreview} />
                         <div>
                           <Link
                             href={`${localePath(locale, `/cards/${row.card.slug}`)}`}
