@@ -1,0 +1,111 @@
+name: CardFilter standalone
+
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - '**/*.md'
+      - 'scripts/.card-pricing-hashes.json'
+  workflow_dispatch:
+    inputs:
+      deploy:
+        description: 'Deploy to production after a successful build'
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 25
+    env:
+      NEXT_TELEMETRY_DISABLED: '1'
+      CARDFILTER_STANDALONE: '1'
+      NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL || 'https://cardfilter.app' }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: bash scripts/package-standalone.sh
+      - name: Test the packaged application with PM2
+        run: |
+          set -euo pipefail
+          npm install --prefix "$RUNNER_TEMP/tools" --no-audit --no-fund pm2@6
+          export PATH="$RUNNER_TEMP/tools/node_modules/.bin:$PATH"
+          export HOME="$RUNNER_TEMP/smoke"
+          upload="$HOME/cardfilter-standalone/incoming/1-1"
+          mkdir -p "$upload"
+          cp cardfilter.tar.gz* "$upload/"
+          trap 'pm2 kill || true' EXIT
+          bash scripts/deploy-standalone.sh 1-1 3100
+          for path in / /zh /cards/bitget-wallet-card.webp /zh/cards/etherfi-cash; do
+            curl -fsS --max-time 10 "http://127.0.0.1:3100$path" -o /dev/null
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: cardfilter-linux-x64
+          path: |
+            cardfilter.tar.gz
+            cardfilter.tar.gz.sha256
+            scripts/deploy-standalone.sh
+          compression-level: 0
+          retention-days: 3
+          if-no-files-found: error
+
+  deploy:
+    needs: build
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      ((github.event_name == 'workflow_dispatch' && inputs.deploy) ||
+       (github.event_name == 'push' && vars.VPS_AUTO_DEPLOY == 'true'))
+    environment: production
+    concurrency:
+      group: cardfilter-production
+      cancel-in-progress: false
+    runs-on: ubuntu-22.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: cardfilter-linux-x64
+      - name: Verify release and main revision
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sha256sum -c cardfilter.tar.gz.sha256
+          test "$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)" = "$GITHUB_SHA"
+      - name: Upload and activate
+        env:
+          VPS_HOST: ${{ secrets.VPS_HOST }}
+          VPS_USER: ${{ secrets.VPS_USER }}
+          VPS_SSH_KEY: ${{ secrets.VPS_SSH_KEY }}
+          VPS_KNOWN_HOSTS: ${{ secrets.VPS_KNOWN_HOSTS }}
+          VPS_SSH_PORT: ${{ secrets.VPS_SSH_PORT || vars.VPS_SSH_PORT || '22' }}
+          APP_PORT: ${{ secrets.APP_PORT || vars.APP_PORT || '3100' }}
+        run: |
+          set -euo pipefail
+          umask 077
+          [[ $VPS_HOST =~ ^[a-zA-Z0-9][a-zA-Z0-9.-]*$ && $VPS_USER =~ ^[a-z_][a-z0-9_-]*$ ]]
+          [[ $VPS_SSH_PORT =~ ^[0-9]{1,5}$ && $APP_PORT =~ ^[0-9]{4,5}$ ]]
+          key="$RUNNER_TEMP/deploy-key"
+          known="$RUNNER_TEMP/known_hosts"
+          trap 'rm -f "$key" "$known"' EXIT
+          printf '%s\n' "$VPS_SSH_KEY" > "$key"
+          printf '%s\n' "$VPS_KNOWN_HOSTS" > "$known"
+          unset VPS_SSH_KEY VPS_KNOWN_HOSTS
+          opts=(-i "$key" -o BatchMode=yes -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes
+                -o "UserKnownHostsFile=$known" -o "Port=$VPS_SSH_PORT" -o ConnectTimeout=15)
+          target="$VPS_USER@$VPS_HOST"
+          id="$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          dest="cardfilter-standalone/incoming/$id"
+          ssh "${opts[@]}" "$target" "umask 077; mkdir -p '$dest'"
+          scp "${opts[@]}" cardfilter.tar.gz cardfilter.tar.gz.sha256 "$target:$dest/"
+          ssh "${opts[@]}" "$target" "bash -s -- '$id' '$APP_PORT'" < scripts/deploy-standalone.sh

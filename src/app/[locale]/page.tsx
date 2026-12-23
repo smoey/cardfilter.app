@@ -2,10 +2,12 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, ArrowUpRight, Calculator, Clock, GitCompare } from "lucide-react";
 import { CRYPTO_CARDS, POPULAR_COMPARE_PAIRS, getCardBySlug } from "@/data/cards";
+import { CARD_ARTWORK_BY_SLUG } from "@/data/card-artworks";
 import { GUIDE_ARTICLES, GUIDE_CATEGORIES } from "@/data/guides";
 import { getCatalogStats, toCardWallItems } from "@/lib/card-catalog";
 import { isValidLocale, UI_COPY, localePath } from "@/lib/i18n";
 import { CardWallClient } from "@/components/CardWallClient";
+import { HeroDeck } from "@/components/HeroDeck";
 import { ToolsGrid } from "@/components/ToolsGrid";
 
 export default async function HomePage({
@@ -25,47 +27,53 @@ export default async function HomePage({
 
   return (
     <div className="mx-auto max-w-6xl px-3.5 py-4 sm:px-6 sm:py-6 space-y-6 sm:space-y-8 min-w-0">
-      {/* Compact Editorial Hero — high signal, zero bloated rainbow box */}
-      <section className="rounded-2xl lg-backdrop-hero p-4 sm:p-6">
-        <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
-          <div className="max-w-2xl space-y-2">
+      <section className="lg-backdrop-hero overflow-hidden rounded-3xl px-5 pb-5 pt-6 sm:px-8 sm:pt-8">
+        <div className="grid items-center gap-4 md:grid-cols-[1.1fr_1fr]">
+          <div className="relative z-10">
             <div className="inline-flex items-center gap-2 text-[11px] font-medium text-zinc-500 dark:text-zinc-400">
               <span className="inline-flex h-1.5 w-1.5 rounded-full bg-emerald-500" />
               <span>{t.hero.badge}</span>
             </div>
 
-            <h1 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-zinc-950 dark:text-zinc-50 leading-tight">
+            <h1 className="mt-3 text-[clamp(1.75rem,3.65vw,2.75rem)] font-extrabold tracking-[-0.045em] text-zinc-950 dark:text-zinc-50 leading-tight">
               {t.hero.title}{" "}
-              <span className="text-emerald-600 dark:text-emerald-400">
+              <span className="block text-emerald-600 dark:text-emerald-400">
                 {t.hero.titleAccent}
               </span>
             </h1>
 
-            <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+            <p className="mt-3 max-w-md text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
               {t.hero.subtitle}
             </p>
-          </div>
 
-          <div className="flex flex-wrap items-center gap-2 shrink-0">
-            <Link
-              href={`${localePath(locale, "/calculator")}`}
-              className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-zinc-950 dark:bg-zinc-100 px-3.5 text-xs font-semibold text-white dark:text-zinc-950 hover:bg-zinc-800 dark:hover:bg-zinc-200 transition-[background-color,transform] duration-150 active:scale-[0.97]"
-            >
-              <Calculator className="h-3.5 w-3.5" />
-              <span>{t.hero.ctaCalculator}</span>
-            </Link>
-            <Link
-              href={`${localePath(locale, "/compare")}`}
-              className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-3.5 text-xs font-semibold text-zinc-800 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-[background-color,transform] duration-150 active:scale-[0.97]"
-            >
-              <GitCompare className="h-3.5 w-3.5" />
-              <span>{t.hero.ctaCompare}</span>
-            </Link>
+            <div className="flex flex-wrap items-center mt-5 gap-2">
+              <Link
+                href={`${localePath(locale, "/calculator")}`}
+                className="inline-flex h-11 items-center gap-1.5 rounded-xl bg-zinc-950 dark:bg-zinc-100 px-3.5 text-sm font-semibold text-white dark:text-zinc-950 hover:bg-zinc-800 dark:hover:bg-zinc-200 transition-[background-color,transform] duration-150 active:scale-[0.97]"
+              >
+                <Calculator className="h-3.5 w-3.5" />
+                <span>{t.hero.ctaCalculator}</span>
+              </Link>
+              <Link
+                href={`${localePath(locale, "/compare")}`}
+                className="inline-flex h-11 items-center gap-1.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-3.5 text-sm font-semibold text-zinc-800 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-[background-color,transform] duration-150 active:scale-[0.97]"
+              >
+                <GitCompare className="h-3.5 w-3.5" />
+                <span>{t.hero.ctaCompare}</span>
+              </Link>
+            </div>
           </div>
+          <HeroDeck
+            locale={locale}
+            cards={["bitget-wallet-card", "etherfi-cash", "bybit-card"].map((slug) => {
+              const { name, network } = getCardBySlug(slug)!;
+              return { slug, name, network, artwork: CARD_ARTWORK_BY_SLUG[slug] };
+            })}
+          />
         </div>
 
         {/* Inline compact KPI strip — scales automatically from 80 to 600+ cards */}
-        <div className="mt-4 grid grid-cols-2 sm:grid-cols-4 gap-3 border-t border-zinc-200/70 dark:border-zinc-800/80 pt-3.5">
+        <div className="relative mt-6 grid grid-cols-2 sm:grid-cols-4 gap-3 border-t border-zinc-200/70 dark:border-zinc-800/80 pt-3.5">
           <div className="min-w-0">
             <p className="text-base sm:text-xl font-bold text-zinc-950 dark:text-zinc-50 tabular-nums">
               {stats.totalCards}

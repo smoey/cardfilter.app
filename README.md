@@ -53,10 +53,16 @@ npm run cards:audit
 npm run cards:check-links
 ```
 
+## Production deployment
+
+[Standalone deployment guide (中文)](docs/deployment.md)
+
+GitHub Actions builds and tests a Linux x64 archive on main. Publishing to a VPS is opt-in. Disable any legacy server-side build hook before switching.
+
 ## Data & updates
 
 - Card data lives in `src/data/cards*.ts`; guides and tools live in `src/data/guides.ts` and `src/data/tools.ts`.
-- Updates are committed to `main`. Production is rebuilt and restarted from `main`; English URLs are unprefixed and Chinese pages stay under `/zh`.
+- Updates are committed to `main`. English URLs are unprefixed and Chinese pages stay under `/zh`.
 - A weekly GitHub Actions workflow (`.github/workflows/weekly-card-audit.yml`) runs `scripts/card-monitor.mjs` to detect fee-page changes, broken links and expired Tier-1 reviews, commits updated pricing hashes and opens/updates an issue labeled `card-audit` when something needs attention.
 
 ## Disclaimer

@@ -29,12 +29,12 @@ export const UI_COPY = {
     },
     hero: {
       badge: "Verified Live Data · Dec 2026",
-      title: "Stop guessing crypto card fees.",
-      titleAccent: "Compare true net cost & AI billing.",
+      title: "Compare crypto cards.",
+      titleAccent: "See the real cost.",
       subtitle:
-        "We track the top live global crypto cards & U-cards with verified FX spreads, cashback caps, CN/global KYC eligibility, and real-world ChatGPT, Claude & Apple Pay billing support.",
-      ctaCalculator: "Calculate My Net Cost",
-      ctaCompare: "Compare Side-by-Side",
+        "Check FX fees, cashback limits and eligibility. See which cards work with ChatGPT, Claude and Apple Pay.",
+      ctaCalculator: "Calculate cost",
+      ctaCompare: "Compare cards",
       statCards: "Live Cards Audited",
       statVolume: "Tracked Monthly Volume",
       statBilling: "AI/SaaS Matrix Checks",
@@ -158,11 +158,11 @@ export const UI_COPY = {
     },
     hero: {
       badge: "实测核验数据 · 2026 年 12 月",
-      title: "别被高返现宣传忽悠。",
-      titleAccent: "算清全球加密卡真实损耗与 AI 扣费。",
+      title: "选加密卡，",
+      titleAccent: "先算清真实成本。",
       subtitle:
-        "精选活跃发卡的全球主流 U 卡与加密卡，透明拆解换汇点差、返现上限、CN 证件申请门槛，以及 ChatGPT、Claude、Cursor 与 Apple Pay 真实可用性。",
-      ctaCalculator: "测算我的真实年化损耗",
+        "对比 U 卡的换汇点差、返现上限和申请门槛，查看哪些卡能订阅 ChatGPT、Claude，或绑定 Apple Pay。",
+      ctaCalculator: "测算年成本",
       ctaCompare: "多卡横向对比",
       statCards: "精选活跃卡片",
       statVolume: "追踪月消费体量",
