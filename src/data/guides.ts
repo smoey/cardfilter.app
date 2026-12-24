@@ -737,6 +737,146 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
       },
     ],
   },
+  {
+    slug: "us-crypto-cards-2026-okx-ethena-krak-metamask-update",
+    category: "market-news",
+    publishedAt: "2026-12-24",
+    updatedAt: "2026-12-24",
+    readMinutes: 9,
+    title: {
+      en: "US Crypto Cards Diverge: OKX Secured Spending, Ethena Pay ENA Locks, Krak Credit Waitlist, MetaMask Pauses Signups",
+      zh: "美国加密卡分化：OKX 担保消费、Ethena Pay 锁 ENA 升级、Krak 信用卡候补、MetaMask 暂停新申请",
+    },
+    description: {
+      en: "Four US-facing crypto card moves checked against official pages on 24 Dec 2026: OKX Card's stablecoin-secured spending, Ethena Pay's ENA-lock tiers, Krak's credit-card waitlist, and MetaMask Card's paused US signups — with cashback caps, excluded states and what mainland-China ID holders should not assume.",
+      zh: "2026 年 12 月 24 日对照官方页核实四条美国向加密卡动态：OKX Card 稳定币担保消费、Ethena Pay 锁 ENA 升级、Krak 信用卡候补、MetaMask Card 美国暂停新申请，并算清返现上限、排除州与中国大陆身份的适用边界。",
+    },
+    tldr: {
+      en: "The US market is splitting into secured/credit products that reward balances locked on-platform (OKX, Ethena Pay, Krak) and self-custody debit that is currently harder to join (MetaMask US signups paused). Headline cashback of 4–10% always comes with a cap, a token, a subscription or a lock. None of these four is a mainland-China product; do not treat US availability as a route around KYC or regional limits.",
+      zh: "美国市场正在分化：一边是要求把余额锁在平台内换返现的担保/信用产品（OKX、Ethena Pay、Krak），一边是自托管借记卡但新用户暂时进不来（MetaMask 美国暂停新申请）。4%–10% 的标题返现无一例外带上限、代币、订阅或锁仓条件。这四张都不是面向中国大陆的产品，不要把美国上线理解成绕过 KYC 或地区限制的通道。",
+    },
+    relatedCards: ["okx-card", "ethena-pay", "kraken-krak-card", "metamask-card"],
+    sections: [
+      {
+        heading: {
+          en: "The timeline: four moves in seven weeks",
+          zh: "时间线：七周内的四步",
+        },
+        paragraphs: {
+          en: ["Between 2 November and 17 December 2026, four large US-facing programmes moved in different directions. OKX launched its US card on 2 November. Kraken's Krak opened a waitlist for two US credit cards on 24 November. MetaMask's official card page, updated 23 November, notes that US signups are temporarily paused. Ethena Pay opened to US users in early December according to multiple reports, then switched on ENA locking for tier upgrades on 17 December, per its own 10 December post. All figures below were re-checked against official pages on 24 December 2026; where a number comes only from consistent media reporting of an official table, we say so.", "Read together, the pattern is not 'more cashback for everyone'. It is a shift from prepaid debit toward secured charge and credit structures, where the issuer holds collateral or a subscription relationship, and rewards are priced against balances kept on the platform. That matters for how you compare cards: the right question is no longer the headline rate, but what you must lock, hold or pay monthly to earn it, and in what asset the reward arrives."],
+          zh: ["2026 年 11 月 2 日至 12 月 17 日，四个面向美国的大型项目走向了不同方向。OKX 于 11 月 2 日上线美国版卡；Kraken 旗下 Krak 于 11 月 24 日开放两张美国信用卡的候补名单；MetaMask 官方卡页 11 月 23 日更新注明美国新申请暂时暂停；Ethena Pay 据多家报道于 12 月初向美国用户开放，并按其 12 月 10 日官方帖所述，于 12 月 17 日开启锁 ENA 升级等级。下文所有数字均于 2026 年 12 月 24 日对照官方页复核；仅来自多家媒体一致转述官方表格的数字，会明确标注。", "放在一起看，趋势不是「人人返现更高」，而是从预付借记转向担保消费与信用结构：发卡方持有抵押品或订阅关系，返现按留在平台内的余额定价。这改变了比卡的方法：正确的问题不再是标题返现率，而是你要锁多少、持多少、每月付多少才能拿到，以及返现以什么资产发放。"],
+        },
+      },
+      {
+        heading: {
+          en: "OKX Card US: stablecoin collateral, cashback only on USDG with Autopay",
+          zh: "OKX Card 美国版：稳定币担保，返现只认开启 Autopay 的 USDG 消费",
+        },
+        paragraphs: {
+          en: ["OKX's official launch post (2 November 2026, re-read 24 December) describes a virtual Mastercard issued by WebBank. USDC, USDT and USDG held in OKX Pay secure the spending limit, the card can be added to Apple Pay or Google Pay, and OKX states zero transaction fees and zero FX fees on purchases. That 'zero' is OKX's own fee claim; it does not remove merchant-side or network conversion effects outside OKX's control, so test small non-USD purchases before relying on it.", "Cashback is narrower than the headline. It applies only to eligible USDG purchases with Autopay enabled, starting at 2% and reaching 10% at the highest tier, with a maximum of $18,000 in annual rewards at that top tier on up to $15,000 of monthly spend. Your tier is set by the highest of VIP tier, 30-day average OKX Pay balance, or 30-day card spend. A separate 50% back on select subscriptions (OpenAI, Claude and Netflix are named) is capped at $20 per month. In other words, a user spending USDT, or paying manually from a USD balance, should not budget for 10%. Availability excludes Massachusetts, New York and five territories (American Samoa, Guam, Northern Mariana Islands, Puerto Rico, US Virgin Islands). This is a US-resident product; nothing on the official page opens it to mainland-China ID holders."],
+          zh: ["OKX 官方上线帖（2026 年 11 月 2 日，12 月 24 日复读）称该卡为 WebBank 发行的虚拟 Mastercard，OKX Pay 内的 USDC、USDT、USDG 担保消费额度，可绑定 Apple Pay 或 Google Pay，OKX 宣称消费零交易费、零换汇费。这个「零」是 OKX 自身费用的口径，不消除商户侧或卡组织在 OKX 控制之外的兑换影响，非美元小额消费应先实测再依赖。", "返现比标题窄得多：仅适用于开启 Autopay 的合资格 USDG 消费，2% 起、最高档 10%，最高档年返现上限 18,000 美元、对应每月消费上限 15,000 美元。等级由 VIP 等级、30 天平均 OKX Pay 余额、30 天刷卡额三者取最高。另有指定订阅 50% 返（点名 OpenAI、Claude、Netflix），每月上限 20 美元。换句话说，用 USDT 消费或手动用美元余额还款的人，不应按 10% 做预算。可用范围排除马萨诸塞州、纽约州及五个领地（美属萨摩亚、关岛、北马里亚纳群岛、波多黎各、美属维尔京群岛）。这是面向美国居民的产品，官方页没有任何面向中国大陆身份证持有人的开放说明。"],
+        },
+        bullets: {
+          en: ["Budget cashback on USDG + Autopay only; other stablecoins earn no stated rate.", "Check your tier basis before assuming the top rate — balance and spend both count.", "Excluded: MA, NY and five US territories, per the official footnote."],
+          zh: ["只按 USDG + Autopay 预算返现；其他稳定币没有公布的返现率。", "假设最高档前先确认等级依据——余额与刷卡额都参与计算。", "官方脚注排除：MA、NY 及五个美国领地。"],
+        },
+      },
+      {
+        heading: {
+          en: "Ethena Pay: ENA locks turn tier upgrades into a six-month commitment",
+          zh: "Ethena Pay：锁 ENA 把等级升级变成六个月承诺",
+        },
+        paragraphs: {
+          en: ["Ethena Pay's official post of 10 December 2026 says that from 17 December users can lock ENA in the app to unlock Pro or VIP, that the lock lasts six months with no early withdrawal, that tier benefits are not adjusted during the lock, and that the required ENA amount is indexed to a dollar target, recalculated roughly monthly and rounded to the nearest 1,000 ENA. Its worked example uses a $10,000 target for VIP. Multiple reports of the official tier table put Pro at a $2,000 target; we could not read that figure in text on the official page (it sits in an image), so treat the Pro target as reported, not independently confirmed here.", "The same reported table gives AVAX cashback bands: Standard 4% on the first $2,500 of monthly spend, Pro 4.5% on the first $8,000, VIP 5% on the first $20,000, stepping down above each band. Two cautions follow. First, cashback paid in AVAX and a six-month ENA lock both carry token-price risk; Ethena's own disclaimer says locked ENA cannot be withdrawn and can fall in value. Second, US availability is reported as 31 states from 7 December, but we did not verify the state list in Ethena's official terms text on 24 December, and summaries of its country list describe mainland China as 'coming soon', not live. Until Ethena publishes otherwise, mainland-China residents should treat Ethena Pay as unavailable, and nobody should lock ENA for a tier whose cashback band exceeds their real monthly spend: below $2,500 a month, Standard already captures most of the value without any lock."],
+          zh: ["Ethena Pay 2026 年 12 月 10 日官方帖称，12 月 17 日起可在 App 内锁 ENA 解锁 Pro 或 VIP，锁仓六个月、不可提前提取，锁定期内等级权益不变，所需 ENA 按美元目标换算、约每月重算并取整到千枚。其举例使用 VIP 10,000 美元目标。多家报道转述的官方等级表称 Pro 目标为 2,000 美元；该数字在官方页以图片呈现、本文未能以文本核实，故 Pro 目标应视为转述数字，而非本文独立确认。", "同一转述表格的 AVAX 返现分档为：Standard 每月首 2,500 美元消费 4%，Pro 首 8,000 美元 4.5%，VIP 首 20,000 美元 5%，超出部分逐档下降。由此有两点提醒。其一，以 AVAX 支付的返现与六个月 ENA 锁仓都带代币价格风险；Ethena 自己的免责声明也写明锁定的 ENA 不可提取且可能贬值。其二，美国可用范围据报道为 12 月 7 日起 31 个州，但本文 12 月 24 日未能在 Ethena 官方条款文本中核实州名单，其国家名单摘要将中国大陆列为「即将推出」而非已上线。在 Ethena 另行公布前，中国大陆居民应视为不可用；也不要为超出真实月消费的返现档锁仓：月消费低于 2,500 美元时，Standard 已能拿到大部分价值且无需锁仓。"],
+        },
+        bullets: {
+          en: ["Lock: 6 months, no early exit; benefits fixed during the lock (official).", "Cashback bands are monthly and step down — the top rate is not on all spend.", "Mainland China: described as coming soon in summaries; not confirmed live."],
+          zh: ["锁仓：六个月、不可提前退出；锁定期权益不变（官方）。", "返现按月分档并逐档下降——最高率不覆盖全部消费。", "中国大陆：摘要称即将推出；未确认已上线。"],
+        },
+      },
+      {
+        heading: {
+          en: "Krak credit cards: a waitlist, a subscription, and unpublished APR",
+          zh: "Krak 信用卡：候补名单、订阅费与未公布的 APR",
+        },
+        paragraphs: {
+          en: ["Kraken's official Krak credit-card page (24 November 2026, re-read 24 December) is explicit that the Krak Credit Card and Krak Secured Card are not yet available and applications are not being accepted; joining the waitlist guarantees neither approval nor early access. The cards are to be issued by First Electronic Bank on Visa, offered through Payward Interactive (d/b/a Kraken) and Cardless. Eligibility requires age 18+, US residency, a Krak account in good standing and an active Krakpass membership; Indiana, Maine, Massachusetts and New York are excluded, and the secured card also excludes the District of Columbia.", "Krakpass is the real price of admission: $6.99 per month or $75.48 per year billed annually, free through 1 February 2027 with a new card, and the card may be suspended then closed if membership lapses. Cashback is paid in US dollars unless you choose bitcoin, is based on Assets on Platform in the Krak account, and higher rates apply only up to a monthly purchase limit. Consistent media reporting of the official tiers puts the range at 1% below $1,000 of balance rising to 4% at $150,000 or more, with 3–4% rates on the first $10,000 of monthly purchases. APR and card fees had not been published as of 24 December — 'full details will be provided prior to card issuance' — so any comparison that assumes a low APR is speculation. At the 1% starter rate you must spend about $699 a month just to offset the monthly Krakpass price from cashback alone."],
+          zh: ["Kraken 官方 Krak 信用卡页（2026 年 11 月 24 日，12 月 24 日复读）明确写道 Krak Credit Card 与 Krak Secured Card 尚未推出、不接受申请，加入候补名单不保证获批或优先资格。两卡拟由 First Electronic Bank 以 Visa 发行，经 Payward Interactive（以 Kraken 名义）与 Cardless 提供。资格要求 18 岁以上、美国居民、Krak 账户状态良好且持有有效 Krakpass；排除印第安纳、缅因、马萨诸塞、纽约四州，担保卡另排除哥伦比亚特区。", "Krakpass 才是真正的入场价：每月 6.99 美元或年付 75.48 美元，新卡免费至 2027 年 2 月 1 日，会员失效后卡可能被暂停乃至关闭。返现以美元支付（可改选比特币），按 Krak 账户内平台资产计算，高档率仅适用于每月消费上限以内。多家媒体一致转述的官方分档为余额低于 1,000 美元时 1%、150,000 美元及以上 4%，3%–4% 档适用于每月首 10,000 美元消费。截至 12 月 24 日 APR 与卡费用尚未公布（官方称发卡前提供完整细节），任何假设低 APR 的比较都是臆测。按 1% 起步档计算，仅靠返现抵消月付 Krakpass 就需要每月消费约 699 美元。"],
+        },
+      },
+      {
+        heading: {
+          en: "MetaMask Card: self-custody stays, US door is temporarily closed",
+          zh: "MetaMask Card：自托管还在，美国的门暂时关着",
+        },
+        paragraphs: {
+          en: ["MetaMask's official card page, updated 23 November 2026 and re-read 24 December, still describes the model that made the card distinctive: a Mastercard debit card linked directly to your MetaMask wallet, funds staying in the wallet until you tap to pay, built with Mastercard and Baanx. Supported tokens are mUSD, wETH, EURe, GBPe, USDC, aUSDC and USDT; supported networks are Linea, Solana, Monad and Base, with Solana not supported in the US and Base not supported in New York and Texas.", "The same page carries the constraint: 'Update Nov 2026: Signups for the MetaMask Card in the United States are temporarily paused.' No reopening date is given on the page, and we did not find one in official text on 24 December, so treat any rumoured date as unconfirmed. The contrast with the other three is instructive. OKX, Ethena Pay and Krak all monetise balances held or locked inside their platforms; MetaMask's pitch is that assets stay in your wallet. A pause on new US signups does not by itself say existing cards stop working — the page does not state that — but new US users cannot currently join, and users elsewhere should check the country list on the official page rather than assuming the November expansion headlines apply to them."],
+          zh: ["MetaMask 官方卡页 2026 年 11 月 23 日更新、12 月 24 日复读，仍描述其标志性模式：直接连接 MetaMask 钱包的 Mastercard 借记卡，资金留在钱包里直到刷卡，与 Mastercard 及 Baanx 合作。支持代币为 mUSD、wETH、EURe、GBPe、USDC、aUSDC、USDT；支持网络为 Linea、Solana、Monad、Base，其中 Solana 在美国不支持，Base 在纽约州与得克萨斯州不支持。", "同一页面也写明限制：「2026 年 11 月更新：MetaMask Card 在美国的新申请暂时暂停。」页面未给出恢复日期，本文 12 月 24 日在官方文本中也未找到，任何传闻日期都应视为未确认。与另外三家对照很有启发：OKX、Ethena Pay、Krak 都在把留在或锁在平台内的余额变现，MetaMask 的卖点则是资产留在自己钱包。暂停新申请本身不等于存量卡停用——页面并未这样写——但美国新用户目前无法加入，其他地区用户应查官方页国家名单，不要假设 11 月的扩张标题适用于自己。"],
+        },
+      },
+      {
+        heading: {
+          en: "How to compare these four without fooling yourself",
+          zh: "如何比较这四张而不自欺",
+        },
+        paragraphs: {
+          en: ["Use net cashback, not headline cashback. For each card, multiply only the spend inside the top band by the top rate, add lower bands at their lower rates, then subtract subscription fees, the opportunity cost of locked collateral, and any FX or conversion spread you actually pay. Convert token rewards (USDG, AVAX, BTC, mUSD) at a price you would accept on the day they arrive, not the price in the announcement. OKX's 10% needs USDG plus Autopay at the top tier; Ethena's 5% needs a $10,000-target ENA lock or 50 referrals and $20,000 of monthly spend to fully use; Krak's 4% needs $150,000 on platform plus Krakpass; MetaMask's US offer currently needs a signup that is paused.", "Then check eligibility before economics. Every product here is gated by residency and state lists, and none is confirmed open to mainland-China ID holders. We do not provide methods to bypass KYC, forge address proof, borrow identities or evade regional restrictions; if a product says your region is unsupported or coming soon, that is the answer until the issuer changes it. Finally, remember what these instruments are: prepaid and secured cards are not bank deposits, rewards programmes and fee schedules can change or end, issuers and platforms can suspend service, and locked or pledged crypto can fall in value while you cannot move it. Verify the current terms on the official page and in the app confirmation screen before applying, locking or concentrating spend."],
+          zh: ["用净返现，不要用标题返现。对每张卡，只把最高档内的消费乘最高率，低档部分按低率加总，再减去订阅费、锁定抵押品的机会成本，以及你实际支付的换汇或兑换价差。代币返现（USDG、AVAX、BTC、mUSD）按到账日你能接受的价格折算，不要按公告里的价格。OKX 的 10% 需要最高档加 USDG 与 Autopay；Ethena 的 5% 需要 10,000 美元目标的 ENA 锁仓或 50 个推荐，且月消费 20,000 美元才能用满；Krak 的 4% 需要平台内 150,000 美元加 Krakpass；MetaMask 的美国优惠目前需要一个已被暂停的申请入口。", "然后先查资格，再算经济账。这里每个产品都受居住地与州名单限制，没有一个确认向中国大陆身份证持有人开放。本文不提供绕过 KYC、伪造地址证明、借用身份或规避地区限制的方法；产品说你的地区不支持或即将推出，在发卡方更改前那就是答案。最后记住这些工具的本质：预付卡与担保卡不是银行存款，返现计划与费率表可以变更或终止，发卡行与平台可以停服，锁定或质押的加密资产在你无法移动期间可能贬值。申请、锁仓或集中消费前，以官方页与 App 确认页的当期条款为准。"],
+        },
+        bullets: {
+          en: ["Sources checked 24 Dec 2026: OKX US launch post (2 Nov), Ethena Pay ENA-lock post (10 Dec), Kraken Krak credit-card page (24 Nov), MetaMask Card page (updated 23 Nov). Tier tables marked 'reported' come from consistent media reporting of official tables.", "Risk note: prepaid/secured cards are not deposits; platform or issuer shutdown, freezes and fee changes are real risks; token rewards and locked collateral can lose value."],
+          zh: ["2026 年 12 月 24 日核查来源：OKX 美国上线帖（11 月 2 日）、Ethena Pay ENA 锁仓帖（12 月 10 日）、Kraken Krak 信用卡页（11 月 24 日）、MetaMask Card 页（11 月 23 日更新）。标注「转述」的分档表来自多家媒体对官方表格的一致报道。", "风险提示：预付/担保卡不是存款；平台或发卡行停服、冻结与费率变动都是真实风险；代币返现与锁定抵押品可能贬值。"],
+        },
+        callout: {
+          en: "Headline rate ÷ (lock + subscription + caps) = the only number worth comparing.",
+          zh: "标题返现率 ÷（锁仓 + 订阅 + 上限）＝唯一值得比较的数字。",
+        },
+      },
+    ],
+    faqs: [
+      {
+        q: {
+          en: "Can mainland-China ID holders open any of these four cards?",
+          zh: "中国大陆身份证能开这四张卡吗？",
+        },
+        a: {
+          en: "None is confirmed open to mainland-China residents as of 24 Dec 2026. OKX US and Krak require US residency, MetaMask US signups are paused, and Ethena Pay summaries describe mainland China as coming soon. Check each issuer's official eligibility list; we do not provide KYC or regional-restriction bypass methods.",
+          zh: "截至 2026 年 12 月 24 日，没有一张确认向中国大陆居民开放。OKX 美国版与 Krak 要求美国居住，MetaMask 美国新申请暂停，Ethena Pay 摘要将中国大陆列为即将推出。请查各发卡方官方资格名单；本文不提供绕过 KYC 或地区限制的方法。",
+        },
+      },
+      {
+        q: {
+          en: "Which card really pays the most cashback?",
+          zh: "哪张卡返现真的最高？",
+        },
+        a: {
+          en: "It depends on spend inside each band and what you lock. OKX reaches 10% only on USDG with Autopay at the top tier (annual cap $18,000). Ethena Pay VIP pays 5% on the first $20,000 a month in AVAX after a $10,000-target ENA lock or 50 referrals. Krak reaches 4% at $150,000 on platform plus Krakpass. Below $2,500 a month, Ethena Standard at 4% with no lock is hard to beat on net terms.",
+          zh: "取决于各档内消费与锁定金额。OKX 仅最高档 USDG 加 Autopay 达 10%（年上限 18,000 美元）。Ethena Pay VIP 在 10,000 美元目标 ENA 锁仓或 50 个推荐后，每月首 20,000 美元以 AVAX 返 5%。Krak 平台内 150,000 美元加 Krakpass 才达 4%。月消费低于 2,500 美元时，Ethena Standard 无锁仓 4% 在净值上很难被超过。",
+        },
+      },
+      {
+        q: {
+          en: "Can I apply for the Krak Credit Card now?",
+          zh: "现在能申请 Krak 信用卡吗？",
+        },
+        a: {
+          en: "No. Kraken's official page says the cards are not yet available and applications are not being accepted; only a waitlist is open, with no guarantee of approval. APR and fees were unpublished as of 24 Dec 2026, and Krakpass ($6.99/month or $75.48/year) is required to open and keep the card.",
+          zh: "不能。Kraken 官方页称两卡尚未推出、不接受申请，仅开放候补名单且不保证获批。截至 2026 年 12 月 24 日 APR 与费用未公布，且开卡与持卡都必须持有 Krakpass（每月 6.99 美元或每年 75.48 美元）。",
+        },
+      },
+      {
+        q: {
+          en: "Does MetaMask's US pause mean existing cards stopped working?",
+          zh: "MetaMask 美国暂停是否意味着存量卡停用了？",
+        },
+        a: {
+          en: "The official page says US signups are temporarily paused; it does not state that existing cards stopped working, and gives no reopening date. Existing holders should watch official channels, keep a backup payment method, and not share seed phrases with anyone claiming to restore access.",
+          zh: "官方页称美国新申请暂时暂停，并未写明存量卡停用，也未给出恢复日期。存量持卡人应关注官方渠道、备好备用支付方式，不要把助记词给任何声称能恢复资格的人。",
+        },
+      },
+    ],
+  },
 ];
 
 export function getGuideBySlug(slug: string): GuideArticle | undefined {
