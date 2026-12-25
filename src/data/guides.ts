@@ -877,6 +877,221 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
       },
     ],
   },
+  {
+    slug: "crypto-card-shutdown-wave-december-2026-balance-recovery",
+    category: "market-news",
+    publishedAt: "2026-12-25",
+    updatedAt: "2026-12-25",
+    readMinutes: 9,
+    title: {
+      en: "Crypto Card Shutdown Wave, December 2026: MEXC and 1inch Closed, Offramp and DeCard Mastercard End Dec 31, RedotPay Exits Japan in Phases",
+      zh: "2026 年 12 月 U 卡关停潮：MEXC 与 1inch 已关闭、Offramp 与 DeCard Mastercard 12 月 31 日截止、RedotPay 日本分阶段退出",
+    },
+    description: {
+      en: "Verified against official notices on 25 December 2026: how balances are recovered differs sharply by programme — automatic Spot credit at MEXC, a six-year manual redemption window at 1inch, a hard platform closure at Offramp, a scheme-only sunset at DeCard, and a dateless phased exit for RedotPay in Japan.",
+      zh: "2026 年 12 月 25 日逐一核对官方公告：各项目余额回收方式差异极大——MEXC 自动退回现货账户、1inch 六年人工赎回窗口、Offramp 平台硬关闭、DeCard 仅关 Mastercard 项目、RedotPay 日本无日期分阶段退出。",
+    },
+    tldr: {
+      en: "Two programmes are already closed (MEXC Global Card on 18 Nov, 1inch Card with its FAQ updated 18 Dec), two hit a hard deadline on 31 Dec 2026 (Offramp's platform and DeCard's Mastercard programme), and RedotPay has stopped new sign-ups in Japan with existing services to be restricted and ended on an unpublished schedule. The practical lesson is not the shutdown itself but the recovery route: automatic credit, manual claim, or nothing published at all.",
+      zh: "两个项目已经关闭（MEXC Global Card 11 月 18 日停服、1inch Card 官方 FAQ 12 月 18 日更新为已终止），两个在 2026 年 12 月 31 日迎来硬截止（Offramp 平台与 DeCard Mastercard 项目），RedotPay 则已停日本新注册、存量服务将按未公布的时间表逐步限制并结束。真正的教训不在关停本身，而在余额回收路径：自动到账、人工申领，还是官方根本没公布兜底。",
+    },
+    relatedCards: [
+      "redotpay",
+      "metamask-card",
+    ],
+    sections: [
+      {
+        heading: {
+          en: "Why December 2026 is a shutdown cluster, not isolated bad luck",
+          zh: "为什么 2026 年 12 月是关停集群，而非孤立事件",
+        },
+        paragraphs: {
+          en: [
+            "Read one by one, each notice sounds like housekeeping. Read together, they show the same structural weak points of crypto cards: a third-party issuer can end a programme, a missing local registration can force a market exit, and a card scheme partnership can be wound down even while the brand continues. Every date and mechanism below was re-checked against the issuer's or platform's own page on 25 December 2026; where we could not reach an official text directly, we say so explicitly instead of repeating tracker summaries as fact.",
+            "The five cases also form a useful ladder of exit quality. At the top, balances are returned automatically with no action needed. In the middle, money remains claimable for years but only through a manual process with the card provider. At the bottom, the platform simply closes on a fixed date and the official announcement publishes no recovery route afterwards. Knowing which rung your card sits on matters more than the headline cashback rate.",
+          ],
+          zh: [
+            "逐条看，每份公告都像例行维护；放在一起看，暴露的是加密卡共同的结构性弱点：第三方发卡方可以终止一个项目，缺一张本地牌照就得退出一个市场，卡组织合作也可以在品牌继续运营时被单独关停。以下每个日期与机制都在 2026 年 12 月 25 日回官方页面复核过；没能直达官方原文的，我们会明确标注，而不是把追踪站的摘要当事实转述。",
+            "这五个案例还构成一架很有用的「退出质量阶梯」。顶层是余额自动退回、无需用户操作；中间是钱多年内仍可申领，但必须走发卡服务商的人工流程；底层是平台在固定日期直接关闭，官方公告没有公布关闭后的回收路径。你的卡站在哪一级，比它宣传的返现率重要得多。",
+          ],
+        },
+      },
+      {
+        heading: {
+          en: "MEXC Global Card: closed 18 November, balances auto-credited to Spot",
+          zh: "MEXC Global Card：11 月 18 日停服，余额自动退回现货账户",
+        },
+        paragraphs: {
+          en: [
+            "MEXC's official discontinuation notice states that, due to service adjustments by its third-party card issuer, MEXC Global Card services were discontinued on 18 November 2026 at 15:30 UTC; from that moment existing cards could no longer transact and new applications were suspended. Note the official wording: MEXC attributes the shutdown to the issuer, and the notice does not name that issuer or link the decision to any regulatory action — anything beyond that is media speculation and should be treated as unconfirmed.",
+            "The recovery design is the cleanest of the five. Users were asked to withdraw card balances to their Fiat account before the cutoff and to move recurring payments. Anyone who did nothing was still covered: MEXC took a balance snapshot on 21 November 2026 at 15:30 UTC to let pending transactions settle, then credited the remainder to Spot accounts within three business days, no action required. Merchant refunds go to the Fiat account when received, pending cashback pays out as scheduled, Elite VVIP fee rebates were due back to Spot before 15 December 2026, and transaction history, card orders and cashback records stay accessible on the card page for three months after closure — save anything you need for taxes before that window ends.",
+          ],
+          zh: [
+            "MEXC 官方停服公告写明：因第三方发卡方服务调整，MEXC Global Card 于 2026 年 11 月 18 日 15:30（UTC）终止服务；自该时点起存量卡不能再交易，新申请暂停。注意官方措辞：MEXC 把关停归因于发卡方，公告没有点名发卡方，也没有把决定与任何监管行动挂钩——超出这部分的内容都是媒体推测，应视为未确认。",
+            "它的回收设计是五者中最干净的。用户被要求在截止前把卡余额提回法币账户、迁移周期性付款；什么都不做的人也有兜底：MEXC 于 2026 年 11 月 21 日 15:30（UTC）做余额快照以便待处理交易结算，剩余金额在三个工作日内自动记入现货账户，无需操作。商户退款到账后进法币账户，待发返现按计划发放，Elite VVIP 手续费返还应在 2026 年 12 月 15 日前退回现货账户；交易记录、卡订单与返现记录在停服后保留三个月——报税需要的材料请在窗口结束前保存。",
+          ],
+        },
+      },
+      {
+        heading: {
+          en: "1inch Card: programme discontinued, six-year manual redemption via Crypto Life",
+          zh: "1inch Card：项目已终止，经 Crypto Life 六年内人工赎回",
+        },
+        paragraphs: {
+          en: [
+            "The 1inch Help Center FAQ, updated 18 December 2026, now states plainly that the 1inch Card programme has been discontinued, new sign-ups are closed, and card-account sign-in through card.1inch.com no longer works. Earlier guidance had asked holders to spend or withdraw balances by 18 December; 1inch itself notes it cannot confirm what still works, because card functionality and timelines are set by the issuer and provider, not by 1inch.",
+            "Custody is the key detail. Accounts are managed by the card provider Crypto Life (CL), with funds held by Baanx.com Ltd in the UK and Frozen Time UNIPESSOAL LDA in the EU; CL also handles closure, card status, KYC and personal-data requests. Missing the December window does not forfeit the money: under Section 16 of the issuer's published card terms, remaining e-wallet funds can be redeemed for up to six years after an account closes, by contacting CL at 1inch@cl-cards.com. That is a long window, but it is a manual claim against a third party — keep account identifiers, balance screenshots and KYC documents, and do not wait years to start, because provider processes and fees can change.",
+          ],
+          zh: [
+            "1inch 帮助中心 FAQ 已于 2026 年 12 月 18 日更新，明确写道 1inch Card 项目已经终止、新注册关闭、也不能再通过 card.1inch.com 登录卡账户。此前官方曾提示持卡人最迟在 12 月 18 日前消费或提走余额；1inch 自己也说明它无法确认现在还有什么功能可用，因为卡功能与时间线由发卡方和服务商决定，不由 1inch 决定。",
+            "关键在托管结构。账户由发卡服务商 Crypto Life（CL）管理，资金在英国由 Baanx.com Ltd 持有、在欧盟由 Frozen Time UNIPESSOAL LDA 持有；关户、卡状态、KYC 与个人数据请求也都归 CL 处理。错过 12 月窗口并不等于钱没了：按发卡方公布的卡条款第 16 条，账户关闭后六年内仍可赎回电子钱包剩余资金，联系方式为 1inch@cl-cards.com。窗口虽长，却是对第三方的人工申领——请保存账户标识、余额截图与 KYC 材料，也不要拖上几年才开始，因为服务商流程与费用都可能变动。",
+          ],
+        },
+      },
+      {
+        heading: {
+          en: "Offramp: cards stopped in July, the whole platform closes 31 December",
+          zh: "Offramp：卡 7 月已停，整个平台 12 月 31 日关闭",
+        },
+        paragraphs: {
+          en: [
+            "Offramp's official wind-down announcement, dated 1 July 2026, is a phased schedule that is now in its final week. Instant transfers and QR payments were disabled immediately; virtual accounts closed on 31 August; physical and virtual cards stopped working for spending on 31 July, with refunds and disputes supported only until 30 September; fiat rails and crypto deposits also ended on 31 July, and the mobile app stopped working the same day, leaving the web app as the only door.",
+            "The last date is the hard one: crypto withdrawals are disabled on 31 December 2026, Savings and Investments fully close, and after that date the entire platform is fully closed. Unlike MEXC and 1inch, the announcement publishes no post-closure recovery route — no automatic credit destination and no multi-year claim window. If you still hold a balance, the only safe reading of the official text is to sell holdings and withdraw through the web app before 31 December, not on the day itself, and to export your history while access still exists. Do not send new crypto to an Offramp address; deposits have been disabled since July.",
+          ],
+          zh: [
+            "Offramp 官方关停公告发布于 2026 年 7 月 1 日，是一张分阶段时间表，如今进入最后一周。即时转账与二维码支付当即停用；虚拟账户 8 月 31 日关闭；实体卡与虚拟卡 7 月 31 日起不能再消费，退款与争议只支持到 9 月 30 日；法币通道与加密充值同样在 7 月 31 日结束，移动 App 同日停用，只剩网页端一个入口。",
+            "最后一个日期是最硬的：加密提现于 2026 年 12 月 31 日停用，Savings 与 Investments 全部关闭，此后整个平台完全关闭。与 MEXC、1inch 不同，这份公告没有公布关闭后的回收路径——没有自动到账去向，也没有多年申领窗口。如果你还有余额，对官方文本唯一安全的理解是：在 12 月 31 日之前（不要拖到当天）通过网页端卖出持仓并提现，并在还能登录时导出记录。不要再往 Offramp 地址充币，充值自 7 月起已经停用。",
+          ],
+        },
+      },
+      {
+        heading: {
+          en: "DeCard Mastercard ends 31 December; the notice covers one scheme only",
+          zh: "DeCard Mastercard 12 月 31 日终止；公告只覆盖一个卡组织项目",
+        },
+        paragraphs: {
+          en: [
+            "DeCard's official site currently carries a banner: with effect from 31 December 2026, the DeCard Mastercard programme will be discontinued, and holders should review their balance status and required action. Read precisely, this is a scheme-level sunset, not a brand shutdown: the same page continues to market DeCard and DeCard Luminaries, describes acceptance in Visa terms, and lists eligibility for residents of Singapore, Australia, Japan, South Korea, Malaysia, the Philippines, Taiwan, Thailand and Vietnam. Mainland China is not on that eligibility list, and nothing in the banner creates a route for mainland-ID applicants.",
+            "What the banner does not publish is equally important: no automatic migration to a Visa card, no balance-transfer date, and no refund mechanism is stated on the page we checked on 25 December. Mastercard holders should therefore treat 31 December as a spend-down or withdraw deadline, move saved-card and subscription payments before year-end, and confirm any migration offer inside the app or through official support rather than assuming the balance rolls over. Scheme-only closures are easy to misread as 'nothing changes' — for the card in your wallet, everything changes.",
+          ],
+          zh: [
+            "DeCard 官方网站目前挂着一条横幅：自 2026 年 12 月 31 日起，DeCard Mastercard 项目将终止，持卡人应查看余额状态与所需操作。精确地读，这是一次卡组织层面的关停，不是品牌倒闭：同一页面仍在推广 DeCard 与 DeCard Luminaries、以 Visa 受理来描述产品，并列出可申请的居住地——新加坡、澳大利亚、日本、韩国、马来西亚、菲律宾、台湾、泰国与越南。中国大陆不在这份资格名单上，横幅也没有为大陆身份证申请人开任何通道。",
+            "横幅没公布的东西同样重要：我们在 12 月 25 日核查的页面上，没有写自动迁移到 Visa 卡、没有余额转移日期、也没有退款机制。因此 Mastercard 持卡人应把 12 月 31 日当作消费清零或提现的截止日，年底前迁移已保存的卡片与订阅付款，任何迁移方案都到 App 内或官方客服确认，不要假设余额会自动结转。只关一个卡组织的项目最容易被误读成「什么都没变」——对你钱包里那张卡来说，一切都变了。",
+          ],
+        },
+      },
+      {
+        heading: {
+          en: "RedotPay in Japan: no local registration, phased exit with no end date",
+          zh: "RedotPay 日本：无本地注册，无结束日期的分阶段退出",
+        },
+        paragraphs: {
+          en: [
+            "RedotPay's help-center notice to users in Japan (updated 18 December 2026) is the clearest compliance-driven exit of the set. The group states it has not obtained Japan's crypto-asset exchange registration or other required business registrations, and recognises that its current service for Japan residents does not meet Japanese regulatory requirements. New member registration in Japan has stopped, the app has been removed from the Japanese App Store and Google Play, and services for existing Japan-resident users will be gradually restricted and eventually ended, with details to follow.",
+            "Two things are missing: a timetable and a balance plan. The notice gives no date for when cards stop working or how long withdrawals remain possible, and it does not announce an automatic transfer of balances. The stated path back is corporate, not automatic: RedotPay has acquired BTCBOX, a registered Japanese crypto-asset exchange founded in 2014 and registered in September 2017, which is preparing Japan-law-compliant services as part of the group, with no launch details yet. Users outside Japan are stated to be unaffected. Separately, RedotPay's official unsupported-regions list already excludes mainland China, so this Japan exit neither opens nor closes anything for mainland-ID users; do not use a Japanese address or another person's identity to keep or open an account.",
+          ],
+          zh: [
+            "RedotPay 帮助中心给日本用户的通知（2026 年 12 月 18 日更新）是这一组里最典型的合规驱动退出。集团明确表示尚未取得日本加密资产交换业注册及其他所需业务注册，并承认其面向日本居民的现行服务不符合日本监管要求。日本新会员注册已经停止，App 已从日本 App Store 与 Google Play 下架，现有日本居民用户的服务将逐步限制并最终结束，细节另行通知。",
+            "缺了两样东西：时间表和余额方案。通知没有给出卡何时停用、提现还能持续多久，也没有宣布余额自动转移。官方给出的回归路径是公司层面的，不是自动的：RedotPay 已收购 BTCBOX——一家 2014 年创立、2017 年 9 月取得注册的日本加密资产交易所——由其作为集团成员筹备符合日本法律的服务，尚无上线细节。通知称日本以外用户不受影响。另外，RedotPay 官方不支持地区名单本就包含中国大陆，这次日本退出对大陆身份证用户既不开门也不关门；不要用日本地址或他人身份维持或开设账户。",
+          ],
+        },
+      },
+      {
+        heading: {
+          en: "A watch item, not a confirmed fact: MetaMask Card in the US",
+          zh: "一个观察项，而非已确认事实：MetaMask Card 美国市场",
+        },
+        paragraphs: {
+          en: [
+            "One widely repeated claim needs careful labelling. When we re-read MetaMask's official card page on 24 December, it said US sign-ups are temporarily paused and gave no reopening date; it did not state that existing US cards stop working. Several independent trackers report a US-only banner on the same page saying the card closes for US users on 31 December 2026 with wallets and funds unaffected, but that banner was not visible in our direct check, so we mark the 31 December US closure as unconfirmed rather than established.",
+            "The prudent response does not depend on resolving that discrepancy today: US holders should check the app and their registered email for notices addressed to them, withdraw any card-side Credits balance if the option is shown, move subscriptions to a backup card, and revoke spending limits they no longer need. Self-custody wallet funds are a separate question from card-service continuity — a card programme can end without touching the wallet, which is precisely why the two should never be conflated in either direction.",
+          ],
+          zh: [
+            "有一个流传很广的说法需要仔细标注。我们在 12 月 24 日复读 MetaMask 官方卡页面时，页面只写美国新申请暂时暂停、未给恢复日期，并没有说存量美国卡会停用。多家独立追踪站称同一页面对美国访客显示横幅，称该卡将于 2026 年 12 月 31 日对美国用户关闭、钱包与资金不受影响，但我们在直接核查中没有看到这条横幅，因此把「美国 12 月 31 日关闭」标注为未确认，而非既定事实。",
+            "稳妥的应对并不依赖今天就澄清这一差异：美国持卡人应查看 App 与注册邮箱里发给自己的通知，如界面提供选项就提走卡侧 Credits 余额，把订阅迁到备用卡，并撤销不再需要的消费额度。自托管钱包资金与卡服务连续性是两个问题——卡项目可以终止而不触碰钱包，这正是两者在任何方向上都不该混为一谈的原因。",
+          ],
+        },
+      },
+      {
+        heading: {
+          en: "The year-end checklist: classify your card before the deadline classifies you",
+          zh: "年末清单：在截止日替你分类之前，先给自己的卡分类",
+        },
+        paragraphs: {
+          en: [
+            "For any crypto card you hold, answer four questions from official text, not from social posts. Who is the actual issuer and who holds the balance — the brand, an exchange account, an e-money institution, or your own wallet? What is the published recovery route if the programme ends tomorrow: automatic credit, manual claim with a stated window, or nothing published? Which jurisdiction's registration covers you as a resident, and is that registration actually held? And what breaks operationally on day one — subscriptions, saved cards, Apple Pay or Google Pay tokens, ATM access, and records you need for taxes?",
+            "Then act on the answers while you still can. Keep only working balances on prepaid-style cards, export statements quarterly, maintain a second payment method that does not share the same issuer, and treat any notice with phrases like 'gradually restricted', 'details to follow' or 'review your balance status' as a prompt to move first and ask questions second. None of the five programmes above promised deposit protection, and prepaid or e-money balances are not bank deposits; cashback is compensation for spending, not insurance against shutdown.",
+          ],
+          zh: [
+            "对你持有的任何一张加密卡，用官方文本回答四个问题，不要用社交帖子。实际发卡方是谁、余额由谁持有——品牌方、交易所账户、电子货币机构，还是你自己的钱包？如果项目明天终止，官方公布的回收路径是什么：自动到账、有明确窗口的人工申领，还是什么都没公布？覆盖你居住地的注册或牌照是哪一国的、对方是否真的持有？第一天会坏掉什么——订阅、已保存卡片、Apple Pay 或 Google Pay 令牌、ATM，以及报税需要的记录？",
+            "然后趁还能行动时按答案处理。预付式卡上只放周转余额，每季度导出对账单，备一张不共用同一发卡方的第二支付方式；看到「逐步限制」「细节另行通知」「查看余额状态」这类措辞，就先迁移、后提问。以上五个项目没有一个承诺存款保障，预付或电子货币余额也不是银行存款；返现是对消费的补偿，不是关停保险。",
+          ],
+        },
+        bullets: {
+          en: [
+            "Automatic credit (best case): MEXC snapshot on 21 Nov 2026, Spot credit within three business days.",
+            "Manual claim, long window: 1inch e-wallet funds redeemable for up to six years via Crypto Life.",
+            "Hard platform closure, no published route: Offramp on 31 Dec 2026 — withdraw before, not on, the date.",
+            "Scheme-only sunset: DeCard Mastercard ends 31 Dec 2026; no migration or refund mechanism published on the page checked.",
+            "Dateless phased exit: RedotPay Japan — new sign-ups stopped, existing services to be restricted and ended, BTCBOX route still in preparation.",
+          ],
+          zh: [
+            "自动到账（最优）：MEXC 2026 年 11 月 21 日快照，三个工作日内记入现货账户。",
+            "人工申领、窗口长：1inch 电子钱包资金经 Crypto Life 六年内可赎回。",
+            "平台硬关闭、无公布路径：Offramp 2026 年 12 月 31 日——在日期之前提现，不要拖到当天。",
+            "只关一个卡组织：DeCard Mastercard 2026 年 12 月 31 日终止；核查页面未公布迁移或退款机制。",
+            "无日期分阶段退出：RedotPay 日本——新注册已停，存量服务将限制并结束，BTCBOX 路径仍在筹备。",
+          ],
+        },
+        callout: {
+          en: "Risk note: prepaid and e-money card balances are not deposits and carry platform, issuer and freeze risk; fees, eligibility and programme status can change at any time. Verify your own account status in the official app before acting, and never share seed phrases or one-time codes with anyone claiming to restore a closed card.",
+          zh: "风险提示：预付卡与电子货币余额不是存款，存在平台、发卡行停服与冻结风险；费率、资格与项目状态随时可能变动。行动前请在官方 App 内确认自己的账户状态，切勿把助记词或一次性验证码给任何声称能恢复已关停卡片的人。",
+        },
+      },
+    ],
+    faqs: [
+      {
+        q: {
+          en: "My card programme closed and I still had a balance. Is the money automatically lost?",
+          zh: "我的卡项目关停了，里面还有余额。钱就自动没了吗？",
+        },
+        a: {
+          en: "Not necessarily — it depends on the published recovery route. MEXC auto-credited remaining Global Card balances to Spot accounts after a 21 November 2026 snapshot, and 1inch e-wallet funds remain redeemable for up to six years via Crypto Life under the issuer's terms. Offramp, by contrast, published no post-closure route before its 31 December 2026 platform shutdown. Check the official notice for your programme first, then contact the issuer or provider named there.",
+          zh: "不一定，取决于官方公布的回收路径。MEXC 在 2026 年 11 月 21 日快照后把 Global Card 剩余余额自动记入现货账户；1inch 电子钱包资金按发卡方条款可经 Crypto Life 六年内赎回。相比之下，Offramp 在 2026 年 12 月 31 日平台关闭前没有公布关闭后的路径。先看你所用项目的官方公告，再联系其中指明的发卡方或服务商。",
+        },
+      },
+      {
+        q: {
+          en: "Does the DeCard announcement mean DeCard is shutting down entirely?",
+          zh: "DeCard 的公告意味着 DeCard 整体关停吗？",
+        },
+        a: {
+          en: "No. The official banner covers the DeCard Mastercard programme only, discontinued with effect from 31 December 2026. The same site continues to market DeCard and DeCard Luminaries and lists nine eligible residence jurisdictions. However, no automatic migration or refund mechanism for Mastercard holders was published on the page checked on 25 December 2026, so holders should confirm their own required action in the app.",
+          zh: "不是。官方横幅只覆盖 DeCard Mastercard 项目，自 2026 年 12 月 31 日起终止。同一网站仍在推广 DeCard 与 DeCard Luminaries，并列出九个可申请的居住地。但我们在 2026 年 12 月 25 日核查的页面上，没有公布 Mastercard 持卡人的自动迁移或退款机制，持卡人应在 App 内确认自己需要做什么。",
+        },
+      },
+      {
+        q: {
+          en: "I live in Japan and use RedotPay. When exactly does my service end?",
+          zh: "我住在日本并在使用 RedotPay。我的服务到底何时结束？",
+        },
+        a: {
+          en: "RedotPay has not published an end date. Its notice says new registration in Japan has stopped, the app was removed from Japanese stores, and existing Japan-resident services will be gradually restricted and eventually ended, with details to follow; a compliant service via its acquired registered exchange BTCBOX is in preparation. Because no timetable or balance plan is published, reducing balances and keeping a backup payment method now is the prudent course.",
+          zh: "RedotPay 没有公布结束日期。其通知称日本新注册已停止、App 已从日本商店下架，现有日本居民服务将逐步限制并最终结束，细节另行通知；通过其收购的持牌交易所 BTCBOX 提供合规服务仍在筹备。由于没有时间表也没有余额方案，现在就降低余额、备好备用支付方式是稳妥做法。",
+        },
+      },
+      {
+        q: {
+          en: "Can mainland China ID holders use any of these exits as a new opening route?",
+          zh: "中国大陆身份证持有者能借这些变动找到新的开卡通道吗？",
+        },
+        a: {
+          en: "No. RedotPay's official unsupported-regions list includes mainland China, DeCard's eligibility list does not include mainland China, and the MEXC, 1inch and Offramp programmes discussed here are closed or closing rather than opening. We do not provide methods to bypass KYC, residency or regional restrictions; if a product does not support your residence, the correct conclusion is that it is not available to you.",
+          zh: "不能。RedotPay 官方不支持地区名单包含中国大陆，DeCard 的资格名单不含中国大陆，而本文涉及的 MEXC、1inch、Offramp 项目都是已关或正在关停，并非新开。我们不提供绕过 KYC、居住地或地区限制的方法；如果某产品不支持你的居住地，正确结论就是它对你不可用。",
+        },
+      },
+    ],
+  },
 ];
 
 export function getGuideBySlug(slug: string): GuideArticle | undefined {
