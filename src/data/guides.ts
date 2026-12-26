@@ -1092,6 +1092,188 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
       },
     ],
   },
+  {
+    slug: "crypto-card-infrastructure-2027-wirex-ethena-cryptocom-hongkong-security",
+    category: "market-news",
+    publishedAt: "2026-12-26",
+    updatedAt: "2026-12-26",
+    readMinutes: 9,
+    title: {
+      en: "Crypto Cards in 2027 Will Be Won on Infrastructure, Not Cashback: Wirex Powers Ethena Pay Across the UK, Europe and APAC, Crypto.com Hong Kong Cards Hit a Dec 31 Cutoff, and Two Security Incidents Show Why the Processor Matters",
+      zh: "2027 年 U 卡拼的不是返现，而是基础设施：Wirex 为 Ethena Pay 扩英国、欧洲与亚太，Crypto.com 香港卡 12 月 31 日截止，两起安全事件说明处理商为何重要",
+    },
+    description: {
+      en: "Checked on 26 December 2026: Ethena Pay will use Wirex issuing and accounts for a Q1 2027 rollout with no fee schedule or country list published yet; Crypto.com Hong Kong Visa Prepaid balances must be spent or withdrawn by 31 Dec 23:59 HKT before cancellation on 4 Jan; YouHodler expects about two more weeks to restore deposits and withdrawals after a cyberattack; and Bybit Card processor Thredd exposed cardholder contact data, per notice emails reported in December.",
+      zh: "2026 年 12 月 26 日核查：Ethena Pay 将借 Wirex 的发卡与账户基础设施于 2027 年一季度扩围，但费率表与首批国家名单尚未公布；Crypto.com 香港 Visa Prepaid 卡余额须在 12 月 31 日 23:59（香港时间）前花掉或提取，卡将于 1 月 4 日取消；YouHodler 遭网络攻击后预计还需约两周恢复充提；Bybit Card 处理商 Thredd 泄露持卡人联系信息，源于 12 月被报道的通知邮件。",
+    },
+    tldr: {
+      en: "Three December stories point the same way. Expansion now runs through banking-as-a-service: Wirex will issue Ethena Pay cards and named USD/EUR/GBP accounts in the UK, Europe and Asia-Pacific from Q1 2027, while USDe stays in the user's Avalanche wallet until authorization — but eligibility countries and fees are still unpublished. Contraction runs through entities: Crypto.com's Malta entity ends Hong Kong app service on 1 Feb 2027, with the card cancelled 4 Jan. And security runs through processors: YouHodler is rebuilding transaction infrastructure after an attack, and Bybit cardholders' names, emails, phones and delivery addresses were exposed at Thredd. Judge a card by its issuer, entity, processor and residence list before its cashback.",
+      zh: "12 月的三条线指向同一个结论。扩张走的是银行即服务：Wirex 将自 2027 年一季度为 Ethena Pay 在英国、欧洲与亚太发卡并提供 USD/EUR/GBP 具名账户，USDe 在授权前留在用户自己的 Avalanche 钱包——但可申请国家与费率仍未公布。收缩走的是实体：Crypto.com 的马耳他实体将于 2027 年 2 月 1 日结束香港 App 服务，卡在 1 月 4 日取消。安全走的是处理商：YouHodler 攻击后正在重建交易基础设施，Bybit 持卡人的姓名、邮箱、电话与寄卡地址则在 Thredd 被暴露。先看发卡方、实体、处理商与居住地名单，再看返现。",
+    },
+    relatedCards: [
+      "wirex-one",
+      "ethena-pay",
+      "bybit-card",
+    ],
+    sections: [
+      {
+        heading: {
+          en: "The pattern behind December's headlines",
+          zh: "12 月头条背后的共同结构",
+        },
+        paragraphs: {
+          en: [
+            "A crypto card looks like one product, but it is at least four contracts stacked together: the brand you signed up with, the licensed entity that serves your residence, the issuer or banking-as-a-service provider that creates the card and accounts, and the processor that authorizes payments and stores delivery and contact data. December 2026 gave a clean example of each layer moving independently — an expansion powered by an infrastructure provider, a regional exit by one licensed entity, a platform rebuilding after a cyberattack, and a processor breach that never touched exchange balances. Every date below was checked on 26 December 2026; where the primary text is a company announcement reported by media rather than a page we could open directly, we label it as such.",
+          ],
+          zh: [
+            "一张加密卡看似一个产品，实则至少叠着四层关系：你注册的品牌、服务你居住地的持牌实体、真正发卡与开户的发卡方或银行即服务商、以及负责支付授权并保存寄卡与联系信息的处理商。2026 年 12 月恰好每一层都单独动了一次——一次由基础设施商驱动的扩张、一次单一持牌实体的地区退出、一个平台攻击后重建、一次从未触及交易所余额的处理商泄露。以下每个日期都在 2026 年 12 月 26 日核查过；一手文本是媒体转述的公司公告、而非我们能直接打开的页面时，会明确标注。",
+          ],
+        },
+      },
+      {
+        heading: {
+          en: "Ethena Pay x Wirex: self-custodied USDe, someone else's rails, Q1 2027",
+          zh: "Ethena Pay × Wirex：USDe 自托管，轨道借别人的，2027 年一季度落地",
+        },
+        paragraphs: {
+          en: [
+            "On 23 December 2026, Wirex and Ethena announced that Wirex will power Ethena Pay's expansion across the UK, Europe and Asia-Pacific, with Ethena Pay saying the first new geographies start in January 2027 and Wirex framing the broader rollout as Q1 2027. According to the companies' announcements as reported the same day, the integration covers virtual and physical cards with Apple Pay and Google Pay, named USD, EUR and GBP accounts with IBANs and local transfers, in-app fiat/stablecoin conversion, and USDe-funded payouts to eligible Visa and Mastercard cards. The custody design is the headline: USDe stays in the user's self-custodied Avalanche wallet, reportedly still earning Ethena Pay rewards, until a card payment is authorized; Wirex handles authorization, fraud controls, compliance and settlement.",
+            "Two claims need discounting until documents appear. First, Wirex says local-currency cards can save up to 2% on card FX versus a USD-only card — that is a marketing comparison, not a fee schedule; no complete pricing for the Ethena Pay programme (issuance, monthly, FX, ATM, conversion spread) had been published as of 26 December, so treat every fee as unconfirmed. Second, neither announcement named the first-wave countries. Wirex's own developer page, checked 26 December, lists 72 BaaS card countries from its November 2026 docs — in Asia-Pacific: Australia, Hong Kong, Malaysia, New Zealand, Philippines, Taiwan and Thailand, plus Japan, Macao and South Korea elsewhere on the list — and states that country of residence decides what a user can open. That is Wirex's infrastructure footprint, not Ethena Pay's eligibility list, and mainland China is not on it. Do not assume a Hong Kong or Taiwan launch, and do not use another person's address or identity to appear eligible.",
+          ],
+          zh: [
+            "2026 年 12 月 23 日，Wirex 与 Ethena 宣布 Wirex 将支撑 Ethena Pay 在英国、欧洲与亚太的扩张：Ethena Pay 称首批新地区 2027 年 1 月启动，Wirex 则把整体落地框定为 2027 年一季度。据两家公司同日公告的媒体转述，整合内容包括支持 Apple Pay 与 Google Pay 的虚拟卡和实体卡、带 IBAN 与本地转账的 USD/EUR/GBP 具名账户、App 内法币与稳定币兑换，以及用 USDe 向合资格 Visa/Mastercard 卡付款。托管设计是亮点：USDe 留在用户自托管的 Avalanche 钱包里，据称在卡支付授权前仍可赚 Ethena Pay 奖励；Wirex 负责授权、风控、合规与结算。",
+            "有两点在文件出现前要打折。第一，Wirex 称本地币种卡相比纯美元卡最多可省 2% 换汇费——这是营销对比，不是费率表；截至 12 月 26 日，Ethena Pay 该项目的完整定价（开卡费、月费、换汇、ATM、兑换价差）尚未公布，所有费率都应视为未确认。第二，两份公告都没有点名首批国家。Wirex 开发者页面（12 月 26 日核查）按其 2026 年 11 月文档列出 72 个 BaaS 发卡国家——亚太包括澳大利亚、香港、马来西亚、新西兰、菲律宾、台湾、泰国，名单其他部分还有日本、澳门、韩国——并写明居住国决定用户能开什么。那是 Wirex 的基础设施版图，不是 Ethena Pay 的资格名单，中国大陆也不在其中。不要假设香港或台湾首发，更不要借他人地址或身份冒充资格。",
+          ],
+        },
+      },
+      {
+        heading: {
+          en: "Crypto.com Hong Kong: the entity leaves, the card dies first",
+          zh: "Crypto.com 香港：实体退出，卡先终止",
+        },
+        paragraphs: {
+          en: [
+            "Crypto.com's official help-center notice (updated 9 December 2026, re-read 26 December) is precise about who is leaving: Foris DAX MT Limited, a Malta-incorporated, MFSA-authorised entity, will cease providing Crypto.com App services to users in Hong Kong effective 1 February 2027, due to regulatory changes. Crypto.com states it is not exiting Hong Kong and continues to pursue a VATP licence through Foris DAX HK Limited, a deemed-to-be-licensed applicant since June 2024 whose full licence is pending SFC approval. That distinction matters for headlines, but not for your card: the Hong Kong Visa Prepaid Card programme is cancelled effective 4 January 2027 regardless.",
+            "The operative deadline is earlier: 31 December 2026 at 23:59 HKT is the last day to close positions, withdraw crypto and cash, convert dust, cancel subscriptions, and spend or withdraw the Visa Prepaid Card balance. Level Up benefits were already suspended on 1 December, with locked CRO released and annual subscribers refunded pro rata. On 4 January, trading and deposits stop, remaining-balance accounts go withdrawal-only, zero-balance accounts close, and the card is cancelled. After the withdrawal deadline, Crypto.com says it may convert remaining cash and card balances to crypto with written notice; from 1 February, app access is view-only and withdrawals go through customer support with screening that may take longer. The practical reading: empty the card and cancel recurring billing before 31 December, export records, and do not treat a pending local licence as a promise that this card programme returns.",
+          ],
+          zh: [
+            "Crypto.com 官方帮助中心通知（2026 年 12 月 9 日更新，12 月 26 日复读）对「谁在退出」写得很精确：马耳他注册、受 MFSA 监管的 Foris DAX MT Limited 因监管变化，将于 2027 年 2 月 1 日起停止向香港用户提供 Crypto.com App 服务。Crypto.com 表示这不是退出香港，其仍通过 Foris DAX HK Limited 申请 VATP 牌照——该实体自 2024 年 6 月为被视为持牌的申请人，正式牌照待证监会批准。这个区别对新闻标题重要，对你的卡不重要：香港 Visa Prepaid 卡项目无论如何将于 2027 年 1 月 4 日取消。",
+            "真正的操作截止更早：2026 年 12 月 31 日 23:59（香港时间）是平仓、提取加密与现金余额、转换粉尘、取消订阅、以及花掉或提取 Visa Prepaid 卡余额的最后一天。Level Up 权益已于 12 月 1 日暂停，锁定 CRO 已释放、年付用户按比例退款。1 月 4 日交易与充值停止，有余额账户转只提模式、零余额账户关闭、卡取消。提现截止后，Crypto.com 称可能在书面通知后把剩余现金与卡余额转换为加密资产；2 月 1 日起 App 只剩查看，提现须走客服并经审查、可能更慢。实际理解是：12 月 31 日前清空卡并取消周期扣款、导出记录，不要把待批的本地牌照当作该卡项目会回归的承诺。",
+          ],
+        },
+      },
+      {
+        heading: {
+          en: "YouHodler: view-only balances, two more weeks, old addresses are poison",
+          zh: "YouHodler：只能看余额，再等约两周，旧地址勿用",
+        },
+        paragraphs: {
+          en: [
+            "YouHodler's official blog update of 25 December 2026 shows the other side of infrastructure risk. After a cyberattack on parts of its infrastructure and a full service suspension, users can sign in with email and password to view crypto, stablecoin and fiat balances; Google and Apple sign-in remain unavailable, and recent transactions plus funds locked as MultiHODL or loan collateral may not yet be reflected. Transaction history, Miner, the Loyalty Program and limited MultiHODL/Get Cash are slated to return in the coming days, pending-order funds are to be returned to wallets, and the company states nothing has been lost and all funds are accounted for — that is the company's own assurance, not an independently verified fact in the update.",
+            "The timeline slipped: the company now expects about two weeks to restore crypto deposits and withdrawals while it reinforces transaction infrastructure and implements post-quantum cryptography standards. The user instructions are the transferable lesson for any card or platform outage: do not send funds to previously issued deposit addresses or saved QR codes, pause scheduled and recurring transfers, obtain new addresses only inside the official app when deposits reopen, keep the TxID and do not repeat a transfer already sent during the interruption, and never accept a 'replacement wallet' request — YouHodler states it will never ask for one. If your card top-ups auto-send to a saved address, an outage like this is exactly when that automation must be switched off.",
+          ],
+          zh: [
+            "YouHodler 2026 年 12 月 25 日的官方博客更新展示了基础设施风险的另一面。基础设施部分遭网络攻击、服务全面暂停后，用户可用邮箱密码登录查看加密、稳定币与法币余额；Google 与 Apple 登录仍不可用，近期交易及锁定在 MultiHODL 或贷款抵押中的资金可能尚未反映。交易记录、Miner、忠诚计划与受限版 MultiHODL/Get Cash 将在未来数日回归，待处理订单资金将退回钱包；公司称无任何损失、所有资金均已核算——这是公司自己的保证，并非该更新中经独立核实的事实。",
+            "时间线已经推迟：公司现预计还需约两周恢复加密充提，期间强化交易基础设施并实施后量子密码标准。对用户的指示是可迁移到任何卡或平台故障的教训：不要向旧充值地址或保存的二维码打款，暂停定时与周期转账，充值重开时只在官方 App 内获取新地址，保留 TxID 且不要重复发送中断期间已发出的转账，永不接受「替换钱包」要求——YouHodler 明说它绝不会这样要求。如果你的卡充值会自动打到保存地址，这类故障正是必须关掉该自动化的时刻。",
+          ],
+        },
+      },
+      {
+        heading: {
+          en: "Bybit Card and Thredd: balances safe, identities exposed",
+          zh: "Bybit Card 与 Thredd：余额安全，身份信息暴露",
+        },
+        paragraphs: {
+          en: [
+            "The fourth case is a processor breach, and its sourcing needs care. In mid-December 2026, multiple outlets reported notice emails from Bybit to current and former Bybit Card holders stating that Thredd, a third-party payment processor supporting the card programme, had a security incident exposing personal information. Depending on the recipient, the fields included name, email address, phone number and the postal address used for physical card delivery. The notices reportedly said account passwords, user IDs, trading history and balance information were never shared with Thredd, and that assets on Bybit remain secure. As of our 26 December check, we found no public statement from Bybit or Thredd giving the number affected or when the access occurred, so scale and timing remain unconfirmed.",
+            "The risk model is different from a fund hack: accurate name-plus-address-plus-phone data makes phishing, impersonation and SIM-targeted scams far more convincing, including for former cardholders who no longer use the product. Treat unexpected calls, messages or letters referencing your card as hostile until verified inside the official app; never disclose passwords, PINs or one-time codes; enable anti-phishing codes where offered; and review card transactions for small test charges. The deeper lesson is data minimization: every physical card you order deposits your delivery address with a processor you never chose, and closing the card does not necessarily delete that record.",
+          ],
+          zh: [
+            "第四个案例是处理商泄露，来源需要谨慎。2026 年 12 月中旬，多家媒体报道 Bybit 向现任与前任 Bybit Card 持卡人发出的通知邮件，称支持该卡项目的第三方支付处理商 Thredd 发生安全事件，个人信息被暴露。视收件人不同，字段包括姓名、邮箱、电话及实体卡寄送的邮政地址。通知据称写明账户密码、用户 ID、交易记录与余额信息从未共享给 Thredd，Bybit 资产仍然安全。截至我们 12 月 26 日核查，未发现 Bybit 或 Thredd 公布受影响人数或入侵时间的公开声明，规模与时间仍属未确认。",
+            "它的风险模型与资金被盗不同：准确的姓名加地址加电话让钓鱼、冒充与针对 SIM 卡的诈骗可信得多，连已不再使用该产品的前持卡人也包括在内。任何提及你卡片的意外来电、短信或信件，在官方 App 内核实前都按恶意处理；永不透露密码、PIN 或一次性验证码；开启平台提供的反钓鱼码；检查卡交易有无小额试探扣款。更深的教训是数据最小化：每订一张实体卡，你的寄送地址就存进一个你从未选择过的处理商，而销卡未必删除那条记录。",
+          ],
+        },
+      },
+      {
+        heading: {
+          en: "How to judge a card in 2027: four layers before cashback",
+          zh: "2027 年如何判断一张卡：返现之前先看四层",
+        },
+        paragraphs: {
+          en: [
+            "Put the four stories together and a due-diligence order emerges. First, residence and entity: which licensed entity serves your country of residence, is that registration actually held, and what is the published wind-down if it exits — Crypto.com Hong Kong shows the answer can be a dated schedule, while other exits publish nothing. Second, issuer and infrastructure: who issues the card and accounts, and does the brand's expansion depend on a BaaS provider whose country list can change — the Ethena/Wirex deal is strong infrastructure, but until countries and fees are published it is a plan, not an offer you can price.",
+            "Third, custody and recovery: does spending draw from your own wallet at authorization, an exchange balance, or a prepaid e-money account, and what happens to each if the programme ends? Fourth, processor and data: who authorizes payments and stores your contact and delivery data, what exactly was shared with them, and how will you be notified if they are breached? Only after those four should fees and cashback enter — and then with the official fee page, its verification date, and the caps and token lock-ups attached, because a headline rate without a schedule is advertising. Keep working balances small, maintain a second card on different infrastructure, export statements, and switch off saved-address auto top-ups during any incident.",
+          ],
+          zh: [
+            "把四个故事放在一起，尽调顺序就出来了。第一，居住地与实体：哪个持牌实体服务你的居住国、该注册是否真实持有、若退出官方公布的善后是什么——Crypto.com 香港给的是带日期的时间表，其他退出则什么都不公布。第二，发卡方与基础设施：谁发卡与开户，品牌的扩张是否依赖一家国家名单可变的 BaaS 商——Ethena/Wirex 是强基础设施，但在国家与费率公布前，它是计划，不是你能定价的报价。",
+            "第三，托管与回收：消费是在授权时从你自己的钱包扣、从交易所余额扣，还是从预付电子货币账户扣，项目终止时各自如何处理？第四，处理商与数据：谁授权支付并保存你的联系与寄卡数据、到底共享了什么、他们被攻破时你如何得知？这四层之后才轮到费率与返现——且要附官方费率页、核实日期、上限与代币锁定，因为没有时间表的头条费率只是广告。周转余额保持小额，备一张不同基础设施的第二张卡，导出对账单，任何事件期间关掉保存地址的自动充值。",
+          ],
+        },
+        bullets: {
+          en: [
+            "Expansion via BaaS: Ethena Pay x Wirex announced 23 Dec 2026, first geographies January 2027, broader rollout Q1 2027; countries and fees unpublished as of 26 Dec.",
+            "Residence decides: Wirex BaaS lists 72 card countries (Nov 2026 docs) including Hong Kong, Taiwan, Macao and Japan — mainland China is not listed, and the list is not Ethena Pay eligibility.",
+            "Entity exit with dates: Crypto.com Hong Kong card balance out by 31 Dec 2026 23:59 HKT, card cancelled 4 Jan 2027, app service ends 1 Feb 2027 (Malta entity).",
+            "Attack recovery: YouHodler view-only email login, about two weeks to restore deposits/withdrawals from 25 Dec; never reuse old deposit addresses.",
+            "Processor breach: Bybit Card data exposed at Thredd per reported notice emails; affected count and timing unconfirmed, phishing risk is the main exposure.",
+          ],
+          zh: [
+            "借 BaaS 扩张：Ethena Pay × Wirex 于 2026 年 12 月 23 日宣布，首批地区 2027 年 1 月、整体一季度落地；截至 12 月 26 日国家与费率未公布。",
+            "居住地决定资格：Wirex BaaS 列 72 个发卡国家（2026 年 11 月文档），含香港、台湾、澳门、日本——中国大陆不在名单，该名单也不是 Ethena Pay 的资格表。",
+            "带日期的实体退出：Crypto.com 香港卡余额 2026 年 12 月 31 日 23:59（香港时间）前处理完，卡 2027 年 1 月 4 日取消，App 服务 2 月 1 日结束（马耳他实体）。",
+            "攻击后恢复：YouHodler 邮箱登录只看余额，自 12 月 25 日起约两周恢复充提；永不复用旧充值地址。",
+            "处理商泄露：据报道的通知邮件，Bybit Card 数据在 Thredd 被暴露；受影响人数与时间未确认，主要风险是钓鱼。",
+          ],
+        },
+        callout: {
+          en: "Risk note: prepaid and e-money card balances are not bank deposits and carry platform, issuer, entity-exit and freeze risk; fees, eligibility and programme status can change at any time. Verify your own status in the official app, and never share seed phrases, passwords or one-time codes with anyone claiming to restore a card or move funds to a replacement wallet.",
+          zh: "风险提示：预付卡与电子货币余额不是银行存款，存在平台、发卡行、实体退出与冻结风险；费率、资格与项目状态随时可能变动。请在官方 App 内确认自己的状态，切勿把助记词、密码或一次性验证码给任何声称能恢复卡片或把资金转到替换钱包的人。",
+        },
+      },
+    ],
+    faqs: [
+      {
+        q: {
+          en: "Can I apply for the Ethena Pay Wirex card from Hong Kong, Taiwan or mainland China?",
+          zh: "我能从香港、台湾或中国大陆申请 Ethena Pay 的 Wirex 卡吗？",
+        },
+        a: {
+          en: "Not on published information as of 26 December 2026. Ethena and Wirex announced a UK, Europe and Asia-Pacific rollout from Q1 2027 without naming first-wave countries or fees. Wirex's BaaS card-country list includes Hong Kong and Taiwan but not mainland China, and that list describes Wirex infrastructure, not Ethena Pay eligibility. Wait for Ethena Pay's own country list and fee schedule, and do not use another person's address or identity to appear eligible.",
+          zh: "按截至 2026 年 12 月 26 日公布的信息，不能确认。Ethena 与 Wirex 宣布 2027 年一季度在英国、欧洲与亚太落地，但未点名首批国家与费率。Wirex 的 BaaS 发卡国家名单含香港与台湾、不含中国大陆，且该名单描述的是 Wirex 基础设施，不是 Ethena Pay 的资格。等 Ethena Pay 自己的国家名单与费率表，不要借他人地址或身份冒充资格。",
+        },
+      },
+      {
+        q: {
+          en: "I hold the Crypto.com Visa Prepaid Card in Hong Kong. What must I do, and by when?",
+          zh: "我持有 Crypto.com 香港 Visa Prepaid 卡。必须做什么、期限何时？",
+        },
+        a: {
+          en: "Spend or withdraw the card balance by 31 December 2026 at 23:59 HKT, cancel subscriptions and recurring billing, and withdraw crypto and cash balances by the same deadline, per Crypto.com's official notice. The card is cancelled on 4 January 2027; after the deadline remaining cash and card balances may be converted to crypto with written notice, and from 1 February 2027 withdrawals require customer support. This wind-down covers the Malta entity's app service; a separate Hong Kong VATP licence application remains pending.",
+          zh: "按 Crypto.com 官方通知，在 2026 年 12 月 31 日 23:59（香港时间）前花掉或提取卡余额、取消订阅与周期扣款，并在同一期限前提取加密与现金余额。卡于 2027 年 1 月 4 日取消；期限后剩余现金与卡余额可能在书面通知后转换为加密资产，2027 年 2 月 1 日起提现须走客服。此次关停覆盖马耳他实体的 App 服务；另一实体的香港 VATP 牌照申请仍待批。",
+        },
+      },
+      {
+        q: {
+          en: "YouHodler says funds are safe. Should I deposit or use saved addresses now?",
+          zh: "YouHodler 说资金安全。现在能充值或用保存的地址吗？",
+        },
+        a: {
+          en: "No. The 25 December 2026 update says deposits and withdrawals need about two more weeks, previously issued deposit addresses and saved QR codes must not be used, scheduled transfers should be paused, and new addresses will be issued inside the app before deposits reopen. 'Nothing has been lost' is the company's statement in that update. If you already sent funds during the interruption, keep the TxID and do not repeat the transfer.",
+          zh: "不能。2026 年 12 月 25 日更新称充提还需约两周，旧充值地址与保存的二维码不得使用，定时转账应暂停，新地址将在充值重开前于 App 内发放。「无任何损失」是公司在该更新中的说法。若中断期间已打款，保留 TxID，不要重复发送。",
+        },
+      },
+      {
+        q: {
+          en: "My Bybit Card was closed long ago. Does the Thredd breach still affect me?",
+          zh: "我的 Bybit 卡早就销了。Thredd 泄露还影响我吗？",
+        },
+        a: {
+          en: "Possibly. Reported notice emails went to current and former cardholders, and exposed fields could include name, email, phone and card delivery address. The notices reportedly said passwords, user IDs, trading history and balances were never shared with Thredd. The practical risk is targeted phishing and impersonation using accurate personal data, so verify any card-related contact inside the official app and never share codes or PINs. Affected count and breach timing were unconfirmed as of 26 December 2026.",
+          zh: "有可能。据报道通知邮件发给了现任与前任持卡人，暴露字段可能包括姓名、邮箱、电话与寄卡地址。通知据称写明密码、用户 ID、交易记录与余额从未共享给 Thredd。实际风险是利用准确个人信息的定向钓鱼与冒充，任何与卡相关的联系都在官方 App 内核实，永不分享验证码或 PIN。截至 2026 年 12 月 26 日，受影响人数与泄露时间未确认。",
+        },
+      },
+    ],
+  },
 ];
 
 export function getGuideBySlug(slug: string): GuideArticle | undefined {
