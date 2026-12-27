@@ -1274,6 +1274,162 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
       },
     ],
   },
+  {
+    slug: "crypto-card-cashback-gates-december-2026-solid-bleap-solflare-bitwala",
+    category: "fee-audit",
+    publishedAt: "2026-12-27",
+    updatedAt: "2026-12-27",
+    readMinutes: 9,
+    title: {
+      en: "The Headline Cashback Rate Is Not the Cashback: Solid Halves Its 3% Band, Bleap Gates Withdrawals Behind EUR200 of Spend, Solflare Fees Beat Its Rewards, and Bitwala Hits a Dec 31 Deadline",
+      zh: "头条返现率不等于到手返现：Solid 把 3% 档砍半、Bleap 提现要先花满 €200、Solflare 费用高于返现，Bitwala 12 月 31 日截止",
+    },
+    description: {
+      en: "Checked on 27 December 2026: Solid cut its free Core 3% cashback band from the first $500 to $250 a month and raised USD-conversion FX to 2% from 22 Dec, with per-purchase and paid-tier caps tightening on 26 Dec and 21 Jan; Bleap now requires EUR200 of everyday spend in the last 30 days to withdraw cashback, which can expire; Solflare's new cashback pays up to 1.5% against a 2% fee on non-USD payments, capped at $50 a month; and Bitwala users face a 31 Dec DAC8 withdrawal deadline before the 1 Feb 2027 closure.",
+      zh: "2026 年 12 月 27 日核查：Solid 自 12 月 22 日起把免费 Core 的 3% 返现档从每月首 $500 砍到 $250、美元换汇费升至 2%，单笔与付费档上限又在 12 月 26 日和 1 月 21 日收紧；Bleap 提现返现如今要求近 30 天日常消费满 €200，未提现返现会过期；Solflare 新返现非美元最高 1.5%，对应费用却是 2%，月上限 $50；Bitwala 用户则面对 12 月 31 日 DAC8 提现截止与 2027 年 2 月 1 日关停。",
+    },
+    tldr: {
+      en: "December's cashback changes kept the advertised percentages and shrank everything around them. Solid still says 3%, but only on the first $250 a month at Core, with 2% FX on converted spend. Bleap still pays 1% everyday and 20% on AI and streaming, but you cannot withdraw any of it without EUR200 of everyday spend in a rolling 30 days, and unwithdrawn cashback expires. Solflare launched cashback that is smaller than its own payment fee on every transaction type. The audit rule for 2027: multiply the rate by the band, subtract the fee on the same purchase, then check the withdrawal gate and expiry. Separately, Bitwala's shutdown reaches its first hard deadline on 31 December.",
+      zh: "12 月的返现调整保留了广告里的百分比，收缩的是它周围的一切。Solid 仍写 3%，但 Core 只覆盖每月首 $250，换汇消费还要付 2%。Bleap 日常仍返 1%、AI 与流媒体仍返 20%，但近 30 天日常消费不满 €200 就一分都提不出，未提现返现还会过期。Solflare 上线的返现，在每种交易类型下都小于它自己的支付费用。2027 年的审计规则是：费率乘以覆盖额度，减去同一笔消费的费用，再查提现门槛与过期规则。另外，Bitwala 关停的第一个硬截止是 12 月 31 日。",
+    },
+    relatedCards: [
+      "bleap-card",
+      "solid-prime",
+      "wirex-one",
+    ],
+    sections: [
+      {
+        heading: {
+          en: "Four ways to cut cashback without cutting the rate",
+          zh: "不降费率也能砍返现的四种方式",
+        },
+        paragraphs: {
+          en: [
+            "A cashback percentage is only one of five numbers that decide what you keep: the rate, the monthly spend band it applies to, the fee charged on the same purchase, the conditions for withdrawing the reward, and the date it expires. In December 2026, four programmes moved four different numbers while leaving the headline rate untouched or newly launched. Solid shrank the band and raised the fee. Bleap added a withdrawal gate and an expiry clock. Solflare introduced a reward that starts below its own fee. Bitwala, closing entirely, is the reminder that every balance and reward ultimately depends on the programme existing. All figures below were checked on 27 December 2026; Solid's changes are reported consistently by several trackers citing its official fees overview updated 22 December, which we could not open directly, and are labelled as such.",
+          ],
+          zh: [
+            "返现百分比只是决定到手金额的五个数字之一：费率、它覆盖的月消费额度、同一笔消费收取的费用、提取奖励的条件、以及过期日期。2026 年 12 月，四个项目分别动了四个不同的数字，头条费率却原样保留或刚刚上线。Solid 缩小额度并提高费用。Bleap 加了提现门槛和过期时钟。Solflare 推出的奖励一开始就低于自己的费用。彻底关停的 Bitwala 则提醒我们：所有余额与奖励最终都取决于项目还存在。以下数字均于 2026 年 12 月 27 日核查；Solid 的调整由多家追踪站一致转述其 12 月 22 日更新的官方费率概览，我们未能直接打开该页，文中会明确标注。",
+          ],
+        },
+      },
+      {
+        heading: {
+          en: "Solid: 3% now covers $250, converted spend pays 2% FX",
+          zh: "Solid：3% 只覆盖 $250，换汇消费付 2%",
+        },
+        paragraphs: {
+          en: [
+            "From 22 December 2026, Solid's free Core tier earns 3% on the first $250 of eligible monthly spend, down from $500, and 1% on everything above with no monthly cap. The arithmetic is unglamorous: $500 of monthly spend now earns $10 instead of $15, and $1,000 earns $15 instead of $20, before payout-asset discounts — cashback pays 100% in FUSE by default, or 90% of value in USD, EUR or Bitcoin. On the same day, the Core fee for purchases converted from a USD balance on Wirex-issued cards rose from 1.5% to 2%, built into the exchange rate; Prime stays at 0.75% and Ultra at zero, and spending a currency you already hold, such as euros from a euro balance, avoids the fee. Inside the band, converted Core spend nets roughly 1% before any card-network rate difference; past $250, 1% cashback against a 2% fee is a net loss on every converted purchase.",
+            "Two more tightenings are already dated. From 26 December, regular cashback is calculated on only the first $500 of each purchase (€500 on euro cards), with members who paid or locked FUSE before that date exempt until renewal. From 21 January 2027, Prime's 4% band falls from $2,000 to $1,250 a month and Ultra's 5% band from $4,000 to $3,000, and Prime's in-app swap fee rises from 0.25% to 0.5%. Trackers also note Solid's own card page still showed the old $500 band and 1.5% FX after the change, which is exactly why the dated fees overview, not the marketing page, is the document to check. Solid lists about 69 supported countries with US sign-ups paused, per its help centre as reported in November; we did not re-verify the full country list on 27 December, so mainland-China eligibility is unconfirmed — do not assume it, and do not use another person's identity or address to appear eligible.",
+          ],
+          zh: [
+            "自 2026 年 12 月 22 日起，Solid 免费 Core 档对每月首 $250 合资格消费返 3%，此前是 $500，超出部分返 1% 且无月上限。算术并不好看：月消费 $500 现在返 $10 而非 $15，$1,000 返 $15 而非 $20，这还没算支付资产折扣——返现默认 100% 以 FUSE 支付，选 USD、EUR 或比特币只得 90% 价值。同一天，Wirex 发行卡上从美元余额换汇消费的 Core 费用从 1.5% 升至 2%，内含在汇率中；Prime 保持 0.75%、Ultra 为零，花自己已持有的币种（如用欧元余额付欧元）可免此费。在额度内，换汇消费净得约 1%（未计卡组织汇率差）；超过 $250 后，1% 返现对 2% 费用，每笔换汇消费都是净亏。",
+            "还有两次收紧已经定日期。自 12 月 26 日起，常规返现只按每笔消费的首 $500 计算（欧元卡 €500），此前已付费或锁 FUSE 的会员在续期前豁免。自 2027 年 1 月 21 日起，Prime 的 4% 额度从每月 $2,000 降至 $1,250，Ultra 的 5% 额度从 $4,000 降至 $3,000，Prime 的 App 内兑换费从 0.25% 升至 0.5%。追踪站还指出，调整后 Solid 自己的卡页面仍显示旧的 $500 额度与 1.5% 换汇费——这正是要查带日期的费率概览、而非营销页的原因。据 11 月转述的其帮助中心，Solid 支持约 69 个国家、美国新注册暂停；我们 12 月 27 日未复核完整国家名单，中国大陆资格属未确认——不要假设可用，更不要借他人身份或地址冒充资格。",
+          ],
+        },
+      },
+      {
+        heading: {
+          en: "Bleap: the cashback is real, withdrawing it is conditional",
+          zh: "Bleap：返现是真的，提现是有条件的",
+        },
+        paragraphs: {
+          en: [
+            "Bleap's official help centre, updated 17 December 2026, states the new rule plainly: to withdraw cashback you need at least €200 of everyday card spending in the last 30 days, on a rolling window. The rule applied to new joiners from 10 November and to existing users from 10 December, including cashback earned before that date. Only purchases earning the standard 1% everyday rate count toward the €200 — rides, food delivery, subscriptions with their own rates, ATM withdrawals, transfers, refunds and pending payments do not, per Bleap's card page. You can withdraw at most five times in any 30 days, with no minimum amount once the gate is met.",
+            "The rates themselves are unchanged and, on paper, generous: 1% everyday on up to €600 per transaction and €3,000 a month, 3% on rides and food delivery with small per-service caps, and 20% on streaming, AI and gaming subscriptions with monthly caps in the €5–€35 range per service, paid in USDC. The catch is the clock. If you fall below €200, a 7-day grace period keeps withdrawals open, then a 30-day countdown blocks them, and when the countdown ends unwithdrawn cashback is removed and cannot be restored; refunds that drop you below €200 start the grace period too. A user who mainly buys AI subscriptions — the 20% category — but spends little on everyday merchants can now earn cashback they cannot withdraw and eventually lose. Bleap is an EEA and Swiss-resident product; it is not a mainland-China opening route.",
+          ],
+          zh: [
+            "Bleap 官方帮助中心（2026 年 12 月 17 日更新）把新规说得很直白：提现返现需要在近 30 天有至少 €200 日常卡消费，按滚动窗口计算。该规则对 11 月 10 日起的新用户、12 月 10 日起的老用户生效，且包括此前已赚的返现。据 Bleap 卡页面，只有赚标准 1% 日常费率的消费计入这 €200——出行、外卖、自有费率的订阅、ATM 取现、转账、退款与待处理付款都不算。任意 30 天最多提现 5 次，达标后无最低金额。",
+            "费率本身未变，纸面上也大方：日常 1%，单笔上限 €600、每月 €3,000；出行与外卖 3%，各服务有小额上限；流媒体、AI 与游戏订阅 20%，每服务月上限在 €5–€35 区间，以 USDC 支付。问题在时钟。跌破 €200 后，先有 7 天宽限期仍可提现，接着 30 天倒计时封锁提现，倒计时结束时未提现返现被删除且不可恢复；退款导致跌破 €200 也会启动宽限期。一个主要买 AI 订阅（20% 类目）、日常商户消费很少的用户，现在可能赚到提不出、最终被清掉的返现。Bleap 是面向欧洲经济区与瑞士居民的产品，不是中国大陆的开卡通道。",
+          ],
+        },
+      },
+      {
+        heading: {
+          en: "Solflare: cashback below the fee, by the issuer's own example",
+          zh: "Solflare：返现低于费用，官方例子自己算给你看",
+        },
+        paragraphs: {
+          en: [
+            "Solflare's official blog, published 7 December and updated 16 December 2026, launched cashback on its relaunched virtual Visa, issued through Rain and spending USDC directly from the user's Solana wallet with no top-up. The rates are up to 1.5% on non-USD payments and up to 1% on USD payments, capped at $50 per month in total, paid in USDC, with December eligibility limited to residents of 14 listed countries including Germany, France, Spain, Japan, Singapore and the UK. Rates and the cap are reviewed monthly, and accumulated cashback can be claimed from $3, per the official help centre.",
+            "What makes Solflare the cleanest fee-audit case of the month is that the same official page publishes the fee next to the reward: non-USD payments carry a 2% fee (1% Visa cross-border plus 1% Solflare) and USD payments a 1% Visa cross-border fee. Solflare's own example: on a $100 payment in another currency the fee is $2 and cashback is up to $1.50; on $100 in USD the fee is $1 and cashback up to $1. In other words the best case is breaking even on USD spend and losing 0.5% on everything else, before any exchange-rate difference — the cashback is a partial fee rebate, not income. The card's real selling point remains self-custody, not rewards. Card availability is EEA and UK residents per the official FAQ, cashback countries are narrower still, and mainland China is on neither list.",
+          ],
+          zh: [
+            "Solflare 官方博客（2026 年 12 月 7 日发布、12 月 16 日更新）为其重启的虚拟 Visa 上线了返现：该卡通过 Rain 发行，直接花用户 Solana 钱包里的 USDC，无需充值。费率是非美元付款最高 1.5%、美元付款最高 1%，合计月上限 $50，以 USDC 支付，12 月资格限于名单内 14 国居民，包括德国、法国、西班牙、日本、新加坡与英国。据官方帮助中心，费率与上限每月复审，累计返现满 $3 可领取。",
+            "Solflare 成为本月最干净的费用审计案例，是因为同一官方页面把费用写在奖励旁边：非美元付款费用 2%（Visa 跨境费 1% 加 Solflare 1%），美元付款费用 1%（Visa 跨境费）。官方自己的例子：$100 的其他币种付款，费用 $2、返现最高 $1.50；$100 美元付款，费用 $1、返现最高 $1。换言之，最好情况是美元消费打平、其他消费亏 0.5%，还没算汇率差——这份返现是费用的部分返还，不是收入。这张卡真正的卖点仍是自托管，不是奖励。据官方 FAQ，卡面向欧洲经济区与英国居民，返现国家更窄，中国大陆两个名单都不在。",
+          ],
+        },
+      },
+      {
+        heading: {
+          en: "Bitwala: a Dec 31 deadline inside a Feb 1 closure",
+          zh: "Bitwala：2 月 1 日关停里藏着 12 月 31 日截止",
+        },
+        paragraphs: {
+          en: [
+            "Bitwala's official closing notice, re-read on 27 December 2026, is a model of dated wind-down disclosure. The app may stop working after 24 December, with Lightspark's backup app as the route to the account. 31 December 2026 is the last day to withdraw a Lightspark balance without completing DAC8 reporting. The Lightspark account and the Wallester-issued card can be used through 31 January 2027 and close on 1 February 2027, when the user agreement also ends. New accounts and cards are already impossible, and official Bitwala support ended on 30 November, leaving Lightspark for the account and Wallester for the card. Crypto Vaults remain under the user's own keys, recoverable through BitGo's tool for Bitcoin or by importing the seed phrase for Ethereum.",
+            "The transferable lesson is to read shutdowns as a stack of deadlines, not one date: an app-reliability date, a tax-reporting date, a last-use date and a legal-termination date, each with a different consequence and a different counterparty. The same stacking applies to cashback: earn date, withdrawal gate, grace period, expiry. Before the year ends, run one audit across every card you hold — rate times band, minus same-purchase fees, minus payout-asset discounts, checked against withdrawal gates and expiry clocks, with balances on closing programmes moved first. Keep working balances small, keep a second card on different infrastructure, and verify every figure on the issuer's dated fee page rather than a comparison site, including this one.",
+          ],
+          zh: [
+            "Bitwala 官方关停通知（2026 年 12 月 27 日复读）是带日期善后披露的范本。App 在 12 月 24 日后可能停用，Lightspark 备用 App 是进入账户的通道。2026 年 12 月 31 日是不完成 DAC8 申报提取 Lightspark 余额的最后一天。Lightspark 账户与 Wallester 发行的卡可用至 2027 年 1 月 31 日，2 月 1 日关闭，用户协议同时终止。新账户与新卡已经停开，Bitwala 官方客服已于 11 月 30 日结束，账户找 Lightspark、卡找 Wallester。Crypto Vaults 仍在用户自己的密钥下，比特币可用 BitGo 工具恢复、以太坊可导入助记词。",
+            "可迁移的教训是：把关停读成一叠截止日，而非一个日期——App 可靠性日期、税务申报日期、最后可用日期、法律终止日期，各自后果不同、对手方也不同。返现同理：赚取日、提现门槛、宽限期、过期日。年末前对你持有的每张卡做一次审计——费率乘额度，减同一笔费用，减支付资产折扣，再核对提现门槛与过期时钟，关停项目上的余额先移走。周转余额保持小额，备一张不同基础设施的第二张卡，每个数字都去发卡方带日期的费率页核对，而不是比价站，包括本站。",
+          ],
+        },
+        bullets: {
+          en: [
+            "Solid Core from 22 Dec 2026: 3% on first $250/month (was $500), then 1%; USD-conversion FX 2% (was 1.5%) on Wirex cards; per-purchase cashback capped at first $500 from 26 Dec; Prime/Ultra bands shrink 21 Jan 2027.",
+            "Bleap: withdraw cashback only with EUR200+ everyday spend in rolling 30 days (existing users from 10 Dec, including old balance); 7-day grace, 30-day countdown, then unwithdrawn cashback expires; everyday 1%, AI/streaming 20% with small caps, paid in USDC.",
+            "Solflare: cashback up to 1.5% non-USD / 1% USD, $50/month cap, 14 eligible countries in December; fees 2% / 1% respectively — net negative or break-even before FX differences.",
+            "Bitwala: app unreliable after 24 Dec 2026, withdraw without DAC8 by 31 Dec, account and Wallester card usable through 31 Jan 2027, closed 1 Feb 2027; support already ended 30 Nov.",
+            "Audit formula: rate x band - same-purchase fee - payout discount, then check withdrawal gate, expiry and programme status, on the issuer's dated fee page.",
+          ],
+          zh: [
+            "Solid Core 自 2026 年 12 月 22 日：每月首 $250 返 3%（原 $500），其后 1%；Wirex 卡美元换汇费 2%（原 1.5%）；12 月 26 日起单笔返现只计首 $500；Prime/Ultra 额度 2027 年 1 月 21 日收缩。",
+            "Bleap：滚动 30 天日常消费满 €200 才能提现返现（老用户 12 月 10 日起，含旧余额）；7 天宽限、30 天倒计时，其后未提现返现过期；日常 1%、AI/流媒体 20% 小额上限，USDC 支付。",
+            "Solflare：非美元返现最高 1.5%、美元最高 1%，月上限 $50，12 月 14 个资格国家；费用分别为 2%/1%——未计汇率差已是净亏或打平。",
+            "Bitwala：App 2026 年 12 月 24 日后不可靠，12 月 31 日前可免 DAC8 提现，账户与 Wallester 卡可用至 2027 年 1 月 31 日，2 月 1 日关闭；客服已于 11 月 30 日结束。",
+            "审计公式：费率 × 额度 − 同一笔费用 − 支付折扣，再查提现门槛、过期与项目状态，且以发卡方带日期的费率页为准。",
+          ],
+        },
+        callout: {
+          en: "Risk note: prepaid and e-money card balances and unwithdrawn cashback are not bank deposits; they carry platform, issuer, programme-shutdown and freeze risk, and fees, bands, gates and eligibility can change at any time. Cashback paid in a token or stablecoin is not guaranteed income. Verify your own status and figures in the official app and dated fee pages before spending to chase a reward.",
+          zh: "风险提示：预付卡与电子货币余额、未提现返现都不是银行存款，存在平台、发卡行、项目关停与冻结风险；费率、额度、门槛与资格随时可能变动。以代币或稳定币支付的返现不是保证收入。为追奖励而消费前，先在官方 App 与带日期的费率页核对自己的状态与数字。",
+        },
+      },
+    ],
+    faqs: [
+      {
+        q: {
+          en: "Solid still advertises 3% cashback. What do I actually earn on $1,000 a month?",
+          zh: "Solid 还宣传 3% 返现。我月花 $1,000 实际得多少？",
+        },
+        a: {
+          en: "On the Core terms reported from Solid's 22 December 2026 fees overview, $1,000 of eligible spend earns 3% on the first $250 and 1% on the remaining $750, which is $15 in total, down from $20 under the old $500 band. Paid in FUSE that is the full $15 of value at the time of calculation; choosing USD, EUR or Bitcoin pays 90%, or $13.50. If the spend was converted from a USD balance on a Wirex-issued card, the 2% conversion fee is $20, more than the cashback. Spending a currency you already hold avoids that fee.",
+          zh: "按多家追踪站转述的 Solid 2026 年 12 月 22 日费率概览，Core 档 $1,000 合资格消费在首 $250 返 3%、其余 $750 返 1%，合计 $15，低于旧 $500 额度下的 $20。以 FUSE 支付是计算时 $15 全额价值；选 USD、EUR 或比特币只得 90%，即 $13.50。若这笔消费在 Wirex 发行卡上从美元余额换汇，2% 费用是 $20，比返现还多。花自己已持有的币种可免此费。",
+        },
+      },
+      {
+        q: {
+          en: "I earn Bleap's 20% AI cashback but spend little on everyday merchants. What happens?",
+          zh: "我赚 Bleap 的 20% AI 返现，但日常消费很少。会怎样？",
+        },
+        a: {
+          en: "Under Bleap's official help centre updated 17 December 2026, AI subscription spend does not count toward the EUR200 everyday-spend requirement, because only purchases earning the standard 1% rate qualify. Without EUR200 of everyday spend in the last 30 days you cannot withdraw any cashback, including the AI portion. After a 7-day grace period and a 30-day countdown, unwithdrawn cashback expires and cannot be restored. Either route at least EUR200 of genuine everyday spend through the card each rolling 30 days, or treat the 20% headline as unreachable.",
+          zh: "按 Bleap 2026 年 12 月 17 日更新的官方帮助中心，AI 订阅消费不计入 €200 日常消费要求，因为只有赚标准 1% 费率的消费才算。近 30 天日常消费不满 €200，就提不出任何返现，包括 AI 部分。经 7 天宽限与 30 天倒计时后，未提现返现过期且不可恢复。要么每滚动 30 天把至少 €200 真实日常消费走这张卡，要么把 20% 头条视为够不着。",
+        },
+      },
+      {
+        q: {
+          en: "Can mainland China residents open any of these four cards?",
+          zh: "中国大陆居民能开这四张卡中的任何一张吗？",
+        },
+        a: {
+          en: "Not on published information checked on 27 December 2026. Bleap serves EEA and Swiss residents, Solflare's card is for EEA and UK residents with cashback in 14 listed countries, Bitwala is closing and takes no new accounts, and Solid's full country list was not re-verified today so mainland eligibility is unconfirmed. We do not provide methods to bypass KYC, residency or regional restrictions; if a product does not support your residence, it is not available to you.",
+          zh: "按 2026 年 12 月 27 日核查的公布信息，不能。Bleap 服务欧洲经济区与瑞士居民，Solflare 卡面向欧洲经济区与英国居民、返现限 14 国，Bitwala 正在关停且不收新账户，Solid 的完整国家名单今日未复核、大陆资格未确认。我们不提供绕过 KYC、居住地或地区限制的方法；产品不支持你的居住地，就是对你不可用。",
+        },
+      },
+    ],
+  },
 ];
 
 export function getGuideBySlug(slug: string): GuideArticle | undefined {
