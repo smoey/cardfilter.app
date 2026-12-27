@@ -1,4 +1,7 @@
+import { comparePath } from "@/lib/compare-path";
 import { NextRequest, NextResponse } from "next/server";
+
+const cardSlugs = new Set(process.env.CARD_SLUGS?.split(","));
 
 /**
  * English is the default locale and lives at the root (no /en prefix).
@@ -21,6 +24,21 @@ export function middleware(req: NextRequest) {
       `${target}${req.nextUrl.search}`,
       origin
     ), 301);
+  }
+
+  // Keep old links working before the static pair route rejects unknown paths.
+  const match = pathname.match(/^\/(zh\/)?compare\/([^/]+)$/);
+  if (match) {
+    const slugs = match[2].split("-vs-");
+    if (slugs.length !== 2 || slugs[0] === slugs[1] || !slugs.every(s => cardSlugs.has(s))) {
+      // Avoid Next 15 logging a NoFallbackError for every bogus crawler URL.
+      return new NextResponse("Not Found", { status: 404 });
+    }
+    const path = comparePath(slugs);
+    if (path.startsWith("/compare?")) {
+      const target = new URL((match[1] ? "/zh" : "") + path, process.env.NEXT_PUBLIC_SITE_URL || req.url);
+      return NextResponse.redirect(target, 307);
+    }
   }
 
   if (pathname === "/zh" || pathname.startsWith("/zh/")) {

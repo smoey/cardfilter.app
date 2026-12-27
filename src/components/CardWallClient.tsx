@@ -18,6 +18,7 @@ import {
 import type { CustodyType, Locale, ScenarioSlug } from "@/types/card";
 import { SCENARIOS } from "@/data/cards";
 import { UI_COPY, localePath } from "@/lib/i18n";
+import { comparePath } from "@/lib/compare-path";
 import {
   buildSubmitCardUrl,
   isFieldUnverified,
@@ -212,13 +213,7 @@ export function CardWallClient({
   };
 
   const handleGoCompare = () => {
-    if (selectedSlugs.length === 2) {
-      router.push(
-        `${localePath(locale, `/compare/${selectedSlugs[0]}-vs-${selectedSlugs[1]}`)}`
-      );
-      return;
-    }
-    router.push(`${localePath(locale, `/compare?cards=${selectedSlugs.join(",")}`)}`);
+    router.push(localePath(locale, comparePath(selectedSlugs)));
   };
 
   const hasActiveFilter =

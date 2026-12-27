@@ -1,10 +1,11 @@
+import { Suspense } from "react";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { ArrowRight } from "lucide-react";
-import { CRYPTO_CARDS, POPULAR_COMPARE_PAIRS, getCardBySlug } from "@/data/cards";
+import { POPULAR_COMPARE_PAIRS, getCardBySlug } from "@/data/cards";
 import { isValidLocale, UI_COPY, localePath } from "@/lib/i18n";
-import { CompareClient } from "@/components/CompareClient";
+import { CompareFromQuery } from "@/components/CompareClient";
 
 export async function generateMetadata({
   params,
@@ -29,21 +30,11 @@ export async function generateMetadata({
 
 export default async function ComparePage({
   params,
-  searchParams,
 }: {
   params: Promise<{ locale: string }>;
-  searchParams: Promise<{ cards?: string }>;
 }) {
   const { locale } = await params;
   if (!isValidLocale(locale)) notFound();
-
-  const sp = await searchParams;
-  const initialSlugs = sp.cards
-    ? sp.cards
-        .split(",")
-        .map((s) => s.trim())
-        .filter(Boolean)
-    : ["etherfi-cash", "redotpay", "kast-card"];
 
   const t = UI_COPY[locale].comparePage;
 
@@ -62,11 +53,9 @@ export default async function ComparePage({
         </p>
       </section>
 
-      <CompareClient
-        allCards={CRYPTO_CARDS}
-        initialSlugs={initialSlugs}
-        locale={locale}
-      />
+      <Suspense fallback={<div className="min-h-96 animate-pulse rounded-2xl bg-zinc-500/10" aria-busy="true" />}>
+        <CompareFromQuery locale={locale} />
+      </Suspense>
 
       <section className="space-y-3">
         <h2 className="text-base sm:text-lg font-bold tracking-tight text-zinc-950 dark:text-zinc-50">

@@ -1,6 +1,8 @@
 "use client";
 
 import { useState, type CSSProperties, type ReactNode } from "react";
+import { useSearchParams } from "next/navigation";
+import { CRYPTO_CARDS as allCards } from "@/data/cards";
 import Link from "next/link";
 import {
   ArrowUpRight,
@@ -19,7 +21,6 @@ import { CnEligibilityBadge, MerchantStatusBadge } from "./StatusPill";
 import styles from "./CompareClient.module.css";
 
 interface CompareClientProps {
-  allCards: CryptoCard[];
   initialSlugs: string[];
   locale: Locale;
 }
@@ -178,8 +179,14 @@ function comparisonGroups(locale: Locale): { title: string; rows: Metric[] }[] {
   ];
 }
 
+// Keep the catalog in a reusable JS chunk and the query out of the page cache key.
+export function CompareFromQuery({ locale }: { locale: Locale }) {
+  const query = useSearchParams().get("cards") ?? "";
+  const slugs = query.split(",").map(s => s.trim()).filter(Boolean);
+  return <CompareClient key={query} initialSlugs={slugs} locale={locale} />;
+}
+
 export function CompareClient({
-  allCards,
   initialSlugs,
   locale,
 }: CompareClientProps) {

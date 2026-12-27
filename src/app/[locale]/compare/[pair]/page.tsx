@@ -3,12 +3,14 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { ArrowLeft } from "lucide-react";
 import {
-  CRYPTO_CARDS,
   POPULAR_COMPARE_PAIRS,
   getCardBySlug,
 } from "@/data/cards";
 import { isValidLocale, localePath } from "@/lib/i18n";
 import { CompareClient } from "@/components/CompareClient";
+
+// Never persist crawler-selected combinations in the full route cache.
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   const params: { locale: string; pair: string }[] = [];
@@ -109,7 +111,6 @@ export default async function ComparePairPage({
       </section>
 
       <CompareClient
-        allCards={CRYPTO_CARDS}
         initialSlugs={[cardA.slug, cardB.slug]}
         locale={locale}
       />

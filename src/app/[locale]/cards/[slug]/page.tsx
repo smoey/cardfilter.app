@@ -20,6 +20,7 @@ import {
   isFieldUnverified,
 } from "@/lib/card-catalog";
 import { isValidLocale, UI_COPY, localePath } from "@/lib/i18n";
+import { comparePath } from "@/lib/compare-path";
 import {
   buildBreadcrumbSchema,
   buildCardSchemas,
@@ -495,7 +496,7 @@ export default async function CardDetailPage({
           {peers.map((peer) => (
             <Link
               key={peer.slug}
-              href={`${localePath(locale, `/compare/${card.slug}-vs-${peer.slug}`)}`}
+              href={localePath(locale, comparePath([card.slug, peer.slug]))}
               className="flex min-h-[42px] items-center justify-between rounded-xl surface-card-interactive px-3.5 py-2.5 text-xs font-semibold text-zinc-800 dark:text-zinc-200 active:scale-[0.985]"
             >
               <span>

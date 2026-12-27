@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import type { CryptoCard, Locale } from "@/types/card";
 import { UI_COPY, localePath } from "@/lib/i18n";
+import { comparePath } from "@/lib/compare-path";
 import { getAffiliateLink } from "@/config/affiliates";
 import { useFavorites } from "@/hooks/useFavorites";
 import { CardVisual } from "./CardVisual";
@@ -57,11 +58,7 @@ export function FavoritesClient({ allCards, locale }: FavoritesClientProps) {
 
   const handleCompareSaved = () => {
     const slugs = savedCards.slice(0, 4).map((c) => c.slug);
-    if (slugs.length === 2) {
-      router.push(`${localePath(locale, `/compare/${slugs[0]}-vs-${slugs[1]}`)}`);
-      return;
-    }
-    router.push(`${localePath(locale, `/compare?cards=${slugs.join(",")}`)}`);
+    router.push(localePath(locale, comparePath(slugs)));
   };
 
   const handleShareList = async () => {

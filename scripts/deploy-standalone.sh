@@ -83,3 +83,14 @@ for dir in releases/*; do
   [[ $dir =~ ^releases/[0-9]+-[0-9]+$ && $dir != "releases/$id" && $dir != "$previous" ]] || continue
   rm -rf -- "$dir"
 done
+
+# Keep the rollback build, but discard its regenerable runtime responses only
+# after PM2 has switched and the new release has passed both health checks.
+if [[ -n $previous && $previous != "releases/$id" && $(readlink current) == "releases/$id" ]]; then
+  cache="$previous/.next/server/route-cache"
+  if [[ -d $cache && $(realpath "$cache") == "$(pwd -P)/$cache" ]]; then
+    du -sh -- "$cache" || true
+    rm -rf -- "$cache" || echo "::warning::Could not clear inactive cache $cache"
+  fi
+fi
+df -h .

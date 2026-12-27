@@ -49,6 +49,7 @@ jobs:
           for path in / /zh /cards/bitget-wallet-card.webp /zh/cards/etherfi-cash; do
             curl -fsS --max-time 10 "http://127.0.0.1:3100$path" -o /dev/null
           done
+          node scripts/check-compare-cache.mjs "$HOME/cardfilter-standalone/current"
       - uses: actions/upload-artifact@v4
         with:
           name: cardfilter-linux-x64
