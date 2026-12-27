@@ -1,23 +1,29 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useDeferredValue, useMemo, useState } from "react";
 import Link from "next/link";
-import { AlertCircle, ArrowUpRight, Sparkles, TrendingUp } from "lucide-react";
-import type { CryptoCard, Locale } from "@/types/card";
+import {
+  AlertCircle,
+  ArrowUpRight,
+  Lock,
+  Search,
+  Sparkles,
+  TrendingUp,
+} from "lucide-react";
+import type { CardCategory, Locale } from "@/types/card";
+import type { CalculatorCardItem } from "@/lib/card-catalog";
 import { rankCardsByNetReturn } from "@/lib/calculator";
 import { UI_COPY, localePath } from "@/lib/i18n";
 import { getAffiliateLink } from "@/config/affiliates";
-import {
-  GlassButton,
-  GlassCard,
-  GlassTabs,
-} from "@/components/liquid-glass";
-import { CalculatorCard, CardPreview } from "./CalculatorCard";
 import { RangeSlider } from "@/components/liquid-glass/controls/RangeSlider";
 import { Switch } from "@/components/liquid-glass/controls/Switch";
+import { CalculatorCard, CardPreview } from "./CalculatorCard";
+import type { CardVisualData } from "./CardVisual";
+
+const PAGE_SIZE = 30;
 
 interface CalculatorClientProps {
-  cards: CryptoCard[];
+  cards: CalculatorCardItem[];
   locale: Locale;
 }
 
@@ -60,28 +66,83 @@ const PRESETS: {
   },
 ];
 
+const CATEGORY_OPTIONS: {
+  value: CardCategory | "all";
+  label: { en: string; zh: string };
+}[] = [
+  { value: "all", label: { en: "All Cards", zh: "全部类型" } },
+  { value: "crypto", label: { en: "Crypto / U-Cards", zh: "加密卡 / U 卡" } },
+  { value: "neobank", label: { en: "Neobanks & Credit", zh: "数字银行 / 外卡" } },
+  { value: "hk-bank", label: { en: "HK Banks", zh: "港卡" } },
+  { value: "brokerage", label: { en: "Brokerage", zh: "券商卡" } },
+];
+
+function formatStake(usd: number): string {
+  if (usd >= 1_000_000) return `$${(usd / 1_000_000).toFixed(usd % 1_000_000 === 0 ? 0 : 1)}M`;
+  if (usd >= 1_000) return `$${Math.round(usd / 1_000)}K`;
+  return `$${usd}`;
+}
+
 export function CalculatorClient({ cards, locale }: CalculatorClientProps) {
   const t = UI_COPY[locale].calculator;
   const cardT = UI_COPY[locale].card;
+  const zh = locale === "zh";
 
-  const [preview, setPreview] = useState<CryptoCard | null>(null);
+  const [preview, setPreview] = useState<CardVisualData | null>(null);
   const [preset, setPreset] = useState<PresetId>("everyday");
   const [monthlyUsdSpend, setMonthlyUsdSpend] = useState(1200);
   const [monthlyNonUsdSpend, setMonthlyNonUsdSpend] = useState(500);
   const [needPhysical, setNeedPhysical] = useState(false);
+  const [months, setMonths] = useState<12 | 24>(12);
+  const [category, setCategory] = useState<CardCategory | "all">("all");
+  const [cnOnly, setCnOnly] = useState(false);
+  const [excludeHighStake, setExcludeHighStake] = useState(true);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+
+  // Defer slider & text updates so dragging remains responsive without re-ranking synchronously on every pointer tick.
+  const deferredUsd = useDeferredValue(monthlyUsdSpend);
+  const deferredNonUsd = useDeferredValue(monthlyNonUsdSpend);
+  const deferredQuery = useDeferredValue(searchQuery);
 
   const ranked = useMemo(
     () =>
-      rankCardsByNetReturn(cards, {
-        monthlyUsdSpend,
-        monthlyNonUsdSpend,
-        needPhysical,
-        months: 12,
-      }),
-    [cards, monthlyUsdSpend, monthlyNonUsdSpend, needPhysical]
+      rankCardsByNetReturn(
+        cards,
+        {
+          monthlyUsdSpend: deferredUsd,
+          monthlyNonUsdSpend: deferredNonUsd,
+          needPhysical,
+          months,
+        },
+        {
+          activeOnly: true,
+          excludeUnverifiedFees: true,
+          excludeHighStake,
+          cnOnly,
+          category,
+          query: deferredQuery,
+        }
+      ),
+    [
+      cards,
+      deferredUsd,
+      deferredNonUsd,
+      needPhysical,
+      months,
+      excludeHighStake,
+      cnOnly,
+      category,
+      deferredQuery,
+    ]
   );
 
-  const annualSpend = (monthlyUsdSpend + monthlyNonUsdSpend) * 12;
+  const visibleRows = useMemo(
+    () => ranked.slice(0, visibleCount),
+    [ranked, visibleCount]
+  );
+  const remainingCount = Math.max(0, ranked.length - visibleRows.length);
+  const totalPeriodSpend = (monthlyUsdSpend + monthlyNonUsdSpend) * months;
 
   const handlePresetChange = (id: string) => {
     const found = PRESETS.find((p) => p.id === id);
@@ -93,11 +154,16 @@ export function CalculatorClient({ cards, locale }: CalculatorClientProps) {
   };
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-6">
       {preview && (
-        <CardPreview card={preview} locale={locale} onClose={() => setPreview(null)} />
+        <CardPreview
+          card={preview}
+          locale={locale}
+          onClose={() => setPreview(null)}
+        />
       )}
-      {/* Crisp Controls Panel */}
+
+      {/* Controls Panel */}
       <div className="rounded-2xl surface-card p-4 sm:p-5 space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
@@ -120,13 +186,48 @@ export function CalculatorClient({ cards, locale }: CalculatorClientProps) {
             })}
           </div>
 
-          <div className="flex items-baseline justify-between sm:block rounded-xl bg-zinc-50 dark:bg-zinc-900 px-3.5 py-2 ring-1 ring-zinc-900/[0.06] dark:ring-white/[0.08] shrink-0">
-            <p className="text-[11px] font-medium text-zinc-500 dark:text-zinc-400">
-              {locale === "en" ? "12-Month Spend" : "预计年总消费"}
-            </p>
-            <p className="text-base font-bold text-zinc-950 dark:text-white tabular-nums">
-              ${annualSpend.toLocaleString()}
-            </p>
+          <div className="flex items-center gap-2 shrink-0">
+            <div
+              role="group"
+              aria-label={zh ? "测算周期" : "Holding horizon"}
+              className="inline-flex rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 p-0.5 text-xs font-medium"
+            >
+              {([12, 24] as const).map((m) => (
+                <button
+                  key={m}
+                  type="button"
+                  onClick={() => setMonths(m)}
+                  className={`h-7 rounded-md px-2.5 transition-colors ${
+                    months === m
+                      ? "bg-white dark:bg-zinc-800 text-zinc-950 dark:text-white shadow-xs"
+                      : "text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200"
+                  }`}
+                >
+                  {m === 12
+                    ? zh
+                      ? "1 年"
+                      : "1 Yr"
+                    : zh
+                      ? "2 年"
+                      : "2 Yrs"}
+                </button>
+              ))}
+            </div>
+
+            <div className="flex items-baseline gap-2 sm:block rounded-xl bg-zinc-50 dark:bg-zinc-900 px-3.5 py-2 ring-1 ring-zinc-900/[0.06] dark:ring-white/[0.08]">
+              <p className="text-[11px] font-medium text-zinc-500 dark:text-zinc-400">
+                {months === 12
+                  ? zh
+                    ? "12 个月总消费"
+                    : "12-Mo Spend"
+                  : zh
+                    ? "24 个月总消费"
+                    : "24-Mo Spend"}
+              </p>
+              <p className="text-base font-bold text-zinc-950 dark:text-white tabular-nums">
+                ${totalPeriodSpend.toLocaleString()}
+              </p>
+            </div>
           </div>
         </div>
 
@@ -176,274 +277,417 @@ export function CalculatorClient({ cards, locale }: CalculatorClientProps) {
           </div>
         </div>
 
-        <div className="flex flex-wrap items-center justify-between gap-4 border-t border-slate-900/10 dark:border-white/10 pt-4">
-          <Switch
-            size="md"
-            color="#6366f1"
-            checked={needPhysical}
-            onChange={(val) => {
-              setPreset("custom");
-              setNeedPhysical(val);
-            }}
-            label={t.physicalToggle}
-          />
-        </div>
-      </div>
+        {/* Eligibility & Category Filters */}
+        <div className="space-y-3 border-t border-slate-900/10 dark:border-white/10 pt-4">
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-3">
+            <Switch
+              size="sm"
+              color="#6366f1"
+              checked={needPhysical}
+              onChange={(val) => {
+                setPreset("custom");
+                setNeedPhysical(val);
+                setVisibleCount(PAGE_SIZE);
+              }}
+              label={
+                zh
+                  ? "需要实体卡（自动排除纯虚拟卡）"
+                  : "Require physical card (hides virtual-only)"
+              }
+            />
+            <Switch
+              size="sm"
+              color="#10b981"
+              checked={excludeHighStake}
+              onChange={(val) => {
+                setExcludeHighStake(val);
+                setVisibleCount(PAGE_SIZE);
+              }}
+              label={
+                zh
+                  ? "排除高额锁仓/质押卡"
+                  : "Exclude high token-lockup cards"
+              }
+            />
+            <Switch
+              size="sm"
+              color="#0ea5e9"
+              checked={cnOnly}
+              onChange={(val) => {
+                setCnOnly(val);
+                setVisibleCount(PAGE_SIZE);
+              }}
+              label={zh ? "仅看 CN / 护照友好" : "CN / Passport friendly only"}
+            />
+          </div>
 
-      {/* Mobile Card List (zero horizontal scroll on phones) */}
-      <div className="space-y-3 md:hidden">
-        {ranked.map((row, idx) => {
-          const isPositive = row.netAnnualUsd >= 0;
-          const affiliate = getAffiliateLink(row.card.slug, row.card);
-
-          return (
-            <article
-              key={row.card.slug}
-              className={`rounded-[22px] surface-card p-4 space-y-3 ${
-                idx === 0
-                  ? "ring-2 ring-emerald-500/40 dark:ring-emerald-400/40"
-                  : ""
-              }`}
-            >
-              <div className="flex items-start justify-between gap-3">
-                <div className="flex items-center gap-2.5 min-w-0">
-                  <span className="font-mono text-xs font-bold text-slate-500 dark:text-slate-400 tabular-nums">
-                    #{idx + 1}
-                  </span>
-                  <CalculatorCard card={row.card} locale={locale} onPreview={setPreview} />
-                  <div className="min-w-0">
-                    <Link
-                      href={`${localePath(locale, `/cards/${row.card.slug}`)}`}
-                      className="line-clamp-2 break-words text-sm font-bold leading-tight text-slate-950 dark:text-white"
-                    >
-                      {row.card.name}
-                    </Link>
-                    <p className="text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">
-                      {row.card.rewards.baseCashbackPct}%{" "}
-                      {locale === "en" ? "base" : "基础"} ·{" "}
-                      {row.card.fees.cryptoConversionPct}%+
-                      {row.card.fees.fxNonUsdPct}% FX
-                    </p>
-                  </div>
-                </div>
-
-                <span
-                  className={`shrink-0 inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-mono text-xs font-semibold tabular-nums ${
-                    isPositive
-                      ? "bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
-                      : "bg-rose-50 dark:bg-rose-500/15 text-rose-700 dark:text-rose-300"
-                  }`}
-                >
-                  <TrendingUp className="h-3 w-3" />
-                  {isPositive ? "+" : ""}
-                  {row.effectiveNetRatePct.toFixed(2)}%
-                </span>
-              </div>
-
-              {(idx === 0 || row.hitCashbackCap) && (
-                <div className="flex flex-wrap gap-1.5">
-                  {idx === 0 && (
-                    <span className="inline-flex items-center gap-0.5 rounded-full bg-emerald-100 dark:bg-emerald-500/20 px-2.5 py-0.5 text-[10px] font-bold text-emerald-800 dark:text-emerald-300">
-                      <Sparkles className="h-2.5 w-2.5" />
-                      {locale === "en" ? "Best Net Value" : "实算最优"}
-                    </span>
-                  )}
-                  {row.hitCashbackCap && (
-                    <span className="inline-flex items-center gap-0.5 rounded-full bg-amber-50 dark:bg-amber-500/15 px-2.5 py-0.5 text-[10px] font-medium text-amber-700 dark:text-amber-300">
-                      <AlertCircle className="h-2.5 w-2.5" />
-                      {t.capHit}
-                    </span>
-                  )}
-                </div>
-              )}
-
-              <div className="grid grid-cols-3 gap-2 rounded-[14px] bg-slate-50/90 dark:bg-white/[0.04] p-2.5 text-center ring-1 ring-slate-900/[0.05] dark:ring-white/[0.08]">
-                <div>
-                  <p className="text-[10px] text-slate-500 dark:text-slate-400">
-                    {t.totalCashback}
-                  </p>
-                  <p className="mt-0.5 font-mono text-xs font-semibold text-emerald-700 dark:text-emerald-400 tabular-nums">
-                    +${row.annualCashback.toFixed(0)}
-                  </p>
-                </div>
-                <div>
-                  <p className="text-[10px] text-slate-500 dark:text-slate-400">
-                    {t.totalFees}
-                  </p>
-                  <p className="mt-0.5 font-mono text-xs font-semibold text-rose-600 dark:text-rose-400 tabular-nums">
-                    -${row.totalFees.toFixed(0)}
-                  </p>
-                </div>
-                <div>
-                  <p className="text-[10px] text-slate-500 dark:text-slate-400">
-                    {t.netAnnual}
-                  </p>
-                  <p
-                    className={`mt-0.5 font-mono text-sm font-bold tabular-nums ${
-                      isPositive
-                        ? "text-emerald-700 dark:text-emerald-400"
-                        : "text-rose-600 dark:text-rose-400"
-                    }`}
-                  >
-                    {isPositive ? "+" : "-"}$
-                    {Math.abs(row.netAnnualUsd).toFixed(0)}
-                  </p>
-                </div>
-              </div>
-
-              <div className="flex items-center justify-between gap-2 pt-0.5">
-                <GlassButton asChild size="sm" material="clear" className="flex-1">
-                  <Link href={`${localePath(locale, `/cards/${row.card.slug}`)}`}>
-                    {cardT.details}
-                  </Link>
-                </GlassButton>
-                <GlassButton
-                  asChild
-                  size="sm"
-                  material="tinted"
-                  icon={<ArrowUpRight />}
-                  className="flex-1 bg-slate-950 text-white dark:bg-indigo-500 dark:text-white"
-                >
-                  <a
-                    href={affiliate.url}
-                    target="_blank"
-                    rel="noopener noreferrer sponsored"
-                  >
-                    {cardT.apply}
-                  </a>
-                </GlassButton>
-              </div>
-            </article>
-          );
-        })}
-      </div>
-
-      {/* Desktop Results Table (plain elevated panel with glass action buttons) */}
-      <div className="hidden md:block overflow-hidden rounded-[24px] surface-card">
-        <div className="overflow-x-auto">
-          <table className="w-full text-left border-collapse">
-            <thead>
-              <tr className="border-b border-slate-200 dark:border-white/10 bg-slate-50/80 dark:bg-white/[0.04] text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
-                <th className="py-3.5 pl-5 pr-3">{t.rank}</th>
-                <th className="py-3.5 px-3">
-                  {locale === "en" ? "Card" : "卡片"}
-                </th>
-                <th className="py-3.5 px-3 text-right">{t.totalCashback}</th>
-                <th className="py-3.5 px-3 text-right">{t.totalFees}</th>
-                <th className="py-3.5 px-3 text-right">{t.netAnnual}</th>
-                <th className="py-3.5 px-3 text-right">{t.effectiveRate}</th>
-                <th className="py-3.5 pl-3 pr-5 text-right">
-                  {locale === "en" ? "Action" : "操作"}
-                </th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-100 dark:divide-white/10 text-sm">
-              {ranked.map((row, idx) => {
-                const isPositive = row.netAnnualUsd >= 0;
-                const affiliate = getAffiliateLink(row.card.slug, row.card);
-
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+            <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+              {CATEGORY_OPTIONS.map((opt) => {
+                const active = category === opt.value;
                 return (
-                  <tr
-                    key={row.card.slug}
-                    className={`transition-colors hover:bg-slate-50/80 dark:hover:bg-white/[0.04] ${
-                      idx === 0 ? "bg-emerald-50/30 dark:bg-emerald-500/[0.06]" : ""
+                  <button
+                    key={opt.value}
+                    type="button"
+                    onClick={() => {
+                      setCategory(opt.value);
+                      setVisibleCount(PAGE_SIZE);
+                    }}
+                    className={`shrink-0 h-8 rounded-lg px-2.5 text-xs font-medium transition-colors ${
+                      active
+                        ? "bg-emerald-600 text-white"
+                        : "bg-zinc-100/80 dark:bg-zinc-800/70 text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-100"
                     }`}
                   >
-                    <td className="py-4 pl-5 pr-3 font-mono text-xs font-bold text-slate-500 dark:text-slate-400 tabular-nums">
-                      #{idx + 1}
-                    </td>
-
-                    <td className="py-4 px-3">
-                      <div className="flex items-center gap-2.5">
-                        <CalculatorCard card={row.card} locale={locale} onPreview={setPreview} />
-                        <div>
-                          <Link
-                            href={`${localePath(locale, `/cards/${row.card.slug}`)}`}
-                            className="font-bold text-slate-950 dark:text-white hover:text-indigo-600 dark:hover:text-indigo-400"
-                          >
-                            {row.card.name}
-                          </Link>
-                          <div className="flex flex-wrap items-center gap-1.5 mt-0.5">
-                            <span className="text-[11px] text-slate-500 dark:text-slate-400">
-                              {row.card.rewards.baseCashbackPct}%{" "}
-                              {locale === "en" ? "base" : "基础"} ·{" "}
-                              {row.card.fees.cryptoConversionPct}%+
-                              {row.card.fees.fxNonUsdPct}% FX
-                            </span>
-                            {row.hitCashbackCap && (
-                              <span className="inline-flex items-center gap-0.5 rounded-full bg-amber-50 dark:bg-amber-500/15 px-2 py-0.5 text-[10px] font-medium text-amber-700 dark:text-amber-300">
-                                <AlertCircle className="h-2.5 w-2.5" />
-                                {t.capHit}
-                              </span>
-                            )}
-                            {idx === 0 && (
-                              <span className="inline-flex items-center gap-0.5 rounded-full bg-emerald-100 dark:bg-emerald-500/20 px-2 py-0.5 text-[10px] font-bold text-emerald-800 dark:text-emerald-300">
-                                <Sparkles className="h-2.5 w-2.5" />
-                                {locale === "en" ? "Best Net Value" : "实算最优"}
-                              </span>
-                            )}
-                          </div>
-                        </div>
-                      </div>
-                    </td>
-
-                    <td className="py-4 px-3 text-right font-mono text-emerald-700 dark:text-emerald-400 font-medium tabular-nums">
-                      +${row.annualCashback.toFixed(0)}
-                    </td>
-
-                    <td className="py-4 px-3 text-right font-mono text-rose-600 dark:text-rose-400 tabular-nums">
-                      -${row.totalFees.toFixed(0)}
-                    </td>
-
-                    <td
-                      className={`py-4 px-3 text-right font-mono text-base font-bold tabular-nums ${
-                        isPositive
-                          ? "text-emerald-700 dark:text-emerald-400"
-                          : "text-rose-600 dark:text-rose-400"
-                      }`}
-                    >
-                      {isPositive ? "+" : "-"}$
-                      {Math.abs(row.netAnnualUsd).toFixed(0)}
-                    </td>
-
-                    <td className="py-4 px-3 text-right font-mono text-xs tabular-nums">
-                      <span
-                        className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-semibold ${
-                          isPositive
-                            ? "bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
-                            : "bg-rose-50 dark:bg-rose-500/15 text-rose-700 dark:text-rose-300"
-                        }`}
-                      >
-                        <TrendingUp className="h-3 w-3" />
-                        {isPositive ? "+" : ""}
-                        {row.effectiveNetRatePct.toFixed(2)}%
-                      </span>
-                    </td>
-
-                    <td className="py-4 pl-3 pr-5 text-right">
-                      <GlassButton
-                        asChild
-                        size="sm"
-                        material="tinted"
-                        icon={<ArrowUpRight />}
-                        className="bg-slate-950 text-white dark:bg-indigo-500 dark:text-white"
-                      >
-                        <a
-                          href={affiliate.url}
-                          target="_blank"
-                          rel="noopener noreferrer sponsored"
-                        >
-                          {cardT.apply}
-                        </a>
-                      </GlassButton>
-                    </td>
-                  </tr>
+                    {opt.label[locale]}
+                  </button>
                 );
               })}
-            </tbody>
-          </table>
+            </div>
+
+            <div className="relative w-full sm:w-64 shrink-0">
+              <Search className="pointer-events-none absolute left-2.5 top-1/2 -translate-y-1/2 h-3.5 w-3.5 text-zinc-400" />
+              <input
+                type="search"
+                value={searchQuery}
+                onChange={(e) => {
+                  setSearchQuery(e.target.value);
+                  setVisibleCount(PAGE_SIZE);
+                }}
+                placeholder={zh ? "在榜单中搜索卡名..." : "Filter ranked cards..."}
+                aria-label={zh ? "在榜单中搜索卡名" : "Filter ranked cards"}
+                className="h-8 w-full rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 pl-8 pr-3 text-xs text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:border-zinc-400 dark:focus:border-zinc-600 focus:outline-none"
+              />
+            </div>
+          </div>
+
+          <p className="text-[11px] text-zinc-500 dark:text-zinc-400 tabular-nums">
+            {zh
+              ? `已自动剔除已停发、内测候补及费率待核验卡片 · 共 ${ranked.length} 张可测算活跃卡（当前展示前 ${visibleRows.length} 张）`
+              : `Auto-excludes discontinued, waitlist & unverified-fee cards · ${ranked.length} eligible active cards (showing top ${visibleRows.length})`}
+          </p>
         </div>
       </div>
+
+      {ranked.length === 0 ? (
+        <div className="rounded-2xl surface-card p-8 text-center space-y-2">
+          <p className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+            {zh ? "没有符合当前条件的卡片" : "No cards match your current filters"}
+          </p>
+          <p className="text-xs text-zinc-500 dark:text-zinc-400">
+            {zh
+              ? "尝试放宽实体卡、CN 身份或类别限制以查看更多测算结果。"
+              : "Try relaxing the physical card, CN eligibility, or category filters."}
+          </p>
+        </div>
+      ) : (
+        <>
+          {/* Mobile Card List */}
+          <div className="space-y-3 md:hidden">
+            {visibleRows.map((row, idx) => {
+              const isPositive = row.netAnnualUsd >= 0;
+              const affiliate = getAffiliateLink(row.card.slug, row.card);
+              const applyLabel = affiliate.isSearchFallback
+                ? zh
+                  ? "搜索官网"
+                  : "Find Official"
+                : cardT.apply;
+
+              return (
+                <article
+                  key={row.card.slug}
+                  className={`rounded-2xl surface-card p-4 space-y-3 ${
+                    idx === 0
+                      ? "ring-2 ring-emerald-500/40 dark:ring-emerald-400/40"
+                      : ""
+                  }`}
+                >
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <span className="font-mono text-xs font-bold text-slate-500 dark:text-slate-400 tabular-nums">
+                        #{idx + 1}
+                      </span>
+                      <CalculatorCard
+                        card={row.card}
+                        locale={locale}
+                        onPreview={setPreview}
+                      />
+                      <div className="min-w-0">
+                        <Link
+                          href={localePath(locale, `/cards/${row.card.slug}`)}
+                          className="line-clamp-2 break-words text-sm font-bold leading-tight text-slate-950 dark:text-white"
+                        >
+                          {row.card.name}
+                        </Link>
+                        <p className="text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">
+                          {row.card.rewards.baseCashbackPct}%{" "}
+                          {zh ? "基础" : "base"} ·{" "}
+                          {row.card.fees.cryptoConversionPct}%+
+                          {row.card.fees.fxNonUsdPct}% FX
+                        </p>
+                      </div>
+                    </div>
+
+                    <span
+                      className={`shrink-0 inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-mono text-xs font-semibold tabular-nums ${
+                        isPositive
+                          ? "bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
+                          : "bg-rose-50 dark:bg-rose-500/15 text-rose-700 dark:text-rose-300"
+                      }`}
+                    >
+                      <TrendingUp className="h-3 w-3" />
+                      {isPositive ? "+" : ""}
+                      {row.effectiveNetRatePct.toFixed(2)}%
+                    </span>
+                  </div>
+
+                  {(idx === 0 || row.hitCashbackCap || row.card.minStakeUsd) && (
+                    <div className="flex flex-wrap gap-1.5">
+                      {idx === 0 && (
+                        <span className="inline-flex items-center gap-0.5 rounded-full bg-emerald-100 dark:bg-emerald-500/20 px-2.5 py-0.5 text-[10px] font-bold text-emerald-800 dark:text-emerald-300">
+                          <Sparkles className="h-2.5 w-2.5" />
+                          {zh ? "实算最优" : "Best Net Value"}
+                        </span>
+                      )}
+                      {row.hitCashbackCap && (
+                        <span className="inline-flex items-center gap-0.5 rounded-full bg-amber-50 dark:bg-amber-500/15 px-2.5 py-0.5 text-[10px] font-medium text-amber-700 dark:text-amber-300">
+                          <AlertCircle className="h-2.5 w-2.5" />
+                          {t.capHit}
+                        </span>
+                      )}
+                      {row.card.minStakeUsd && (
+                        <span className="inline-flex items-center gap-0.5 rounded-full bg-violet-50 dark:bg-violet-500/15 px-2.5 py-0.5 text-[10px] font-medium text-violet-700 dark:text-violet-300">
+                          <Lock className="h-2.5 w-2.5" />
+                          {zh
+                            ? `需质押 ${formatStake(row.card.minStakeUsd)}`
+                            : `${formatStake(row.card.minStakeUsd)} lockup`}
+                        </span>
+                      )}
+                    </div>
+                  )}
+
+                  <div className="grid grid-cols-3 gap-2 rounded-[14px] bg-slate-50/90 dark:bg-white/[0.04] p-2.5 text-center ring-1 ring-slate-900/[0.05] dark:ring-white/[0.08]">
+                    <div>
+                      <p className="text-[10px] text-slate-500 dark:text-slate-400">
+                        {t.totalCashback}
+                      </p>
+                      <p className="mt-0.5 font-mono text-xs font-semibold text-emerald-700 dark:text-emerald-400 tabular-nums">
+                        +${row.annualCashback.toFixed(0)}
+                      </p>
+                    </div>
+                    <div>
+                      <p className="text-[10px] text-slate-500 dark:text-slate-400">
+                        {t.totalFees}
+                      </p>
+                      <p className="mt-0.5 font-mono text-xs font-semibold text-rose-600 dark:text-rose-400 tabular-nums">
+                        -${row.totalFees.toFixed(0)}
+                      </p>
+                    </div>
+                    <div>
+                      <p className="text-[10px] text-slate-500 dark:text-slate-400">
+                        {months === 12
+                          ? t.netAnnual
+                          : zh
+                            ? "24 个月净收益"
+                            : "24-Mo Net Return"}
+                      </p>
+                      <p
+                        className={`mt-0.5 font-mono text-sm font-bold tabular-nums ${
+                          isPositive
+                            ? "text-emerald-700 dark:text-emerald-400"
+                            : "text-rose-600 dark:text-rose-400"
+                        }`}
+                      >
+                        {isPositive ? "+" : "-"}$
+                        {Math.abs(row.netAnnualUsd).toFixed(0)}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex items-center justify-between gap-2 pt-0.5">
+                    <Link
+                      href={localePath(locale, `/cards/${row.card.slug}`)}
+                      className="inline-flex h-9 flex-1 items-center justify-center rounded-xl border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-900 px-3 text-xs font-semibold text-zinc-800 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
+                    >
+                      {cardT.details}
+                    </Link>
+                    <a
+                      href={affiliate.url}
+                      target="_blank"
+                      rel="noopener noreferrer sponsored"
+                      className="inline-flex h-9 flex-1 items-center justify-center gap-1 rounded-xl bg-zinc-950 dark:bg-zinc-100 px-3 text-xs font-semibold text-white dark:text-zinc-950 hover:bg-zinc-800 dark:hover:bg-zinc-200 transition-colors"
+                    >
+                      <span>{applyLabel}</span>
+                      <ArrowUpRight className="h-3.5 w-3.5" />
+                    </a>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+
+          {/* Desktop Results Table (lightweight DOM without per-row WebGL GlassButtons) */}
+          <div className="hidden md:block overflow-hidden rounded-2xl surface-card">
+            <div className="overflow-x-auto">
+              <table className="w-full text-left border-collapse">
+                <thead>
+                  <tr className="border-b border-slate-200 dark:border-white/10 bg-slate-50/80 dark:bg-white/[0.04] text-[11px] font-semibold uppercase tracking-wider text-slate-500 dark:text-slate-400">
+                    <th className="py-3.5 pl-5 pr-3">{t.rank}</th>
+                    <th className="py-3.5 px-3">{zh ? "卡片" : "Card"}</th>
+                    <th className="py-3.5 px-3 text-right">{t.totalCashback}</th>
+                    <th className="py-3.5 px-3 text-right">{t.totalFees}</th>
+                    <th className="py-3.5 px-3 text-right">
+                      {months === 12
+                        ? t.netAnnual
+                        : zh
+                          ? "24 个月净收益"
+                          : "24-Mo Net Return"}
+                    </th>
+                    <th className="py-3.5 px-3 text-right">{t.effectiveRate}</th>
+                    <th className="py-3.5 pl-3 pr-5 text-right">
+                      {zh ? "操作" : "Action"}
+                    </th>
+                  </tr>
+                </thead>
+                <tbody className="divide-y divide-slate-100 dark:divide-white/10 text-sm">
+                  {visibleRows.map((row, idx) => {
+                    const isPositive = row.netAnnualUsd >= 0;
+                    const affiliate = getAffiliateLink(row.card.slug, row.card);
+                    const applyLabel = affiliate.isSearchFallback
+                      ? zh
+                        ? "搜索官网"
+                        : "Find Official"
+                      : cardT.apply;
+
+                    return (
+                      <tr
+                        key={row.card.slug}
+                        className={`transition-colors hover:bg-slate-50/80 dark:hover:bg-white/[0.04] ${
+                          idx === 0
+                            ? "bg-emerald-50/30 dark:bg-emerald-500/[0.06]"
+                            : ""
+                        }`}
+                      >
+                        <td className="py-3.5 pl-5 pr-3 font-mono text-xs font-bold text-slate-500 dark:text-slate-400 tabular-nums">
+                          #{idx + 1}
+                        </td>
+
+                        <td className="py-3.5 px-3">
+                          <div className="flex items-center gap-2.5">
+                            <CalculatorCard
+                              card={row.card}
+                              locale={locale}
+                              onPreview={setPreview}
+                            />
+                            <div>
+                              <Link
+                                href={localePath(
+                                  locale,
+                                  `/cards/${row.card.slug}`
+                                )}
+                                className="font-bold text-slate-950 dark:text-white hover:text-emerald-600 dark:hover:text-emerald-400"
+                              >
+                                {row.card.name}
+                              </Link>
+                              <div className="flex flex-wrap items-center gap-1.5 mt-0.5">
+                                <span className="text-[11px] text-slate-500 dark:text-slate-400 tabular-nums">
+                                  {row.card.rewards.baseCashbackPct}%{" "}
+                                  {zh ? "基础" : "base"} ·{" "}
+                                  {row.card.fees.cryptoConversionPct}%+
+                                  {row.card.fees.fxNonUsdPct}% FX
+                                </span>
+                                {row.hitCashbackCap && (
+                                  <span className="inline-flex items-center gap-0.5 rounded-full bg-amber-50 dark:bg-amber-500/15 px-2 py-0.5 text-[10px] font-medium text-amber-700 dark:text-amber-300">
+                                    <AlertCircle className="h-2.5 w-2.5" />
+                                    {t.capHit}
+                                  </span>
+                                )}
+                                {row.card.minStakeUsd && (
+                                  <span className="inline-flex items-center gap-0.5 rounded-full bg-violet-50 dark:bg-violet-500/15 px-2 py-0.5 text-[10px] font-medium text-violet-700 dark:text-violet-300">
+                                    <Lock className="h-2.5 w-2.5" />
+                                    {zh
+                                      ? `锁仓 ${formatStake(row.card.minStakeUsd)}`
+                                      : `${formatStake(row.card.minStakeUsd)} stake`}
+                                  </span>
+                                )}
+                                {idx === 0 && (
+                                  <span className="inline-flex items-center gap-0.5 rounded-full bg-emerald-100 dark:bg-emerald-500/20 px-2 py-0.5 text-[10px] font-bold text-emerald-800 dark:text-emerald-300">
+                                    <Sparkles className="h-2.5 w-2.5" />
+                                    {zh ? "实算最优" : "Best Net Value"}
+                                  </span>
+                                )}
+                              </div>
+                            </div>
+                          </div>
+                        </td>
+
+                        <td className="py-3.5 px-3 text-right font-mono text-emerald-700 dark:text-emerald-400 font-medium tabular-nums">
+                          +${row.annualCashback.toFixed(0)}
+                        </td>
+
+                        <td className="py-3.5 px-3 text-right font-mono text-rose-600 dark:text-rose-400 tabular-nums">
+                          -${row.totalFees.toFixed(0)}
+                        </td>
+
+                        <td
+                          className={`py-3.5 px-3 text-right font-mono text-base font-bold tabular-nums ${
+                            isPositive
+                              ? "text-emerald-700 dark:text-emerald-400"
+                              : "text-rose-600 dark:text-rose-400"
+                          }`}
+                        >
+                          {isPositive ? "+" : "-"}$
+                          {Math.abs(row.netAnnualUsd).toFixed(0)}
+                        </td>
+
+                        <td className="py-3.5 px-3 text-right font-mono text-xs tabular-nums">
+                          <span
+                            className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 font-semibold ${
+                              isPositive
+                                ? "bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
+                                : "bg-rose-50 dark:bg-rose-500/15 text-rose-700 dark:text-rose-300"
+                            }`}
+                          >
+                            <TrendingUp className="h-3 w-3" />
+                            {isPositive ? "+" : ""}
+                            {row.effectiveNetRatePct.toFixed(2)}%
+                          </span>
+                        </td>
+
+                        <td className="py-3.5 pl-3 pr-5 text-right">
+                          <a
+                            href={affiliate.url}
+                            target="_blank"
+                            rel="noopener noreferrer sponsored"
+                            className="inline-flex h-8 items-center gap-1 rounded-lg bg-zinc-950 dark:bg-zinc-100 px-3 text-xs font-semibold text-white dark:text-zinc-950 hover:bg-zinc-800 dark:hover:bg-zinc-200 transition-colors"
+                          >
+                            <span>{applyLabel}</span>
+                            <ArrowUpRight className="h-3.5 w-3.5" />
+                          </a>
+                        </td>
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          {remainingCount > 0 && (
+            <div className="flex justify-center pt-1">
+              <button
+                type="button"
+                onClick={() => setVisibleCount((prev) => prev + PAGE_SIZE)}
+                className="inline-flex h-10 items-center gap-2 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-5 text-xs font-semibold text-zinc-800 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
+              >
+                {zh
+                  ? `加载更多卡片（剩余 ${remainingCount} 张）`
+                  : `Show more cards (${remainingCount} remaining)`}
+              </button>
+            </div>
+          )}
+        </>
+      )}
     </div>
   );
 }

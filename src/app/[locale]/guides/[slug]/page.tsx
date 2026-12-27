@@ -24,6 +24,8 @@ import {
 } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
 
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   const params: { locale: string; slug: string }[] = [];
   for (const locale of ["en", "zh"]) {
@@ -52,6 +54,7 @@ export async function generateMetadata({
     type: "article",
     publishedTime: article.publishedAt,
     modifiedTime: article.updatedAt,
+    ogImage: `/api/og?type=guide&slug=${encodeURIComponent(slug)}&locale=${locale}`,
   });
 }
 

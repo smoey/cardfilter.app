@@ -138,8 +138,8 @@ export const AFFILIATE_LINKS: Record<string, AffiliateConfig> = {
   "ethena-pay": {
     url: "https://pay.ethena.fi/",
     bonusLabel: {
-      en: "USDe Native Spend · Waitlist Open",
-      zh: "USDe 原生消费 · 开放候补申请",
+      en: "4% First $2.5k/mo · Earn+ Yield",
+      zh: "前 $2,500/月 4% 返现 + Earn+ 生息",
     },
   },
   "lava-card": {

@@ -1,6 +1,7 @@
 import { BrandMark } from "@/components/BrandMark";
 import { ImageResponse } from "next/og";
 import { SITE_CONFIG } from "@/config/site";
+import { CRYPTO_CARDS } from "@/data/cards";
 
 export const size = {
   width: 1200,
@@ -9,6 +10,8 @@ export const size = {
 export const contentType = "image/png";
 
 export default function OpenGraphImage() {
+  const cardCount = CRYPTO_CARDS.length;
+
   return new ImageResponse(
     (
       <div
@@ -54,15 +57,23 @@ export default function OpenGraphImage() {
         <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
           <div
             style={{
+              display: "flex",
               fontSize: 58,
               fontWeight: 800,
               lineHeight: 1.12,
               letterSpacing: "-0.02em",
             }}
           >
-            Compare 80+ Crypto Cards.
+            {`Compare ${cardCount}+ Global Cards.`}
           </div>
-          <div style={{ fontSize: 28, color: "#cbd5e1", lineHeight: 1.35 }}>
+          <div
+            style={{
+              display: "flex",
+              fontSize: 28,
+              color: "#cbd5e1",
+              lineHeight: 1.35,
+            }}
+          >
             True FX & Conversion Fees · Net Cashback Calculator · AI Billing
             Matrix · 10 Free Tools
           </div>
@@ -76,7 +87,7 @@ export default function OpenGraphImage() {
             color: "#94a3b8",
           }}
         >
-          <span>80+ Audited Cards</span>
+          <span>{`${cardCount} Audited Cards`}</span>
           <span>·</span>
           <span>EN / 中文 Global</span>
           <span>·</span>

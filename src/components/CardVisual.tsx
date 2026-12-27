@@ -1,16 +1,28 @@
 "use client";
 
-import { useState } from "react";
-import type { CryptoCard } from "@/types/card";
+import { useId, useState } from "react";
+import type { CardNetwork, CryptoCard } from "@/types/card";
 import { getCardArtworkUrl } from "@/data/card-artworks";
 
+export type CardVisualData = Pick<
+  CryptoCard,
+  "slug" | "issuerId" | "visual" | "network" | "name" | "issuer" | "cardType" | "custody"
+>;
+
 interface CardVisualProps {
-  card: Pick<
-    CryptoCard,
-    "slug" | "issuerId" | "visual" | "network" | "name" | "issuer" | "cardType" | "custody"
-  >;
+  card: CardVisualData;
   compact?: boolean;
+  priority?: boolean;
 }
+
+const NETWORK_BIN_PREFIX: Record<CardNetwork, string> = {
+  Visa: "4829",
+  Mastercard: "5392",
+  Amex: "3759",
+  UnionPay: "6221",
+  Discover: "6011",
+  JCB: "3528",
+};
 
 function CardPatternOverlay({
   pattern = "rings",
@@ -19,7 +31,10 @@ function CardPatternOverlay({
   pattern?: CryptoCard["visual"]["pattern"];
   accent: string;
 }) {
+  const uid = useId();
+
   if (pattern === "grid") {
+    const patternId = `card-grid-${uid}`;
     return (
       <svg
         className="pointer-events-none absolute inset-0 h-full w-full opacity-[0.12]"
@@ -27,7 +42,7 @@ function CardPatternOverlay({
       >
         <defs>
           <pattern
-            id={`grid-${accent.replace("#", "")}`}
+            id={patternId}
             width="24"
             height="24"
             patternUnits="userSpaceOnUse"
@@ -40,11 +55,7 @@ function CardPatternOverlay({
             />
           </pattern>
         </defs>
-        <rect
-          width="100%"
-          height="100%"
-          fill={`url(#grid-${accent.replace("#", "")})`}
-        />
+        <rect width="100%" height="100%" fill={`url(#${patternId})`} />
       </svg>
     );
   }
@@ -137,7 +148,112 @@ function EmvChip({
   );
 }
 
-export function CardVisual({ card, compact = false }: CardVisualProps) {
+function NetworkMark({
+  network,
+  isLightText,
+  compact,
+}: {
+  network: CardNetwork;
+  isLightText: boolean;
+  compact: boolean;
+}) {
+  if (network === "Visa") {
+    return (
+      <span
+        className={`font-black italic tracking-tighter leading-none ${
+          isLightText ? "text-white/95" : "text-slate-900"
+        } ${compact ? "text-sm" : "text-xl"}`}
+      >
+        VISA
+      </span>
+    );
+  }
+
+  if (network === "Mastercard") {
+    return (
+      <div className="flex flex-col items-end">
+        <div className="flex items-center">
+          <span
+            className={`rounded-full bg-[#EB001B]/95 ${
+              compact ? "w-4 h-4" : "w-5 h-5"
+            }`}
+          />
+          <span
+            className={`rounded-full bg-[#F79E1B]/95 -ml-2 mix-blend-screen ${
+              compact ? "w-4 h-4" : "w-5 h-5"
+            }`}
+          />
+        </div>
+        {!compact && (
+          <span
+            className={`mt-0.5 text-[8px] font-semibold tracking-wide lowercase ${
+              isLightText ? "text-white/75" : "text-slate-700"
+            }`}
+          >
+            mastercard
+          </span>
+        )}
+      </div>
+    );
+  }
+
+  if (network === "Amex") {
+    return (
+      <span
+        className={`inline-flex items-center rounded border px-1.5 py-0.5 font-black tracking-tight leading-none ${
+          isLightText
+            ? "border-white/40 bg-white/15 text-white"
+            : "border-slate-900/30 bg-slate-900/10 text-slate-900"
+        } ${compact ? "text-[10px]" : "text-xs"}`}
+      >
+        AMEX
+      </span>
+    );
+  }
+
+  if (network === "UnionPay") {
+    return (
+      <span
+        className={`inline-flex items-center overflow-hidden rounded font-bold tracking-tight leading-none text-white ${
+          compact ? "text-[9px]" : "text-[10px]"
+        }`}
+      >
+        <span className="bg-[#D40026] px-1 py-0.5">Union</span>
+        <span className="bg-[#00447C] px-1 py-0.5">Pay</span>
+      </span>
+    );
+  }
+
+  if (network === "JCB") {
+    return (
+      <span
+        className={`inline-flex items-center overflow-hidden rounded font-black tracking-tight leading-none text-white ${
+          compact ? "text-[9px]" : "text-[11px]"
+        }`}
+      >
+        <span className="bg-[#0B4EA2] px-1 py-0.5">J</span>
+        <span className="bg-[#D71920] px-1 py-0.5">C</span>
+        <span className="bg-[#008C45] px-1 py-0.5">B</span>
+      </span>
+    );
+  }
+
+  return (
+    <span
+      className={`font-extrabold tracking-tight uppercase leading-none ${
+        isLightText ? "text-white/95" : "text-slate-900"
+      } ${compact ? "text-[10px]" : "text-xs"}`}
+    >
+      DISCOVER
+    </span>
+  );
+}
+
+export function CardVisual({
+  card,
+  compact = false,
+  priority = false,
+}: CardVisualProps) {
   const { visual, network, name, issuer, cardType, slug, issuerId } = card;
   const [imgFailed, setImgFailed] = useState(false);
 
@@ -154,7 +270,8 @@ export function CardVisual({ card, compact = false }: CardVisualProps) {
         <img
           src={artworkUrl}
           alt={`${name} — ${issuer} ${network} card`}
-          loading="lazy"
+          loading={priority ? "eager" : "lazy"}
+          fetchPriority={priority ? "high" : undefined}
           decoding="async"
           onError={() => setImgFailed(true)}
           className="h-full w-full object-cover transition-transform duration-300 group-hover/cardart:scale-[1.015]"
@@ -173,6 +290,7 @@ export function CardVisual({ card, compact = false }: CardVisualProps) {
 
   const isLightText = visual.textTone !== "dark";
   const last4 = visual.last4 || "4829";
+  const binPrefix = NETWORK_BIN_PREFIX[network] ?? "4829";
   const monogram = visual.monogram || issuer.slice(0, 2).toUpperCase();
 
   return (
@@ -277,7 +395,7 @@ export function CardVisual({ card, compact = false }: CardVisualProps) {
               isLightText ? "text-white/90" : "text-slate-900"
             } ${compact ? "text-[10px]" : "text-[13px]"}`}
           >
-            {compact ? `•••• ${last4}` : `4829 •••• •••• ${last4}`}
+            {compact ? `•••• ${last4}` : `${binPrefix} •••• •••• ${last4}`}
           </p>
           {!compact && (
             <div
@@ -293,39 +411,11 @@ export function CardVisual({ card, compact = false }: CardVisualProps) {
           )}
         </div>
 
-        {network === "Visa" ? (
-          <span
-            className={`font-black italic tracking-tighter leading-none ${
-              isLightText ? "text-white/95" : "text-slate-900"
-            } ${compact ? "text-sm" : "text-xl"}`}
-          >
-            VISA
-          </span>
-        ) : (
-          <div className="flex flex-col items-end">
-            <div className="flex items-center">
-              <span
-                className={`rounded-full bg-[#EB001B]/95 ${
-                  compact ? "w-4 h-4" : "w-5 h-5"
-                }`}
-              />
-              <span
-                className={`rounded-full bg-[#F79E1B]/95 -ml-2 mix-blend-screen ${
-                  compact ? "w-4 h-4" : "w-5 h-5"
-                }`}
-              />
-            </div>
-            {!compact && (
-              <span
-                className={`mt-0.5 text-[8px] font-semibold tracking-wide lowercase ${
-                  isLightText ? "text-white/75" : "text-slate-700"
-                }`}
-              >
-                mastercard
-              </span>
-            )}
-          </div>
-        )}
+        <NetworkMark
+          network={network}
+          isLightText={isLightText}
+          compact={compact}
+        />
       </div>
     </div>
   );

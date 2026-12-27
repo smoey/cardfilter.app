@@ -35,6 +35,8 @@ import {
 } from "@/components/StatusPill";
 import { FavoriteButton } from "@/components/FavoriteButton";
 
+export const dynamicParams = false;
+
 export function generateStaticParams() {
   const params: { locale: string; slug: string }[] = [];
   for (const locale of ["en", "zh"]) {
@@ -65,7 +67,36 @@ export async function generateMetadata({
     path: `/cards/${slug}`,
     title,
     description: card.summary[locale],
+    ogImage: `/api/og?type=card&slug=${encodeURIComponent(slug)}&locale=${locale}`,
   });
+}
+
+function pickRelevantPeers(card: (typeof CRYPTO_CARDS)[number]) {
+  const cardCat = card.category ?? "crypto";
+  const cardScenarios = new Set(card.scenarios);
+  return CRYPTO_CARDS.filter(
+    (c) => c.slug !== card.slug && c.status === "active"
+  )
+    .map((candidate) => {
+      let score = 0;
+      if ((candidate.category ?? "crypto") === cardCat) score += 5;
+      if (candidate.custody === card.custody) score += 3;
+      if (candidate.network === card.network) score += 1;
+      if (candidate.eligibility.cnEligibility === card.eligibility.cnEligibility) score += 2;
+      for (const s of candidate.scenarios) {
+        if (cardScenarios.has(s)) score += 2;
+      }
+      if ((candidate.monthlyVolumeUsd ?? 0) >= 10_000_000) score += 2;
+      if (candidate.issuerId && candidate.issuerId === card.issuerId) score -= 2;
+      return { candidate, score };
+    })
+    .sort(
+      (a, b) =>
+        b.score - a.score ||
+        (b.candidate.monthlyVolumeUsd ?? 0) - (a.candidate.monthlyVolumeUsd ?? 0)
+    )
+    .slice(0, 4)
+    .map((entry) => entry.candidate);
 }
 
 export default async function CardDetailPage({
@@ -82,9 +113,9 @@ export default async function CardDetailPage({
   const t = UI_COPY[locale].detail;
   const cardT = UI_COPY[locale].card;
   const affiliate = getAffiliateLink(card.slug, card);
-  const peers = CRYPTO_CARDS.filter(
-    (c) => c.slug !== card.slug && c.status !== "discontinued"
-  ).slice(0, 4);
+  const peers = pickRelevantPeers(card);
+  const defaultComparePeer =
+    peers[0]?.slug ?? (card.slug === "etherfi-cash" ? "redotpay" : "etherfi-cash");
   const replacements = (card.replacementSlugs ?? [])
     .map((s) => getCardBySlug(s))
     .filter((c): c is NonNullable<typeof c> => Boolean(c));
@@ -147,7 +178,7 @@ export default async function CardDetailPage({
 
         <div className="grid gap-6 md:grid-cols-12 items-center">
           <div className="md:col-span-5">
-            <CardVisual card={card} />
+            <CardVisual card={card} priority />
             <div className="mt-2.5 flex items-center justify-between text-xs text-zinc-500 dark:text-zinc-400">
               <span className="font-medium">
                 {card.network} · {card.cardType.toUpperCase()}
@@ -173,6 +204,13 @@ export default async function CardDetailPage({
                 status={card.eligibility.cnEligibility}
                 locale={locale}
               />
+              {card.minStakeUsd && (
+                <span className="rounded-md bg-violet-500/10 px-2 py-0.5 text-[11px] font-semibold text-violet-700 dark:text-violet-300">
+                  {locale === "zh"
+                    ? `需锁仓 $${card.minStakeUsd.toLocaleString()}`
+                    : `$${card.minStakeUsd.toLocaleString()} Stake Required`}
+                </span>
+              )}
               {affiliate.bonusLabel && (
                 <span className="rounded-md bg-zinc-100 dark:bg-zinc-800 px-2.5 py-0.5 text-[11px] font-semibold text-zinc-700 dark:text-zinc-300">
                   {affiliate.bonusLabel[locale]}
@@ -196,11 +234,20 @@ export default async function CardDetailPage({
                 rel="noopener noreferrer sponsored"
                 className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-zinc-950 dark:bg-zinc-100 px-4 text-xs font-semibold text-white dark:text-zinc-950 hover:bg-zinc-800 dark:hover:bg-zinc-200 transition-[background-color,transform] duration-150 active:scale-[0.97]"
               >
-                <span>{t.applyNow}</span>
+                <span>
+                  {affiliate.isSearchFallback
+                    ? locale === "zh"
+                      ? "搜索官网入口"
+                      : "Find Official Site"
+                    : t.applyNow}
+                </span>
                 <ArrowUpRight className="h-3.5 w-3.5" />
               </a>
               <Link
-                href={`${localePath(locale, `/compare?cards=${card.slug},etherfi-cash`)}`}
+                href={localePath(
+                  locale,
+                  comparePath([card.slug, defaultComparePeer])
+                )}
                 className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 px-3.5 text-xs font-semibold text-zinc-800 dark:text-zinc-200 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-[background-color,transform] duration-150 active:scale-[0.97]"
               >
                 <GitCompare className="h-3.5 w-3.5" />

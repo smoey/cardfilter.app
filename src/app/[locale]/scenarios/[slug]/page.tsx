@@ -2,10 +2,15 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { ArrowLeft, Lightbulb } from "lucide-react";
-import { CRYPTO_CARDS, SCENARIOS, getScenarioBySlug } from "@/data/cards";
+import { CRYPTO_CARDS } from "@/data/cards";
+import { SCENARIOS, getScenarioBySlug } from "@/data/scenarios";
 import { isValidLocale, localePath } from "@/lib/i18n";
 import { toCardWallItems } from "@/lib/card-catalog";
+import { buildBreadcrumbSchema, buildPageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
 import { CardWallClient } from "@/components/CardWallClient";
+
+export const dynamicParams = false;
 
 export function generateStaticParams() {
   const params: { locale: string; slug: string }[] = [];
@@ -27,17 +32,12 @@ export async function generateMetadata({
   const scenario = getScenarioBySlug(slug);
   if (!scenario) return {};
 
-  return {
+  return buildPageMetadata({
+    locale,
+    path: `/scenarios/${slug}`,
     title: scenario.title[locale],
     description: scenario.description[locale],
-    alternates: {
-      canonical: `${localePath(locale, `/scenarios/${slug}`)}`,
-      languages: {
-        en: `/scenarios/${slug}`,
-        zh: `/zh/scenarios/${slug}`,
-      },
-    },
-  };
+  });
 }
 
 export default async function ScenarioPage({
@@ -51,8 +51,17 @@ export default async function ScenarioPage({
   const scenario = getScenarioBySlug(slug);
   if (!scenario) notFound();
 
+  const breadcrumb = buildBreadcrumbSchema([
+    { name: locale === "zh" ? "首页" : "Home", url: localePath(locale, "/") },
+    {
+      name: scenario.shortLabel[locale],
+      url: localePath(locale, `/scenarios/${slug}`),
+    },
+  ]);
+
   return (
     <div className="mx-auto max-w-6xl px-3.5 py-4 sm:px-6 sm:py-6 space-y-6 sm:space-y-8 min-w-0">
+      <JsonLd data={breadcrumb} />
       <section className="rounded-2xl lg-backdrop-hero p-4 sm:p-6 space-y-3.5">
         <div>
           <Link

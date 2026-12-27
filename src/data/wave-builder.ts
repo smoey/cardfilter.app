@@ -29,6 +29,7 @@ export interface WaveCardSeed {
   pricingUrl?: string;
   unverifiedFields?: UnverifiedField[];
   replacementSlugs?: string[];
+  minStakeUsd?: number;
   monthlyVolumeUsd?: number | null;
   bgStyle: string;
   accent: string;
@@ -92,6 +93,7 @@ export function buildWaveCard(s: WaveCardSeed): CryptoCard {
     pricingUrl: s.pricingUrl,
     unverifiedFields: s.unverifiedFields,
     replacementSlugs: s.replacementSlugs,
+    ...(s.minStakeUsd !== undefined ? { minStakeUsd: s.minStakeUsd } : {}),
     monthlyVolumeUsd: s.monthlyVolumeUsd ?? null,
     visual: {
       bgStyle: s.bgStyle,

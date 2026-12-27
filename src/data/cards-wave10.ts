@@ -1410,7 +1410,7 @@ const WAVE10_SEEDS: WaveCardSeed[] = [
     tierName: "Platinum Travel",
     category: "neobank",
     maintenanceTier: 2,
-    network: "Visa",
+    network: "Amex",
     cardType: "credit",
     custody: "custodial",
     bgStyle: "linear-gradient(135deg, #27272A 0%, #71717A 52%, #F4F4F5 125%)",

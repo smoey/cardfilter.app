@@ -29,6 +29,7 @@ interface Wave6Seed {
   pricingUrl?: string;
   unverifiedFields?: UnverifiedField[];
   replacementSlugs?: string[];
+  minStakeUsd?: number;
   monthlyVolumeUsd?: number | null;
   bgStyle: string;
   accent: string;
@@ -92,6 +93,7 @@ function buildWave6Card(s: Wave6Seed): CryptoCard {
     pricingUrl: s.pricingUrl,
     unverifiedFields: s.unverifiedFields,
     replacementSlugs: s.replacementSlugs,
+    ...(s.minStakeUsd !== undefined ? { minStakeUsd: s.minStakeUsd } : {}),
     monthlyVolumeUsd: s.monthlyVolumeUsd ?? null,
     visual: {
       bgStyle: s.bgStyle,
@@ -915,6 +917,7 @@ const WAVE6_SEEDS: Wave6Seed[] = [
     network: "Visa",
     cardType: "prepaid",
     custody: "custodial",
+    minStakeUsd: 1000000,
     bgStyle: "linear-gradient(135deg, #09090B 0%, #3F3F46 42%, #F59E0B 135%)",
     accent: "#FDE047",
     chipStyle: "gold",

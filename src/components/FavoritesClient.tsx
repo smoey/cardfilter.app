@@ -12,7 +12,8 @@ import {
   Share2,
   Trash2,
 } from "lucide-react";
-import type { CryptoCard, Locale } from "@/types/card";
+import type { Locale } from "@/types/card";
+import type { FavoriteCardItem } from "@/lib/card-catalog";
 import { UI_COPY, localePath } from "@/lib/i18n";
 import { comparePath } from "@/lib/compare-path";
 import { getAffiliateLink } from "@/config/affiliates";
@@ -23,7 +24,7 @@ import { FavoriteButton } from "./FavoriteButton";
 import { toast } from "@/components/liquid-glass/glass-toast";
 
 interface FavoritesClientProps {
-  allCards: CryptoCard[];
+  allCards: FavoriteCardItem[];
   locale: Locale;
 }
 
@@ -39,21 +40,26 @@ export function FavoritesClient({ allCards, locale }: FavoritesClientProps) {
   } = useFavorites();
   const [copied, setCopied] = useState(false);
 
+  const cardBySlug = useMemo(
+    () => new Map(allCards.map((c) => [c.slug, c])),
+    [allCards]
+  );
+
   const sharedSlugs = useMemo(() => {
     const raw = searchParams.get("saved");
     if (!raw) return [];
     return raw
       .split(",")
       .map((s) => s.trim())
-      .filter((s) => allCards.some((c) => c.slug === s));
-  }, [searchParams, allCards]);
+      .filter((s) => cardBySlug.has(s));
+  }, [searchParams, cardBySlug]);
 
   const savedCards = useMemo(
     () =>
       favorites
-        .map((slug) => allCards.find((c) => c.slug === slug))
-        .filter((c): c is CryptoCard => Boolean(c)),
-    [favorites, allCards]
+        .map((slug) => cardBySlug.get(slug))
+        .filter((c): c is FavoriteCardItem => Boolean(c)),
+    [favorites, cardBySlug]
   );
 
   const handleCompareSaved = () => {
@@ -226,7 +232,7 @@ export function FavoritesClient({ allCards, locale }: FavoritesClientProps) {
                     {card.name}
                   </Link>
                   <p className="mt-1 text-xs leading-relaxed text-zinc-600 dark:text-zinc-400 line-clamp-2">
-                    {card.summary[locale]}
+                    {card.summaryText}
                   </p>
                 </div>
 
@@ -262,7 +268,13 @@ export function FavoritesClient({ allCards, locale }: FavoritesClientProps) {
                     rel="noopener noreferrer sponsored"
                     className="inline-flex h-8 flex-1 items-center justify-center gap-1 rounded-lg bg-zinc-950 dark:bg-zinc-100 px-3 text-xs font-semibold text-white dark:text-zinc-950 hover:bg-zinc-800 dark:hover:bg-zinc-200 transition-colors"
                   >
-                    <span>{t.card.apply}</span>
+                    <span>
+                      {affiliate.isSearchFallback
+                        ? locale === "zh"
+                          ? "搜索官网"
+                          : "Find Official"
+                        : t.card.apply}
+                    </span>
                     <ArrowUpRight className="h-3.5 w-3.5" />
                   </a>
                 </div>

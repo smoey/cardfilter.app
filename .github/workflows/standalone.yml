@@ -6,6 +6,11 @@ on:
     paths-ignore:
       - '**/*.md'
       - 'scripts/.card-pricing-hashes.json'
+  pull_request:
+    branches: [main]
+    paths-ignore:
+      - '**/*.md'
+      - 'scripts/.card-pricing-hashes.json'
   workflow_dispatch:
     inputs:
       deploy:
@@ -33,6 +38,9 @@ jobs:
           node-version: '22'
           cache: npm
       - run: npm ci
+      - run: npm run typecheck
+      - run: npm test
+      - run: npm run cards:validate
       - run: npm run build
       - run: bash scripts/package-standalone.sh
       - name: Test the packaged application with PM2
@@ -46,7 +54,7 @@ jobs:
           cp cardfilter.tar.gz* "$upload/"
           trap 'pm2 kill || true' EXIT
           bash scripts/deploy-standalone.sh 1-1 3100
-          for path in / /zh /cards/bitget-wallet-card.webp /zh/cards/etherfi-cash; do
+          for path in / /zh /cards/bitget-wallet-card.webp /zh/cards/etherfi-cash /compare-index.json "/api/og?type=card&slug=etherfi-cash"; do
             curl -fsS --max-time 10 "http://127.0.0.1:3100$path" -o /dev/null
           done
           node scripts/check-compare-cache.mjs "$HOME/cardfilter-standalone/current"

@@ -30,7 +30,7 @@ export function GET() {
     "",
     `Canonical domain: ${base}`,
     "",
-    "## Complete 80-Card Fee, Cashback & AI Billing Table",
+    `## Complete ${CRYPTO_CARDS.length}-Card Fee, Cashback & AI Billing Table`,
     "",
     "| Card | Network | Custody | Base/Max Cashback | Conv Fee | Non-USD FX | Virtual/Annual | ChatGPT | CN KYC |",
     "| --- | --- | --- | --- | --- | --- | --- | --- | --- |",

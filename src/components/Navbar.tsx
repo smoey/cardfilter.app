@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, type CSSProperties } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import Link, { useLinkStatus } from "next/link";
 import styles from "./Navbar.module.css";
 import { usePathname } from "next/navigation";
@@ -43,12 +43,20 @@ function TabContent({
 
 export function Navbar({ locale }: NavbarProps) {
   const pathname = usePathname();
+  const [search, setSearch] = useState("");
   const t = UI_COPY[locale].nav;
   const otherLocale: Locale = locale === "en" ? "zh" : "en";
   const { count: favCount, hydrated: favHydrated } = useFavorites();
   const basePath = stripLocale(pathname || "/");
   const isFavoritesPage = basePath.startsWith("/favorites");
-  const switchedPath = localePath(otherLocale, basePath);
+
+  useEffect(() => {
+    if (typeof window !== "undefined") {
+      setSearch(window.location.search);
+    }
+  }, [pathname]);
+
+  const switchedPath = `${localePath(otherLocale, basePath)}${search}`;
 
   const activeKey: NavKey = basePath.startsWith("/guides")
     ? "guides"

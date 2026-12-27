@@ -6,7 +6,10 @@ import {
   POPULAR_COMPARE_PAIRS,
   getCardBySlug,
 } from "@/data/cards";
+import { toCompareCardItem } from "@/lib/card-catalog";
 import { isValidLocale, localePath } from "@/lib/i18n";
+import { buildBreadcrumbSchema, buildPageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
 import { CompareClient } from "@/components/CompareClient";
 
 // Never persist crawler-selected combinations in the full route cache.
@@ -51,17 +54,12 @@ export async function generateMetadata({
       ? `Side-by-side audit of ${cardA.name} vs ${cardB.name}: conversion spreads, FX fees, monthly cashback caps, custody model, and ChatGPT/Claude support.`
       : `深度对比 ${cardA.name} 与 ${cardB.name} 的真实兑换点差、非美换汇费、返现封顶、自托管安全及 ChatGPT/Claude 扣费实测。`;
 
-  return {
+  return buildPageMetadata({
+    locale,
+    path: `/compare/${pair}`,
     title,
     description,
-    alternates: {
-      canonical: `${localePath(locale, `/compare/${pair}`)}`,
-      languages: {
-        en: `/compare/${pair}`,
-        zh: `/zh/compare/${pair}`,
-      },
-    },
-  };
+  });
 }
 
 export default async function ComparePairPage({
@@ -81,9 +79,21 @@ export default async function ComparePairPage({
 
   const feeA = cardA.fees.cryptoConversionPct + cardA.fees.fxNonUsdPct;
   const feeB = cardB.fees.cryptoConversionPct + cardB.fees.fxNonUsdPct;
+  const breadcrumb = buildBreadcrumbSchema([
+    { name: locale === "zh" ? "首页" : "Home", url: localePath(locale, "/") },
+    {
+      name: locale === "zh" ? "对比工具" : "Compare",
+      url: localePath(locale, "/compare"),
+    },
+    {
+      name: `${cardA.name} vs ${cardB.name}`,
+      url: localePath(locale, `/compare/${pair}`),
+    },
+  ]);
 
   return (
     <div className="mx-auto max-w-6xl px-3.5 py-4 sm:px-6 sm:py-6 space-y-6 sm:space-y-8 min-w-0">
+      <JsonLd data={breadcrumb} />
       <section className="rounded-2xl lg-backdrop-hero p-4 sm:p-6 space-y-3">
         <div>
           <Link
@@ -111,7 +121,7 @@ export default async function ComparePairPage({
       </section>
 
       <CompareClient
-        initialSlugs={[cardA.slug, cardB.slug]}
+        initialCards={[toCompareCardItem(cardA), toCompareCardItem(cardB)]}
         locale={locale}
       />
     </div>

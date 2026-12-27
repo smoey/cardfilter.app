@@ -1,65 +1,107 @@
 "use client";
 
-import { useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from "react";
 import { useSearchParams } from "next/navigation";
-import { CRYPTO_CARDS as allCards } from "@/data/cards";
 import Link from "next/link";
 import {
   ArrowUpRight,
   Check,
   ChevronDown,
   Plus,
+  Share2,
   SlidersHorizontal,
   X,
 } from "lucide-react";
-import type { CryptoCard, Locale, MerchantSupport } from "@/types/card";
+import type { Locale, MerchantSupport } from "@/types/card";
+import type { CompareCardItem } from "@/lib/card-catalog";
 import { UI_COPY, localePath } from "@/lib/i18n";
+import { comparePath } from "@/lib/compare-path";
 import { getAffiliateLink } from "@/config/affiliates";
-import { CardVisual } from "./CardVisual";
+import { toast } from "@/components/liquid-glass/glass-toast";
+import { CardVisual, type CardVisualData } from "./CardVisual";
 import { CalculatorCard, CardPreview } from "./CalculatorCard";
 import { CnEligibilityBadge, MerchantStatusBadge } from "./StatusPill";
+import { SearchableCardPicker } from "./SearchableCardPicker";
 import styles from "./CompareClient.module.css";
 
+const DEFAULT_COMPARE_SLUGS = ["etherfi-cash", "redotpay", "kast-card"];
+
+let catalogPromise: Promise<CompareCardItem[]> | null = null;
+function loadCompareCatalog(): Promise<CompareCardItem[]> {
+  if (!catalogPromise) {
+    catalogPromise = fetch("/compare-index.json")
+      .then((res) => {
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        return res.json() as Promise<CompareCardItem[]>;
+      })
+      .catch((err) => {
+        catalogPromise = null;
+        throw err;
+      });
+  }
+  return catalogPromise;
+}
+
 interface CompareClientProps {
-  initialSlugs: string[];
+  initialCards: CompareCardItem[];
+  requestedSlugs?: string[];
   locale: Locale;
+  syncUrl?: boolean;
 }
 
 type Metric = {
   label: string;
-  value: (card: CryptoCard) => string | number | boolean | null;
-  render?: (card: CryptoCard) => ReactNode;
+  value: (card: CompareCardItem) => string | number | boolean | null;
+  best?: "min" | "max";
+  numeric?: (card: CompareCardItem) => number | null;
+  render?: (card: CompareCardItem, isBest: boolean) => ReactNode;
 };
 
-function comparisonGroups(locale: Locale): { title: string; rows: Metric[] }[] {
+function comparisonGroups(
+  locale: Locale,
+): { title: string; rows: Metric[] }[] {
   const { comparePage: t, card, filters } = UI_COPY[locale];
   const zh = locale === "zh";
   const money = (usd: number | null) =>
     usd === null ? "—" : usd === 0 ? card.free : `$${usd}`;
   const fee = (
     label: string,
-    get: (c: CryptoCard) => number | null,
+    get: (c: CompareCardItem) => number | null,
   ): Metric => ({
     label,
     value: get,
-    render: (c) => money(get(c)),
+    best: "min",
+    numeric: get,
+    render: (c, isBest) => (
+      <span className={isBest ? styles.green : undefined}>{money(get(c))}</span>
+    ),
   });
-  const rate = (label: string, get: (c: CryptoCard) => number): Metric => ({
+  const rate = (
+    label: string,
+    get: (c: CompareCardItem) => number,
+  ): Metric => ({
     label,
     value: get,
-    render: (c) => (
-      <span className={get(c) === 0 ? styles.green : undefined}>{get(c)}%</span>
+    best: "min",
+    numeric: get,
+    render: (c, isBest) => (
+      <span className={isBest || get(c) === 0 ? styles.green : undefined}>
+        {get(c)}%
+      </span>
     ),
   });
   const merchant = (
     label: string,
-    get: (c: CryptoCard) => MerchantSupport,
+    get: (c: CompareCardItem) => MerchantSupport,
   ): Metric => ({
     label,
     value: get,
     render: (c) => <MerchantStatusBadge status={get(c)} locale={locale} />,
   });
-  const wallet = (label: string, get: (c: CryptoCard) => boolean): Metric => ({
+  const wallet = (
+    label: string,
+    get: (c: CompareCardItem) => boolean,
+  ): Metric => ({
     label,
     value: get,
     render: (c) =>
@@ -93,15 +135,17 @@ function comparisonGroups(locale: Locale): { title: string; rows: Metric[] }[] {
         rate(t.rowFxNonUsd, (c) => c.fees.fxNonUsdPct),
         {
           label: t.rowCashback,
+          best: "max",
+          numeric: (c) => c.rewards.baseCashbackPct,
           value: (c) =>
             [
               c.rewards.baseCashbackPct,
               c.rewards.maxCashbackPct,
               c.rewards.rewardToken,
             ].join("|"),
-          render: ({ rewards }) => (
+          render: ({ rewards }, isBest) => (
             <>
-              <span className={styles.green}>
+              <span className={isBest ? styles.green : undefined}>
                 {rewards.baseCashbackPct}% / {rewards.maxCashbackPct}%
               </span>
               <small>{rewards.rewardToken}</small>
@@ -152,13 +196,21 @@ function comparisonGroups(locale: Locale): { title: string; rows: Metric[] }[] {
         },
         {
           label: t.rowVolume,
+          best: "max",
+          numeric: (c) => c.monthlyVolumeUsd,
           value: (c) => c.monthlyVolumeUsd,
-          render: (c) => {
+          render: (c, isBest) => {
             const vol = c.monthlyVolumeUsd;
             if (vol === null) return "—";
-            return vol >= 1000000
-              ? `$${(vol / 1000000).toFixed(1)}M`
-              : `$${vol.toLocaleString("en-US")}`;
+            const formatted =
+              vol >= 1000000
+                ? `$${(vol / 1000000).toFixed(1)}M`
+                : `$${vol.toLocaleString("en-US")}`;
+            return (
+              <span className={isBest ? styles.green : undefined}>
+                {formatted}
+              </span>
+            );
           },
         },
       ],
@@ -179,48 +231,147 @@ function comparisonGroups(locale: Locale): { title: string; rows: Metric[] }[] {
   ];
 }
 
-// Keep the catalog in a reusable JS chunk and the query out of the page cache key.
-export function CompareFromQuery({ locale }: { locale: Locale }) {
+// Keep the catalog out of the JS bundle and the query out of the page cache key.
+export function CompareFromQuery({
+  defaultCards,
+  locale,
+}: {
+  defaultCards: CompareCardItem[];
+  locale: Locale;
+}) {
   const query = useSearchParams().get("cards") ?? "";
-  const slugs = query.split(",").map(s => s.trim()).filter(Boolean);
-  return <CompareClient key={query} initialSlugs={slugs} locale={locale} />;
+  const slugs = query
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean);
+  return (
+    <CompareClient
+      key={query}
+      initialCards={defaultCards}
+      requestedSlugs={slugs}
+      locale={locale}
+      syncUrl
+    />
+  );
 }
 
 export function CompareClient({
-  initialSlugs,
+  initialCards,
+  requestedSlugs = [],
   locale,
+  syncUrl = false,
 }: CompareClientProps) {
   const zh = locale === "zh";
-  const [selectedSlugs, setSelectedSlugs] = useState(() => {
-    const valid = [...new Set(initialSlugs)].filter((s) =>
-      allCards.some((c) => c.slug === s),
-    );
-    return valid.length >= 2
-      ? valid.slice(0, 4)
-      : ["etherfi-cash", "redotpay", "kast-card"];
-  });
+  const [catalog, setCatalog] = useState<CompareCardItem[]>(initialCards);
+  const [catalogLoaded, setCatalogLoaded] = useState(false);
+
+  const initialSlugList = useMemo(() => {
+    const dedup = [...new Set(requestedSlugs)];
+    if (dedup.length >= 2) return dedup.slice(0, 4);
+    return initialCards.length >= 2
+      ? initialCards.map((c) => c.slug)
+      : DEFAULT_COMPARE_SLUGS;
+  }, [requestedSlugs, initialCards]);
+
+  const [selectedSlugs, setSelectedSlugs] = useState<string[]>(initialSlugList);
   const [editing, setEditing] = useState(false);
   const [diffOnly, setDiffOnly] = useState(false);
-  const [preview, setPreview] = useState<CryptoCard | null>(null);
-  const cards = selectedSlugs
-    .map((slug) => allCards.find((c) => c.slug === slug)!)
-    .filter(Boolean);
-  const groups = comparisonGroups(locale).map((group) => ({
-    ...group,
-    rows: group.rows.map((row) => ({
-      ...row,
-      different: new Set(cards.map(row.value)).size > 1,
-    })),
-  }));
+  const [copied, setCopied] = useState(false);
+  const [preview, setPreview] = useState<CardVisualData | null>(null);
+
+  useEffect(() => {
+    let active = true;
+    loadCompareCatalog()
+      .then((items) => {
+        if (!active) return;
+        setCatalog(items);
+        setCatalogLoaded(true);
+        const slugSet = new Set(items.map((c) => c.slug));
+        setSelectedSlugs((prev) => {
+          const valid = [...new Set(prev)].filter((s) => slugSet.has(s));
+          return valid.length >= 2 ? valid.slice(0, 4) : DEFAULT_COMPARE_SLUGS;
+        });
+      })
+      .catch(() => {
+        if (active) setCatalogLoaded(true);
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const cardMap = useMemo(
+    () => new Map(catalog.map((c) => [c.slug, c])),
+    [catalog],
+  );
+
+  const cards = useMemo(() => {
+    const resolved = selectedSlugs
+      .map((slug) => cardMap.get(slug))
+      .filter((c): c is CompareCardItem => Boolean(c));
+    return resolved.length >= 2 ? resolved : initialCards;
+  }, [selectedSlugs, cardMap, initialCards]);
+
+  const updateSelected = (next: string[]) => {
+    setSelectedSlugs(next);
+    if (syncUrl && typeof window !== "undefined" && next.length >= 2) {
+      const target = localePath(locale, `/compare?cards=${next.join(",")}`);
+      window.history.replaceState(null, "", target);
+    }
+  };
+
+  const groups = useMemo(
+    () =>
+      comparisonGroups(locale).map((group) => ({
+        ...group,
+        rows: group.rows.map((row) => {
+          const different = new Set(cards.map(row.value)).size > 1;
+          let bestVal: number | null = null;
+          if (different && row.best && row.numeric) {
+            const nums = cards
+              .map((c) => row.numeric!(c))
+              .filter((n): n is number => typeof n === "number");
+            if (nums.length > 0) {
+              bestVal =
+                row.best === "min" ? Math.min(...nums) : Math.max(...nums);
+            }
+          }
+          return { ...row, different, bestVal };
+        }),
+      })),
+    [cards, locale],
+  );
+
   const count = groups.reduce(
     (sum, g) => sum + g.rows.filter((r) => r.different).length,
     0,
   );
 
   const addSlot = () => {
-    const candidate = allCards.find((c) => !selectedSlugs.includes(c.slug));
-    if (candidate && selectedSlugs.length < 4)
-      setSelectedSlugs([...selectedSlugs, candidate.slug]);
+    const candidate = catalog.find(
+      (c) => c.status === "active" && !selectedSlugs.includes(c.slug),
+    );
+    if (candidate && selectedSlugs.length < 4) {
+      updateSelected([...selectedSlugs, candidate.slug]);
+    }
+  };
+
+  const handleCopyShare = async () => {
+    if (typeof window === "undefined") return;
+    const shareUrl = `${window.location.origin}${localePath(
+      locale,
+      comparePath(cards.map((c) => c.slug)),
+    )}`;
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      setCopied(true);
+      toast.success(
+        zh ? "已复制对比分享链接" : "Comparison share link copied",
+      );
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      toast.info(shareUrl);
+    }
   };
 
   return (
@@ -252,42 +403,40 @@ export function CompareClient({
         </button>
         <div
           id="compare-pickers"
-          className={`${editing ? "grid" : "hidden"} gap-2 pt-2 md:grid md:grid-cols-2 md:pt-0 lg:flex lg:flex-wrap`}
+          className={`${editing ? "grid" : "hidden"} gap-2 pt-2 md:grid md:grid-cols-2 md:pt-0 lg:flex lg:flex-wrap lg:items-center`}
         >
-          {selectedSlugs.map((slug, idx) => (
+          {cards.map((card, idx) => (
             <div
-              key={idx}
-              className="flex min-w-0 items-center gap-1.5 lg:w-52"
+              key={card.slug}
+              className="flex min-w-0 items-center gap-1.5 lg:w-56"
             >
-              <select
-                aria-label={zh ? `对比卡 #${idx + 1}` : `Card #${idx + 1}`}
-                value={slug}
-                onChange={(e) =>
-                  setSelectedSlugs(
-                    selectedSlugs.map((s, i) =>
-                      i === idx ? e.target.value : s,
-                    ),
+              <SearchableCardPicker
+                options={catalog}
+                selectedSlug={card.slug}
+                selectedLabel={card.name}
+                disabledSlugs={cards.map((c) => c.slug)}
+                locale={locale}
+                loading={!catalogLoaded}
+                ariaLabel={zh ? `对比卡 #${idx + 1}` : `Card #${idx + 1}`}
+                prefix={`#${idx + 1}`}
+                className="flex-1"
+                onSelect={(chosen) =>
+                  updateSelected(
+                    cards.map((c, i) => (i === idx ? chosen.slug : c.slug)),
                   )
                 }
-                className="h-11 min-w-0 flex-1 truncate rounded-xl border border-zinc-200 bg-zinc-50 px-2 text-sm dark:border-zinc-800 dark:bg-zinc-900"
-              >
-                {allCards.map((c) => (
-                  <option
-                    key={c.slug}
-                    value={c.slug}
-                    disabled={slug !== c.slug && selectedSlugs.includes(c.slug)}
-                  >
-                    {c.name}
-                  </option>
-                ))}
-              </select>
-              {selectedSlugs.length > 2 && (
+              />
+              {cards.length > 2 && (
                 <button
                   type="button"
-                  className="grid size-11 place-items-center rounded-xl bg-zinc-500/10"
-                  aria-label={`${zh ? "移除" : "Remove"} ${cards[idx].name}`}
+                  className="grid size-11 shrink-0 place-items-center rounded-xl bg-zinc-500/10 hover:bg-zinc-500/20 transition-colors"
+                  aria-label={`${zh ? "移除" : "Remove"} ${card.name}`}
                   onClick={() =>
-                    setSelectedSlugs(selectedSlugs.filter((s) => s !== slug))
+                    updateSelected(
+                      cards
+                        .map((c) => c.slug)
+                        .filter((s) => s !== card.slug),
+                    )
                   }
                 >
                   <X size={16} />
@@ -295,16 +444,37 @@ export function CompareClient({
               )}
             </div>
           ))}
-          {selectedSlugs.length < 4 && (
+          {cards.length < 4 && (
             <button
               type="button"
               onClick={addSlot}
-              className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-zinc-950 px-4 text-sm font-semibold text-white dark:bg-zinc-100 dark:text-zinc-950"
+              disabled={!catalogLoaded && catalog.length <= cards.length}
+              className="inline-flex h-11 items-center justify-center gap-2 rounded-xl bg-zinc-950 px-4 text-sm font-semibold text-white hover:bg-zinc-800 disabled:opacity-50 dark:bg-zinc-100 dark:text-zinc-950 dark:hover:bg-zinc-200 transition-colors"
             >
               <Plus size={16} />
               {zh ? "添加对比卡" : "Add Card"}
             </button>
           )}
+          <button
+            type="button"
+            onClick={handleCopyShare}
+            className="inline-flex h-11 items-center justify-center gap-1.5 rounded-xl border border-zinc-200 bg-white px-3.5 text-xs font-semibold text-zinc-700 hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800 transition-colors lg:ml-auto"
+          >
+            {copied ? (
+              <Check size={15} className="text-emerald-500" />
+            ) : (
+              <Share2 size={15} />
+            )}
+            <span>
+              {copied
+                ? zh
+                  ? "已复制"
+                  : "Copied"
+                : zh
+                  ? "分享对比"
+                  : "Share"}
+            </span>
+          </button>
         </div>
       </div>
 
@@ -377,11 +547,17 @@ export function CompareClient({
                 {rows.map((row) => (
                   <tr className={styles.metric} key={row.label}>
                     <th scope="row">{row.label}</th>
-                    {cards.map((c, i) => (
-                      <td key={c.slug} data-slot={"ABCD"[i]}>
-                        {row.render ? row.render(c) : row.value(c)}
-                      </td>
-                    ))}
+                    {cards.map((c, i) => {
+                      const isBest =
+                        row.bestVal !== null &&
+                        row.numeric !== undefined &&
+                        row.numeric(c) === row.bestVal;
+                      return (
+                        <td key={c.slug} data-slot={"ABCD"[i]}>
+                          {row.render ? row.render(c, isBest) : row.value(c)}
+                        </td>
+                      );
+                    })}
                   </tr>
                 ))}
               </tbody>
@@ -404,19 +580,27 @@ export function CompareClient({
               <th scope="row" className={styles.dimension}>
                 {zh ? "申请入口" : "Application"}
               </th>
-              {cards.map((c, i) => (
-                <td key={c.slug} data-slot={"ABCD"[i]}>
-                  <a
-                    href={getAffiliateLink(c.slug, c).url}
-                    target="_blank"
-                    rel="noopener noreferrer sponsored"
-                    aria-label={`${UI_COPY[locale].card.apply} · ${c.name}`}
-                  >
-                    {UI_COPY[locale].card.apply}
-                    <ArrowUpRight size={13} aria-hidden />
-                  </a>
-                </td>
-              ))}
+              {cards.map((c, i) => {
+                const affiliate = getAffiliateLink(c.slug, c);
+                const label = affiliate.isSearchFallback
+                  ? zh
+                    ? "搜索官网"
+                    : "Find Official"
+                  : UI_COPY[locale].card.apply;
+                return (
+                  <td key={c.slug} data-slot={"ABCD"[i]}>
+                    <a
+                      href={affiliate.url}
+                      target="_blank"
+                      rel="noopener noreferrer sponsored"
+                      aria-label={`${label} · ${c.name}`}
+                    >
+                      {label}
+                      <ArrowUpRight size={13} aria-hidden />
+                    </a>
+                  </td>
+                );
+              })}
             </tr>
           </tfoot>
         </table>

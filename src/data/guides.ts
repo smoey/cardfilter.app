@@ -280,7 +280,7 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
       en: "Never judge a crypto card by its headline max cashback. Real net yield = Capped Base Cashback − (Crypto Conversion Spread + Non-USD FX Markup + Top-up Fee + Amortized Annual Fee). Use CardFilter's Net Cost Calculator to see which cards actually stay net-positive at your spend level.",
       zh: "选卡不能只看海报上的「最高返现」。真实净收益率 = 封顶后实得返现 −（兑换点差 + 非美 FX 费 + 入金费 + 折算年费）。很多宣传 3% 返现的卡，在叠加 1.5% 兑换费和 $25 月封顶后，实际年化反而是负的。",
     },
-    relatedCards: ["etherfi-cash", "gnosis-pay", "bleap-card", "crypto-com-visa"],
+    relatedCards: ["etherfi-cash", "gnosis-pay", "bleap-card", "cryptocom-pro"],
     sections: [
       {
         heading: {

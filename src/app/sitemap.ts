@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { SITE_CONFIG } from "@/config/site";
 import { CRYPTO_CARDS, POPULAR_COMPARE_PAIRS, SCENARIOS } from "@/data/cards";
+import { getMaintenanceTier } from "@/lib/card-catalog";
 import { TOOLS_CATALOG } from "@/data/tools";
 import { GUIDE_ARTICLES } from "@/data/guides";
 
@@ -16,16 +17,19 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: Date = now
   ) => {
     const clean = path === "/" ? "" : path;
+    const enUrl = `${base}${clean || "/"}`;
+    const zhUrl = `${base}/zh${clean}`;
     for (const locale of SITE_CONFIG.locales) {
       entries.push({
-        url: locale === "zh" ? `${base}/zh${clean}` : `${base}${clean || "/"}`,
+        url: locale === "zh" ? zhUrl : enUrl,
         lastModified,
         changeFrequency,
         priority,
         alternates: {
           languages: {
-            en: `${base}${clean || "/"}`,
-            zh: `${base}/zh${clean}`,
+            en: enUrl,
+            zh: zhUrl,
+            "x-default": enUrl,
           },
         },
       });
@@ -54,12 +58,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
   }
 
   for (const card of CRYPTO_CARDS) {
-    addLocalized(
-      `/cards/${card.slug}`,
-      0.85,
-      "weekly",
-      new Date(card.verifiedAt)
-    );
+    const priority =
+      card.status === "discontinued"
+        ? 0.4
+        : card.status === "waitlist" || card.status === "watchlist"
+          ? 0.6
+          : getMaintenanceTier(card) === 1
+            ? 0.9
+            : 0.8;
+    const freq = card.status === "discontinued" ? "monthly" : "weekly";
+    addLocalized(`/cards/${card.slug}`, priority, freq, new Date(card.verifiedAt));
   }
 
   for (const scenario of SCENARIOS) {

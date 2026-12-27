@@ -2,14 +2,14 @@
 
 **CardFilter** — [cardfilter.app](https://cardfilter.app/) — is a free, bilingual (English / Simplified Chinese) directory and comparison platform for crypto cards, stablecoin debit cards and U-cards.
 
-It catalogs **180 active cards** with verified conversion fees, FX spreads, cashback caps, annual/virtual-card fees, KYC eligibility and real-world billing results for ChatGPT, Claude, Apple Pay and other subscriptions — alongside opening guides, scenario picks and a set of free calculators.
+It catalogs **630 global cards** (crypto cards, stablecoin U-cards, neobanks, HK banks, and brokerage cards) with verified conversion fees, FX spreads, cashback caps, annual/virtual-card fees, KYC eligibility and real-world billing results for ChatGPT, Claude, Apple Pay and other subscriptions — alongside opening guides, scenario picks and a set of free calculators.
 
 - English: https://cardfilter.app/
 - 中文: https://cardfilter.app/zh
 
 ## Features
 
-- **180-card catalog** with fee breakdown, cashback rules, supported networks, custody model, CN eligibility and AI/SaaS billing matrix
+- **630-card catalog** with fee breakdown, cashback rules, supported networks (Visa, Mastercard, Amex, UnionPay, Discover, JCB), custody model, CN eligibility and AI/SaaS billing matrix
 - **True net cost calculator** — see real cost after conversion spread, FX markup and cashback caps
 - **Side-by-side comparison** and popular pair pages
 - **Scenario picks** and **opening guides**

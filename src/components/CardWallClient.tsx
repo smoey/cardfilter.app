@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -15,8 +15,14 @@ import {
   Search,
   X,
 } from "lucide-react";
-import type { CustodyType, Locale, ScenarioSlug } from "@/types/card";
-import { SCENARIOS } from "@/data/cards";
+import type {
+  CardCategory,
+  CardNetwork,
+  CustodyType,
+  Locale,
+  ScenarioSlug,
+} from "@/types/card";
+import { SCENARIOS } from "@/data/scenarios";
 import { UI_COPY, localePath } from "@/lib/i18n";
 import { comparePath } from "@/lib/compare-path";
 import {
@@ -33,6 +39,27 @@ import { toast } from "@/components/liquid-glass/glass-toast";
 
 const PAGE_SIZE = 24;
 
+const VALID_CATEGORIES = new Set<CardCategory>([
+  "crypto",
+  "neobank",
+  "hk-bank",
+  "brokerage",
+]);
+const VALID_NETWORKS = new Set<CardNetwork>([
+  "Visa",
+  "Mastercard",
+  "Amex",
+  "UnionPay",
+  "Discover",
+  "JCB",
+]);
+const VALID_CUSTODIES = new Set<CustodyType>([
+  "self-custody",
+  "custodial",
+  "hybrid",
+]);
+const VALID_SCENARIOS = new Set<ScenarioSlug>(SCENARIOS.map((s) => s.slug));
+
 interface CardWallClientProps {
   cards: CardWallItem[];
   locale: Locale;
@@ -40,6 +67,17 @@ interface CardWallClientProps {
 }
 
 type SortKey = "cashback" | "volume" | "lowest-fee";
+
+const CATEGORY_TABS: {
+  value: CardCategory | "all";
+  label: { en: string; zh: string };
+}[] = [
+  { value: "all", label: { en: "All Types", zh: "全部类型" } },
+  { value: "crypto", label: { en: "Crypto / U-Cards", zh: "加密卡 / U 卡" } },
+  { value: "neobank", label: { en: "Neobanks & Credit", zh: "数字银行 / 外卡" } },
+  { value: "hk-bank", label: { en: "HK Banks", zh: "港卡" } },
+  { value: "brokerage", label: { en: "Brokerage", zh: "券商卡" } },
+];
 
 export function CardWallClient({
   cards,
@@ -50,8 +88,9 @@ export function CardWallClient({
   const t = UI_COPY[locale];
 
   const [query, setQuery] = useState("");
+  const [category, setCategory] = useState<CardCategory | "all">("all");
   const [scenario, setScenario] = useState<ScenarioSlug | "all">(initialScenario);
-  const [network, setNetwork] = useState<"all" | "Visa" | "Mastercard">("all");
+  const [network, setNetwork] = useState<"all" | CardNetwork>("all");
   const [custody, setCustody] = useState<"all" | CustodyType>("all");
   const [cnOnly, setCnOnly] = useState(false);
   const [applePayOnly, setApplePayOnly] = useState(false);
@@ -60,12 +99,112 @@ export function CardWallClient({
   const [showDiscontinued, setShowDiscontinued] = useState(false);
   const [sortBy, setSortBy] = useState<SortKey>("volume");
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+  const urlReadyRef = useRef(false);
+
   const hasDiscontinued = useMemo(
     () => cards.some((c) => c.status === "discontinued"),
     [cards]
   );
   const [selectedSlugs, setSelectedSlugs] = useState<string[]>([]);
   const { favorites, count: favCount, hydrated: favHydrated } = useFavorites();
+
+  // Hydrate filters from URL query string on mount (enables SearchAction ?q=... and shareable links).
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const params = new URLSearchParams(window.location.search);
+    const qParam = params.get("q");
+    if (qParam) setQuery(qParam);
+    const catParam = params.get("category") as CardCategory | null;
+    if (catParam && VALID_CATEGORIES.has(catParam)) setCategory(catParam);
+    const scenParam = params.get("scenario") as ScenarioSlug | null;
+    if (scenParam && VALID_SCENARIOS.has(scenParam)) setScenario(scenParam);
+    const netParam = params.get("network") as CardNetwork | null;
+    if (netParam && VALID_NETWORKS.has(netParam)) setNetwork(netParam);
+    const custParam = params.get("custody") as CustodyType | null;
+    if (custParam && VALID_CUSTODIES.has(custParam)) setCustody(custParam);
+    if (params.get("cn") === "1") setCnOnly(true);
+    if (params.get("applePay") === "1") setApplePayOnly(true);
+    if (params.get("ai") === "1") setAiVerifiedOnly(true);
+    const sortParam = params.get("sort");
+    if (sortParam === "cashback" || sortParam === "lowest-fee" || sortParam === "volume") {
+      setSortBy(sortParam);
+    }
+    urlReadyRef.current = true;
+  }, []);
+
+  // Sync active filters back into URL query string without triggering server navigation.
+  useEffect(() => {
+    if (!urlReadyRef.current || typeof window === "undefined") return;
+    const params = new URLSearchParams();
+    if (query.trim()) params.set("q", query.trim());
+    if (category !== "all") params.set("category", category);
+    if (scenario !== initialScenario) params.set("scenario", scenario);
+    if (network !== "all") params.set("network", network);
+    if (custody !== "all") params.set("custody", custody);
+    if (cnOnly) params.set("cn", "1");
+    if (applePayOnly) params.set("applePay", "1");
+    if (aiVerifiedOnly) params.set("ai", "1");
+    if (sortBy !== "volume") params.set("sort", sortBy);
+    const qs = params.toString();
+    const nextUrl = `${window.location.pathname}${qs ? `?${qs}` : ""}${window.location.hash}`;
+    const currentUrl = `${window.location.pathname}${window.location.search}${window.location.hash}`;
+    if (nextUrl !== currentUrl) {
+      window.history.replaceState(null, "", nextUrl);
+    }
+  }, [
+    query,
+    category,
+    scenario,
+    initialScenario,
+    network,
+    custody,
+    cnOnly,
+    applePayOnly,
+    aiVerifiedOnly,
+    sortBy,
+  ]);
+
+  const indexedCards = useMemo(
+    () =>
+      cards.map((card) => ({
+        card,
+        searchText: [
+          card.name,
+          card.issuer,
+          card.network,
+          card.custody,
+          card.category,
+          card.summaryText,
+          ...card.supportedAssets,
+        ]
+          .join(" ")
+          .toLowerCase(),
+      })),
+    [cards]
+  );
+
+  const cardBySlug = useMemo(
+    () => new Map(cards.map((c) => [c.slug, c])),
+    [cards]
+  );
+
+  const categoryCounts = useMemo(() => {
+    const counts: Record<CardCategory | "all", number> = {
+      all: 0,
+      crypto: 0,
+      neobank: 0,
+      "hk-bank": 0,
+      brokerage: 0,
+    };
+    for (const c of cards) {
+      if (c.status === "discontinued" && !showDiscontinued) continue;
+      counts.all++;
+      counts[c.category]++;
+    }
+    return counts;
+  }, [cards, showDiscontinued]);
+
+  const favoriteSet = useMemo(() => new Set(favorites), [favorites]);
 
   const scenarioOptions = useMemo(
     () => [
@@ -83,20 +222,22 @@ export function CardWallClient({
 
   const filteredCards = useMemo(() => {
     const q = query.trim().toLowerCase();
-    const list = cards.filter((card) => {
-      if (card.status === "discontinued" && !showDiscontinued && !q) return false;
-      if (scenario !== "all" && !card.scenarios.includes(scenario)) return false;
-      if (network !== "all" && card.network !== network) return false;
-      if (custody !== "all" && card.custody !== custody) return false;
+    const list: CardWallItem[] = [];
+    for (const { card, searchText } of indexedCards) {
+      if (card.status === "discontinued" && !showDiscontinued && !q) continue;
+      if (category !== "all" && card.category !== category) continue;
+      if (scenario !== "all" && !card.scenarios.includes(scenario)) continue;
+      if (network !== "all" && card.network !== network) continue;
+      if (custody !== "all" && card.custody !== custody) continue;
       if (
         cnOnly &&
         card.eligibility.cnEligibility !== "supported" &&
         card.eligibility.cnEligibility !== "passport-only"
       ) {
-        return false;
+        continue;
       }
-      if (applePayOnly && !card.wallets.applePay) return false;
-      if (savedOnly && !favorites.includes(card.slug)) return false;
+      if (applePayOnly && !card.wallets.applePay) continue;
+      if (savedOnly && !favoriteSet.has(card.slug)) continue;
       if (
         aiVerifiedOnly &&
         !(
@@ -104,38 +245,44 @@ export function CardWallClient({
           card.aiSaasMatrix.claude === "verified"
         )
       ) {
-        return false;
+        continue;
       }
-      if (q) {
-        const haystack = [
-          card.name,
-          card.issuer,
-          card.network,
-          card.custody,
-          card.summaryText,
-          ...card.supportedAssets,
-        ]
-          .join(" ")
-          .toLowerCase();
-        if (!haystack.includes(q)) return false;
-      }
-      return true;
-    });
+      if (q && !searchText.includes(q)) continue;
+      list.push(card);
+    }
 
-    return [...list].sort((a, b) => {
+    return list.sort((a, b) => {
       if (sortBy === "cashback") {
-        return b.rewards.baseCashbackPct - a.rewards.baseCashbackPct;
+        const aUnv = isFieldUnverified(a, "cashback") ? 1 : 0;
+        const bUnv = isFieldUnverified(b, "cashback") ? 1 : 0;
+        if (aUnv !== bUnv) return aUnv - bUnv;
+        const cbDiff = b.rewards.baseCashbackPct - a.rewards.baseCashbackPct;
+        if (cbDiff !== 0) return cbDiff;
+        return a.maintenanceTier - b.maintenanceTier;
       }
       if (sortBy === "lowest-fee") {
+        const aUnv = isFieldUnverified(a, "fx") ? 1 : 0;
+        const bUnv = isFieldUnverified(b, "fx") ? 1 : 0;
+        if (aUnv !== bUnv) return aUnv - bUnv;
         const feeA = a.fees.cryptoConversionPct + a.fees.fxNonUsdPct;
         const feeB = b.fees.cryptoConversionPct + b.fees.fxNonUsdPct;
-        return feeA - feeB;
+        if (feeA !== feeB) return feeA - feeB;
+        return a.maintenanceTier - b.maintenanceTier;
       }
-      return (b.monthlyVolumeUsd ?? 0) - (a.monthlyVolumeUsd ?? 0);
+      const volDiff = (b.monthlyVolumeUsd ?? 0) - (a.monthlyVolumeUsd ?? 0);
+      if (volDiff !== 0) return volDiff;
+      if (a.maintenanceTier !== b.maintenanceTier) {
+        return a.maintenanceTier - b.maintenanceTier;
+      }
+      const aUnvCount = a.unverifiedFields?.length ?? 0;
+      const bUnvCount = b.unverifiedFields?.length ?? 0;
+      if (aUnvCount !== bUnvCount) return aUnvCount - bUnvCount;
+      return a.name.localeCompare(b.name, "en");
     });
   }, [
-    cards,
+    indexedCards,
     query,
+    category,
     scenario,
     network,
     custody,
@@ -144,7 +291,7 @@ export function CardWallClient({
     aiVerifiedOnly,
     savedOnly,
     showDiscontinued,
-    favorites,
+    favoriteSet,
     sortBy,
   ]);
 
@@ -152,6 +299,7 @@ export function CardWallClient({
     setVisibleCount(PAGE_SIZE);
   }, [
     query,
+    category,
     scenario,
     network,
     custody,
@@ -170,46 +318,49 @@ export function CardWallClient({
   const remainingCount = Math.max(0, filteredCards.length - visibleCards.length);
 
   const toggleCompare = (slug: string) => {
-    const card = cards.find((c) => c.slug === slug);
-    setSelectedSlugs((prev) => {
-      if (prev.includes(slug)) {
-        if (card) {
-          toast.info(
-            locale === "zh"
-              ? `已移出对比：${card.name}`
-              : `Removed ${card.name} from compare`
-          );
-        }
-        return prev.filter((s) => s !== slug);
-      }
-      if (prev.length >= 4) {
-        toast.warning(
-          locale === "zh"
-            ? "最多同时对比 4 张卡"
-            : "You can compare up to 4 cards at once"
-        );
-        return prev;
-      }
+    const card = cardBySlug.get(slug);
+    if (selectedSlugs.includes(slug)) {
+      setSelectedSlugs((prev) => prev.filter((s) => s !== slug));
       if (card) {
-        toast.success(
+        toast.info(
           locale === "zh"
-            ? `已加入对比：${card.name}`
-            : `Added ${card.name} to compare`
+            ? `已移出对比：${card.name}`
+            : `Removed ${card.name} from compare`
         );
       }
-      return [...prev, slug];
-    });
+      return;
+    }
+    if (selectedSlugs.length >= 4) {
+      toast.warning(
+        locale === "zh"
+          ? "最多同时对比 4 张卡"
+          : "You can compare up to 4 cards at once"
+      );
+      return;
+    }
+    setSelectedSlugs((prev) =>
+      prev.includes(slug) || prev.length >= 4 ? prev : [...prev, slug]
+    );
+    if (card) {
+      toast.success(
+        locale === "zh"
+          ? `已加入对比：${card.name}`
+          : `Added ${card.name} to compare`
+      );
+    }
   };
 
   const resetFilters = () => {
     setQuery("");
-    setScenario("all");
+    setCategory("all");
+    setScenario(initialScenario);
     setNetwork("all");
     setCustody("all");
     setCnOnly(false);
     setApplePayOnly(false);
     setAiVerifiedOnly(false);
     setSavedOnly(false);
+    setSortBy("volume");
   };
 
   const handleGoCompare = () => {
@@ -218,7 +369,8 @@ export function CardWallClient({
 
   const hasActiveFilter =
     query !== "" ||
-    scenario !== "all" ||
+    category !== "all" ||
+    scenario !== initialScenario ||
     network !== "all" ||
     custody !== "all" ||
     cnOnly ||
@@ -233,7 +385,44 @@ export function CardWallClient({
     <div className="space-y-4 min-w-0">
       {/* Compact, zero-bloat Fintech Filter Bar */}
       <div className="rounded-2xl surface-card p-3 sm:p-4 space-y-3 min-w-0">
-        {/* Single-row horizontally scrollable scenario pills (never wraps into a stadium blob) */}
+        {/* Category selector rail (Crypto / Neobank / HK Bank / Brokerage) */}
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-100 dark:border-zinc-800/80 pb-2.5">
+          <div
+            role="group"
+            aria-label={locale === "zh" ? "卡片品类" : "Card category"}
+            className="flex items-center gap-1.5 overflow-x-auto no-scrollbar -mx-0.5 px-0.5"
+          >
+            {CATEGORY_TABS.map((tab) => {
+              const active = category === tab.value;
+              return (
+                <button
+                  key={tab.value}
+                  type="button"
+                  aria-pressed={active}
+                  onClick={() => setCategory(tab.value)}
+                  className={`shrink-0 inline-flex h-7 items-center gap-1.5 rounded-lg px-2.5 text-[11px] font-semibold transition-[background-color,color,transform] duration-150 active:scale-[0.97] ${
+                    active
+                      ? "bg-emerald-600 text-white"
+                      : "bg-zinc-100/80 dark:bg-zinc-800/70 text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-100"
+                  }`}
+                >
+                  <span>{tab.label[locale]}</span>
+                  <span
+                    className={`tabular-nums text-[10px] ${
+                      active
+                        ? "text-emerald-100"
+                        : "text-zinc-400 dark:text-zinc-500"
+                    }`}
+                  >
+                    {categoryCounts[tab.value]}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Single-row horizontally scrollable scenario pills */}
         <div
           role="tablist"
           aria-label={locale === "zh" ? "场景筛选" : "Scenario filter"}
@@ -290,7 +479,7 @@ export function CardWallClient({
               aria-label={locale === "zh" ? "卡组织" : "Network"}
               value={network}
               onChange={(e) =>
-                setNetwork(e.target.value as "all" | "Visa" | "Mastercard")
+                setNetwork(e.target.value as "all" | CardNetwork)
               }
               className={selectClass}
             >
@@ -299,6 +488,10 @@ export function CardWallClient({
               </option>
               <option value="Visa">Visa</option>
               <option value="Mastercard">Mastercard</option>
+              <option value="Amex">Amex</option>
+              <option value="UnionPay">UnionPay</option>
+              <option value="JCB">JCB</option>
+              <option value="Discover">Discover</option>
             </select>
             <ChevronDown className="pointer-events-none absolute right-2 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-zinc-400" />
           </div>
@@ -659,7 +852,13 @@ export function CardWallClient({
                   rel="noopener noreferrer sponsored"
                   className="inline-flex h-8 items-center justify-center gap-1 rounded-lg bg-zinc-950 dark:bg-zinc-100 px-3 text-xs font-semibold text-white dark:text-zinc-950 hover:bg-zinc-800 dark:hover:bg-zinc-200 transition-[background-color,transform] duration-150 active:scale-[0.97] shrink-0"
                 >
-                  <span>{t.card.apply}</span>
+                  <span>
+                    {affiliate.isSearchFallback
+                      ? locale === "zh"
+                        ? "搜索官网"
+                        : "Official"
+                      : t.card.apply}
+                  </span>
                   <ArrowUpRight className="h-3.5 w-3.5" />
                 </a>
               </div>
@@ -725,7 +924,7 @@ export function CardWallClient({
                   {selectedSlugs.length} {t.compareBar.selected}
                 </span>
                 {selectedSlugs.map((slug) => {
-                  const c = cards.find((x) => x.slug === slug);
+                  const c = cardBySlug.get(slug);
                   if (!c) return null;
                   return (
                     <span

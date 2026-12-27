@@ -9,6 +9,8 @@ export const dynamic = "force-static";
 export function GET() {
   const base = SITE_CONFIG.siteUrl;
 
+  const activeCount = CRYPTO_CARDS.filter((c) => c.status === "active").length;
+
   const lines = [
     `# ${SITE_CONFIG.brandName} (${SITE_CONFIG.domain})`,
     "",
@@ -16,7 +18,7 @@ export function GET() {
     "",
     `## About ${SITE_CONFIG.brandName}`,
     `- Bilingual global platform: English (${base}/) and Simplified Chinese (${base}/zh)`,
-    `- Live audited catalog: ${CRYPTO_CARDS.length} active crypto cards & stablecoin U-cards`,
+    `- Live audited catalog: ${CRYPTO_CARDS.length} total cards (${activeCount} active) across crypto cards, stablecoin U-cards, neobanks, HK banks & brokerages`,
     `- Last verified: ${SITE_CONFIG.dataUpdatedLabel.en}`,
     `- Full structured dataset: ${base}/llms-full.txt`,
     "",

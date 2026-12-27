@@ -6,16 +6,25 @@ import { ArrowUpRight, X } from "lucide-react";
 import { getCardArtworkUrl } from "@/data/card-artworks";
 import { localePath } from "@/lib/i18n";
 import type { CryptoCard, Locale } from "@/types/card";
-import { CardVisual } from "./CardVisual";
+import { CardVisual, type CardVisualData } from "./CardVisual";
 import styles from "./CalculatorCard.module.css";
 
-type CardProps = { card: CryptoCard; locale: Locale };
+type CardProps = { card: CardVisualData; locale: Locale };
+
+const MINI_NETWORK_LABEL: Record<CardVisualData["network"], string | null> = {
+  Visa: "VISA",
+  Mastercard: null,
+  Amex: "AMEX",
+  UnionPay: "UP",
+  Discover: "DISC",
+  JCB: "JCB",
+};
 
 export const CalculatorCard = memo(function CalculatorCard({
   card,
   locale,
   onPreview,
-}: CardProps & { onPreview: (card: CryptoCard) => void }) {
+}: CardProps & { onPreview: (card: CardVisualData) => void }) {
   const { visual, slug, issuerId, issuer, network, name } = card;
   const [failed, setFailed] = useState(false);
   const artwork = getCardArtworkUrl(slug, issuerId, visual.imageUrl);
@@ -47,9 +56,7 @@ export const CalculatorCard = memo(function CalculatorCard({
       ) : (
         <span aria-hidden="true" className={styles.face}>
           {(visual.monogram || issuer).slice(0, 3).toUpperCase()}
-          <span className={styles.network}>
-            {network === "Visa" ? "VISA" : null}
-          </span>
+          <span className={styles.network}>{MINI_NETWORK_LABEL[network]}</span>
         </span>
       )}
     </button>

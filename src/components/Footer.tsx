@@ -2,7 +2,7 @@ import Link from "next/link";
 import type { Locale } from "@/types/card";
 import { SITE_CONFIG } from "@/config/site";
 import { UI_COPY, localePath } from "@/lib/i18n";
-import { SCENARIOS } from "@/data/cards";
+import { SCENARIOS } from "@/data/scenarios";
 import { BrandLogo } from "@/components/BrandLogo";
 
 interface FooterProps {

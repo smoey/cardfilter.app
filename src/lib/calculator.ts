@@ -1,4 +1,10 @@
-import type { CryptoCard } from "@/types/card";
+import type {
+  CardCategory,
+  CardStatus,
+  CnEligibility,
+  CryptoCard,
+  UnverifiedField,
+} from "@/types/card";
 
 export interface CalculatorInput {
   monthlyUsdSpend: number;
@@ -11,6 +17,31 @@ export type CardRates = {
   fees: Omit<CryptoCard["fees"], "atmFeeNote">;
   rewards: Pick<CryptoCard["rewards"], "baseCashbackPct" | "monthlyCapUsd">;
 };
+
+export type CalculatorRankableCard = CardRates & {
+  status?: CardStatus;
+  category?: CardCategory;
+  minStakeUsd?: number;
+  unverifiedFields?: UnverifiedField[];
+  eligibility?: { cnEligibility: CnEligibility };
+  name?: string;
+  issuer?: string;
+};
+
+export interface CalculatorFilterOptions {
+  /** Exclude discontinued, waitlist, and watchlist cards (default: true) */
+  activeOnly?: boolean;
+  /** Exclude cards with unverified fee or cashback fields (default: true) */
+  excludeUnverifiedFees?: boolean;
+  /** Exclude cards requiring high token lockups / staking (default: true) */
+  excludeHighStake?: boolean;
+  /** Only include CN / passport friendly cards (default: false) */
+  cnOnly?: boolean;
+  /** Filter by product category (default: "all") */
+  category?: CardCategory | "all";
+  /** Optional text query matching name or issuer */
+  query?: string;
+}
 
 export interface CardEconomicsResult<T extends CardRates = CryptoCard> {
   card: T;
@@ -31,6 +62,7 @@ export function calculateCardEconomics<T extends CardRates>(
   input: CalculatorInput,
 ): CardEconomicsResult<T> {
   const months = input.months ?? 12;
+  const years = months / 12;
   const monthlyTotal =
     Math.max(0, input.monthlyUsdSpend) + Math.max(0, input.monthlyNonUsdSpend);
   const annualUsdSpend = Math.max(0, input.monthlyUsdSpend) * months;
@@ -43,7 +75,7 @@ export function calculateCardEconomics<T extends CardRates>(
       : card.fees.virtualIssuanceUsd;
 
   const annualFixedFees =
-    card.fees.annualFeeUsd + card.fees.monthlyFeeUsd * months;
+    card.fees.annualFeeUsd * years + card.fees.monthlyFeeUsd * months;
 
   const conversionCost = annualSpend * (card.fees.cryptoConversionPct / 100);
   const fxCost =
@@ -82,11 +114,51 @@ export function calculateCardEconomics<T extends CardRates>(
   };
 }
 
-export function rankCardsByNetReturn(
-  cards: CryptoCard[],
+export function rankCardsByNetReturn<T extends CalculatorRankableCard>(
+  cards: T[],
   input: CalculatorInput,
-): CardEconomicsResult[] {
+  options: CalculatorFilterOptions = {},
+): CardEconomicsResult<T>[] {
+  const {
+    activeOnly = true,
+    excludeUnverifiedFees = true,
+    excludeHighStake = true,
+    cnOnly = false,
+    category = "all",
+    query = "",
+  } = options;
+  const q = query.trim().toLowerCase();
+
   return cards
+    .filter((card) => {
+      if (activeOnly && card.status && card.status !== "active") return false;
+      if (
+        excludeUnverifiedFees &&
+        card.unverifiedFields?.some((field) => field !== "kyc")
+      ) {
+        return false;
+      }
+      if (excludeHighStake && (card.minStakeUsd ?? 0) > 0) return false;
+      if (input.needPhysical && card.fees.physicalIssuanceUsd === null) {
+        return false;
+      }
+      if (category !== "all" && (card.category ?? "crypto") !== category) {
+        return false;
+      }
+      if (cnOnly && card.eligibility) {
+        if (
+          card.eligibility.cnEligibility !== "supported" &&
+          card.eligibility.cnEligibility !== "passport-only"
+        ) {
+          return false;
+        }
+      }
+      if (q) {
+        const hay = `${card.name ?? ""} ${card.issuer ?? ""}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    })
     .map((card) => calculateCardEconomics(card, input))
     .sort((a, b) => b.netAnnualUsd - a.netAnnualUsd);
 }

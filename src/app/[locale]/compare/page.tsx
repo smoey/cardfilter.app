@@ -4,8 +4,13 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { ArrowRight } from "lucide-react";
 import { POPULAR_COMPARE_PAIRS, getCardBySlug } from "@/data/cards";
+import { toCompareCardItem } from "@/lib/card-catalog";
 import { isValidLocale, UI_COPY, localePath } from "@/lib/i18n";
+import { buildBreadcrumbSchema, buildPageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
 import { CompareFromQuery } from "@/components/CompareClient";
+
+const DEFAULT_SLUGS = ["etherfi-cash", "redotpay", "kast-card"];
 
 export async function generateMetadata({
   params,
@@ -15,17 +20,12 @@ export async function generateMetadata({
   const { locale } = await params;
   if (!isValidLocale(locale)) return {};
   const t = UI_COPY[locale].comparePage;
-  return {
+  return buildPageMetadata({
+    locale,
+    path: "/compare",
     title: t.title,
     description: t.subtitle,
-    alternates: {
-      canonical: `${localePath(locale, "/compare")}`,
-      languages: {
-        en: "/compare",
-        zh: "/zh/compare",
-      },
-    },
-  };
+  });
 }
 
 export default async function ComparePage({
@@ -37,9 +37,20 @@ export default async function ComparePage({
   if (!isValidLocale(locale)) notFound();
 
   const t = UI_COPY[locale].comparePage;
+  const defaultCards = DEFAULT_SLUGS.map((slug) => getCardBySlug(slug))
+    .filter((c): c is NonNullable<typeof c> => Boolean(c))
+    .map(toCompareCardItem);
+  const breadcrumb = buildBreadcrumbSchema([
+    { name: locale === "zh" ? "首页" : "Home", url: localePath(locale, "/") },
+    {
+      name: locale === "zh" ? "对比工具" : "Compare",
+      url: localePath(locale, "/compare"),
+    },
+  ]);
 
   return (
     <div className="mx-auto max-w-6xl px-3.5 py-4 sm:px-6 sm:py-6 space-y-6 sm:space-y-8 min-w-0">
+      <JsonLd data={breadcrumb} />
       <section className="rounded-2xl lg-backdrop-hero p-4 sm:p-6 space-y-2">
         <div className="inline-flex items-center gap-2 text-[11px] font-medium text-zinc-500 dark:text-zinc-400">
           <span className="inline-flex h-1.5 w-1.5 rounded-full bg-emerald-500" />
@@ -54,7 +65,7 @@ export default async function ComparePage({
       </section>
 
       <Suspense fallback={<div className="min-h-96 animate-pulse rounded-2xl bg-zinc-500/10" aria-busy="true" />}>
-        <CompareFromQuery locale={locale} />
+        <CompareFromQuery defaultCards={defaultCards} locale={locale} />
       </Suspense>
 
       <section className="space-y-3">

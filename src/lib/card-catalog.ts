@@ -43,12 +43,17 @@ export interface CardWallItem {
   name: CryptoCard["name"];
   issuer: CryptoCard["issuer"];
   issuerId?: CryptoCard["issuerId"];
+  category: CardCategory;
+  maintenanceTier: MaintenanceTier;
   network: CryptoCard["network"];
   cardType: CryptoCard["cardType"];
   custody: CryptoCard["custody"];
   status: CryptoCard["status"];
   verifiedAt: CryptoCard["verifiedAt"];
   monthlyVolumeUsd: CryptoCard["monthlyVolumeUsd"];
+  minStakeUsd?: CryptoCard["minStakeUsd"];
+  pricingUrl?: CryptoCard["pricingUrl"];
+  termsUrl?: CryptoCard["termsUrl"];
   unverifiedFields?: CryptoCard["unverifiedFields"];
   visual: CryptoCard["visual"];
   summaryText: string;
@@ -86,13 +91,18 @@ export function toCardWallItems(
     name: card.name,
     issuer: card.issuer,
     issuerId: card.issuerId,
+    category: getCardCategory(card),
+    maintenanceTier: getMaintenanceTier(card),
     network: card.network,
     cardType: card.cardType,
     custody: card.custody,
     status: card.status,
     verifiedAt: card.verifiedAt,
     monthlyVolumeUsd: card.monthlyVolumeUsd,
-    unverifiedFields: card.unverifiedFields,
+    ...(card.minStakeUsd !== undefined ? { minStakeUsd: card.minStakeUsd } : {}),
+    ...(card.pricingUrl ? { pricingUrl: card.pricingUrl } : {}),
+    ...(card.termsUrl ? { termsUrl: card.termsUrl } : {}),
+    ...(card.unverifiedFields ? { unverifiedFields: card.unverifiedFields } : {}),
     visual: card.visual,
     summaryText: card.summary[locale],
     supportedAssets: card.supportedAssets,
@@ -117,6 +127,180 @@ export function toCardWallItems(
     aiSaasMatrix: {
       chatgpt: card.aiSaasMatrix.chatgpt,
       claude: card.aiSaasMatrix.claude,
+    },
+  }));
+}
+
+/**
+ * Slimmed-down projection for /calculator and /tools/net-cashback.
+ * Drops all bilingual prose (summaries, pros, gotchas, notes), cutting RSC payload by ~80%.
+ */
+export interface CalculatorCardItem {
+  slug: CryptoCard["slug"];
+  name: CryptoCard["name"];
+  issuer: CryptoCard["issuer"];
+  issuerId?: CryptoCard["issuerId"];
+  category: CardCategory;
+  network: CryptoCard["network"];
+  cardType: CryptoCard["cardType"];
+  custody: CryptoCard["custody"];
+  status: CryptoCard["status"];
+  minStakeUsd?: CryptoCard["minStakeUsd"];
+  pricingUrl?: CryptoCard["pricingUrl"];
+  termsUrl?: CryptoCard["termsUrl"];
+  unverifiedFields?: CryptoCard["unverifiedFields"];
+  visual: CryptoCard["visual"];
+  fees: Omit<CryptoCard["fees"], "atmFeeNote">;
+  rewards: Pick<CryptoCard["rewards"], "baseCashbackPct" | "monthlyCapUsd">;
+  eligibility: {
+    cnEligibility: CryptoCard["eligibility"]["cnEligibility"];
+  };
+}
+
+export function toCalculatorItems(cards: CryptoCard[]): CalculatorCardItem[] {
+  return cards.map((card) => {
+    const { atmFeeNote: _atm, ...fees } = card.fees;
+    return {
+      slug: card.slug,
+      name: card.name,
+      issuer: card.issuer,
+      issuerId: card.issuerId,
+      category: getCardCategory(card),
+      network: card.network,
+      cardType: card.cardType,
+      custody: card.custody,
+      status: card.status,
+      ...(card.minStakeUsd !== undefined ? { minStakeUsd: card.minStakeUsd } : {}),
+      ...(card.pricingUrl ? { pricingUrl: card.pricingUrl } : {}),
+      ...(card.termsUrl ? { termsUrl: card.termsUrl } : {}),
+      ...(card.unverifiedFields ? { unverifiedFields: card.unverifiedFields } : {}),
+      visual: card.visual,
+      fees,
+      rewards: {
+        baseCashbackPct: card.rewards.baseCashbackPct,
+        monthlyCapUsd: card.rewards.monthlyCapUsd,
+      },
+      eligibility: {
+        cnEligibility: card.eligibility.cnEligibility,
+      },
+    };
+  });
+}
+
+/**
+ * Slimmed-down projection for /compare and /compare-index.json.
+ * Contains only the scalar metrics rendered in the comparison matrix (~85% smaller than full CryptoCard).
+ */
+export interface CompareCardItem {
+  slug: CryptoCard["slug"];
+  name: CryptoCard["name"];
+  issuer: CryptoCard["issuer"];
+  issuerId?: CryptoCard["issuerId"];
+  category: CardCategory;
+  network: CryptoCard["network"];
+  cardType: CryptoCard["cardType"];
+  custody: CryptoCard["custody"];
+  status: CryptoCard["status"];
+  monthlyVolumeUsd: CryptoCard["monthlyVolumeUsd"];
+  minStakeUsd?: CryptoCard["minStakeUsd"];
+  pricingUrl?: CryptoCard["pricingUrl"];
+  termsUrl?: CryptoCard["termsUrl"];
+  unverifiedFields?: CryptoCard["unverifiedFields"];
+  visual: CryptoCard["visual"];
+  fees: Omit<CryptoCard["fees"], "atmFeeNote">;
+  rewards: Omit<CryptoCard["rewards"], "note">;
+  eligibility: {
+    cnEligibility: CryptoCard["eligibility"]["cnEligibility"];
+  };
+  wallets: CryptoCard["wallets"];
+  aiSaasMatrix: CryptoCard["aiSaasMatrix"];
+}
+
+export function toCompareCardItem(card: CryptoCard): CompareCardItem {
+  const { atmFeeNote: _atm, ...fees } = card.fees;
+  const { note: _note, ...rewards } = card.rewards;
+  return {
+    slug: card.slug,
+    name: card.name,
+    issuer: card.issuer,
+    issuerId: card.issuerId,
+    category: getCardCategory(card),
+    network: card.network,
+    cardType: card.cardType,
+    custody: card.custody,
+    status: card.status,
+    monthlyVolumeUsd: card.monthlyVolumeUsd,
+    ...(card.minStakeUsd !== undefined ? { minStakeUsd: card.minStakeUsd } : {}),
+    ...(card.pricingUrl ? { pricingUrl: card.pricingUrl } : {}),
+    ...(card.termsUrl ? { termsUrl: card.termsUrl } : {}),
+    ...(card.unverifiedFields ? { unverifiedFields: card.unverifiedFields } : {}),
+    visual: card.visual,
+    fees,
+    rewards,
+    eligibility: {
+      cnEligibility: card.eligibility.cnEligibility,
+    },
+    wallets: card.wallets,
+    aiSaasMatrix: card.aiSaasMatrix,
+  };
+}
+
+/**
+ * Slimmed-down projection for /favorites.
+ */
+export interface FavoriteCardItem {
+  slug: CryptoCard["slug"];
+  name: CryptoCard["name"];
+  issuer: CryptoCard["issuer"];
+  issuerId?: CryptoCard["issuerId"];
+  network: CryptoCard["network"];
+  cardType: CryptoCard["cardType"];
+  custody: CryptoCard["custody"];
+  status: CryptoCard["status"];
+  pricingUrl?: CryptoCard["pricingUrl"];
+  termsUrl?: CryptoCard["termsUrl"];
+  visual: CryptoCard["visual"];
+  summaryText: string;
+  fees: {
+    annualFeeUsd: number;
+    cryptoConversionPct: number;
+    fxNonUsdPct: number;
+  };
+  rewards: {
+    baseCashbackPct: number;
+  };
+  eligibility: {
+    cnEligibility: CryptoCard["eligibility"]["cnEligibility"];
+  };
+}
+
+export function toFavoriteItems(
+  cards: CryptoCard[],
+  locale: Locale
+): FavoriteCardItem[] {
+  return cards.map((card) => ({
+    slug: card.slug,
+    name: card.name,
+    issuer: card.issuer,
+    issuerId: card.issuerId,
+    network: card.network,
+    cardType: card.cardType,
+    custody: card.custody,
+    status: card.status,
+    ...(card.pricingUrl ? { pricingUrl: card.pricingUrl } : {}),
+    ...(card.termsUrl ? { termsUrl: card.termsUrl } : {}),
+    visual: card.visual,
+    summaryText: card.summary[locale],
+    fees: {
+      annualFeeUsd: card.fees.annualFeeUsd,
+      cryptoConversionPct: card.fees.cryptoConversionPct,
+      fxNonUsdPct: card.fees.fxNonUsdPct,
+    },
+    rewards: {
+      baseCashbackPct: card.rewards.baseCashbackPct,
+    },
+    eligibility: {
+      cnEligibility: card.eligibility.cnEligibility,
     },
   }));
 }

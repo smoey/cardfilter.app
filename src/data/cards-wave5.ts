@@ -29,6 +29,7 @@ interface Wave5Seed {
   pricingUrl?: string;
   unverifiedFields?: UnverifiedField[];
   replacementSlugs?: string[];
+  minStakeUsd?: number;
   monthlyVolumeUsd?: number | null;
   bgStyle: string;
   accent: string;
@@ -92,6 +93,7 @@ function buildWave5Card(s: Wave5Seed): CryptoCard {
     pricingUrl: s.pricingUrl,
     unverifiedFields: s.unverifiedFields,
     replacementSlugs: s.replacementSlugs,
+    ...(s.minStakeUsd !== undefined ? { minStakeUsd: s.minStakeUsd } : {}),
     monthlyVolumeUsd: s.monthlyVolumeUsd ?? null,
     visual: {
       bgStyle: s.bgStyle,
@@ -402,6 +404,7 @@ const WAVE5_SEEDS: Wave5Seed[] = [
     network: "Visa",
     cardType: "prepaid",
     custody: "custodial",
+    minStakeUsd: 5000,
     bgStyle: "linear-gradient(135deg, #064E3B 0%, #059669 52%, #1E1B4B 135%)",
     accent: "#34D399",
     chipStyle: "silver",
@@ -1310,7 +1313,7 @@ const WAVE5_SEEDS: Wave5Seed[] = [
     tierName: "Platinum",
     category: "neobank",
     maintenanceTier: 2,
-    network: "Visa",
+    network: "Amex",
     cardType: "credit",
     custody: "custodial",
     bgStyle: "linear-gradient(135deg, #3F3F46 0%, #A1A1AA 48%, #E4E4E7 115%)",
@@ -1359,7 +1362,7 @@ const WAVE5_SEEDS: Wave5Seed[] = [
     tierName: "Gold",
     category: "neobank",
     maintenanceTier: 2,
-    network: "Visa",
+    network: "Amex",
     cardType: "credit",
     custody: "custodial",
     bgStyle: "linear-gradient(135deg, #78350F 0%, #D97706 48%, #FDE047 125%)",
@@ -2062,7 +2065,7 @@ const WAVE5_SEEDS: Wave5Seed[] = [
     tierName: "Pulse UnionPay",
     category: "hk-bank",
     maintenanceTier: 2,
-    network: "Mastercard",
+    network: "UnionPay",
     cardType: "credit",
     custody: "custodial",
     bgStyle: "linear-gradient(135deg, #18181B 0%, #991B1B 48%, #F43F5E 125%)",

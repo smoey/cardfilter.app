@@ -5,7 +5,13 @@ export interface LocalizedText {
   zh: string;
 }
 
-export type CardNetwork = "Visa" | "Mastercard";
+export type CardNetwork =
+  | "Visa"
+  | "Mastercard"
+  | "Amex"
+  | "UnionPay"
+  | "Discover"
+  | "JCB";
 export type CustodyType = "self-custody" | "custodial" | "hybrid";
 export type CardType = "debit" | "credit" | "prepaid";
 export type CardStatus = "active" | "waitlist" | "discontinued" | "watchlist";
@@ -62,6 +68,8 @@ export interface CryptoCard {
   unverifiedFields?: UnverifiedField[];
   /** Recommended active alternative card slugs when status === "discontinued" */
   replacementSlugs?: string[];
+  /** Mandatory token lockup / staking threshold in USD required to unlock the listed tier (e.g. CRO lockup) */
+  minStakeUsd?: number;
   monthlyVolumeUsd: number | null;
   visual: {
     /** Optional explicit official card-face image path (auto-mapped from public/cards/<slug>.webp when omitted) */

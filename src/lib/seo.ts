@@ -1,7 +1,14 @@
 import type { Metadata } from "next";
-import type { CryptoCard, Locale } from "@/types/card";
+import type { CryptoCard, Locale, MerchantSupport } from "@/types/card";
 import { SITE_CONFIG } from "@/config/site";
 import type { GuideArticle } from "@/data/guides";
+
+const ZH_MERCHANT_STATUS: Record<MerchantSupport, string> = {
+  verified: "实测可用",
+  partial: "部分可用（视卡段而定）",
+  blocked: "易风控拒付",
+  untested: "待实测",
+};
 
 export function buildPageMetadata({
   locale,
@@ -11,6 +18,7 @@ export function buildPageMetadata({
   type = "website",
   publishedTime,
   modifiedTime,
+  ogImage,
 }: {
   locale: Locale;
   path: string;
@@ -19,11 +27,17 @@ export function buildPageMetadata({
   type?: "website" | "article";
   publishedTime?: string;
   modifiedTime?: string;
+  ogImage?: string;
 }): Metadata {
   const cleanPath = path === "/" ? "" : path;
   const enUrl = cleanPath ? `${SITE_CONFIG.siteUrl}${cleanPath}` : SITE_CONFIG.siteUrl;
   const zhUrl = `${SITE_CONFIG.siteUrl}/zh${cleanPath}`;
   const canonicalUrl = locale === "zh" ? zhUrl : enUrl;
+  const resolvedImage = ogImage
+    ? ogImage.startsWith("http")
+      ? ogImage
+      : `${SITE_CONFIG.siteUrl}${ogImage}`
+    : undefined;
 
   return {
     title,
@@ -44,6 +58,9 @@ export function buildPageMetadata({
       description,
       locale: locale === "zh" ? "zh_CN" : "en_US",
       alternateLocale: locale === "zh" ? ["en_US"] : ["zh_CN"],
+      ...(resolvedImage
+        ? { images: [{ url: resolvedImage, width: 1200, height: 630, alt: title }] }
+        : {}),
       ...(type === "article" && publishedTime ? { publishedTime } : {}),
       ...(type === "article" && modifiedTime ? { modifiedTime } : {}),
     },
@@ -52,6 +69,7 @@ export function buildPageMetadata({
       site: SITE_CONFIG.twitterHandle,
       title,
       description,
+      ...(resolvedImage ? { images: [resolvedImage] } : {}),
     },
   };
 }
@@ -62,7 +80,7 @@ export function buildOrganizationSchema() {
     "@type": "Organization",
     name: SITE_CONFIG.brandName,
     url: SITE_CONFIG.siteUrl,
-    logo: `${SITE_CONFIG.siteUrl}/opengraph-image`,
+    logo: `${SITE_CONFIG.siteUrl}/apple-icon`,
     sameAs: [`https://x.com/${SITE_CONFIG.twitterHandle.replace("@", "")}`],
     description: SITE_CONFIG.description.en,
   };
@@ -120,7 +138,7 @@ export function buildCardFaqs(card: CryptoCard, locale: Locale) {
       },
       {
         q: `${card.name} 支持 ChatGPT、Claude 和 Apple Pay 吗？`,
-        a: `在 CardFilter 实测中，${card.name} 对 ChatGPT/OpenAI 状态为「${card.aiSaasMatrix.chatgpt}」，Claude 状态为「${card.aiSaasMatrix.claude}」，Apple Pay 支持状态为「${card.wallets.applePay ? "支持" : "暂不支持"}」，微信/支付宝绑卡状态为「${card.wallets.alipayWechat}」。`,
+        a: `在 CardFilter 实测中，${card.name} 对 ChatGPT/OpenAI 状态为「${ZH_MERCHANT_STATUS[card.aiSaasMatrix.chatgpt]}」，Claude 状态为「${ZH_MERCHANT_STATUS[card.aiSaasMatrix.claude]}」，Apple Pay 支持状态为「${card.wallets.applePay ? "支持" : "暂不支持"}」，微信/支付宝绑卡状态为「${ZH_MERCHANT_STATUS[card.wallets.alipayWechat]}」。`,
       },
       {
         q: `中国大陆身份或护照可以申请 ${card.name} 吗？`,

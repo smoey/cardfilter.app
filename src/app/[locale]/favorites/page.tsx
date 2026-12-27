@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { CRYPTO_CARDS } from "@/data/cards";
+import { toFavoriteItems } from "@/lib/card-catalog";
 import { isValidLocale, localePath } from "@/lib/i18n";
 import { buildBreadcrumbSchema, buildPageMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
@@ -70,7 +71,10 @@ export default async function FavoritesPage({
           </div>
         }
       >
-        <FavoritesClient allCards={CRYPTO_CARDS} locale={locale} />
+        <FavoritesClient
+          allCards={toFavoriteItems(CRYPTO_CARDS, locale)}
+          locale={locale}
+        />
       </Suspense>
     </div>
   );

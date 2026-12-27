@@ -29,6 +29,7 @@ interface Wave4Seed {
   pricingUrl?: string;
   unverifiedFields?: UnverifiedField[];
   replacementSlugs?: string[];
+  minStakeUsd?: number;
   monthlyVolumeUsd?: number | null;
   bgStyle: string;
   accent: string;
@@ -92,6 +93,7 @@ function buildWave4Card(s: Wave4Seed): CryptoCard {
     pricingUrl: s.pricingUrl,
     unverifiedFields: s.unverifiedFields,
     replacementSlugs: s.replacementSlugs,
+    ...(s.minStakeUsd !== undefined ? { minStakeUsd: s.minStakeUsd } : {}),
     monthlyVolumeUsd: s.monthlyVolumeUsd ?? null,
     visual: {
       bgStyle: s.bgStyle,
@@ -1295,6 +1297,7 @@ const WAVE4_SEEDS: Wave4Seed[] = [
     network: "Visa",
     cardType: "prepaid",
     custody: "custodial",
+    minStakeUsd: 50000,
     bgStyle: "linear-gradient(135deg, #3F3F46 0%, #A1A1AA 48%, #F4F4F5 115%)",
     accent: "#FAFAFA",
     chipStyle: "silver",
@@ -1344,6 +1347,7 @@ const WAVE4_SEEDS: Wave4Seed[] = [
     network: "Visa",
     cardType: "prepaid",
     custody: "custodial",
+    minStakeUsd: 500000,
     bgStyle: "linear-gradient(135deg, #000000 0%, #18181B 55%, #3F3F46 115%)",
     accent: "#E4E4E7",
     chipStyle: "gold",
@@ -2835,7 +2839,7 @@ const WAVE4_SEEDS: Wave4Seed[] = [
     maintenanceTier: 2,
     status: "waitlist",
     unverifiedFields: ["fx"],
-    network: "Visa",
+    network: "Amex",
     cardType: "credit",
     custody: "custodial",
     bgStyle: "linear-gradient(135deg, #001540 0%, #0052FF 55%, #93C5FD 135%)",

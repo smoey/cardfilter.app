@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
-import { setGlassTempo } from "@/components/liquid-glass";
+import { setGlassTempo } from "@/components/liquid-glass/engine";
 import { GlassToaster } from "@/components/liquid-glass/glass-toast";
 import type { Locale } from "@/types/card";
 
