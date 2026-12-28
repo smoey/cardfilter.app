@@ -1430,6 +1430,180 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
       },
     ],
   },
+  {
+    slug: "crypto-card-issuer-migration-december-2026-metamask-ledger-plutus-mosta",
+    category: "market-news",
+    publishedAt: "2026-12-28",
+    updatedAt: "2026-12-28",
+    readMinutes: 9,
+    title: {
+      en: "Changing Issuer Is Not Closing, and a Live Marketing Page Is Not Proof of Life: MetaMask UK Legacy Cards Stop Dec 29, Ledger US Cards Move Issuer Dec 31, Plutus's Parent Is in Compulsory Liquidation, and Mosta Business Cards Reach for 160 Countries",
+      zh: "换发卡方不等于关停，营销页还在不等于没清算：MetaMask 英国旧卡 12 月 29 日停用、Ledger 美国卡 12 月 31 日换发卡行、Plutus 母公司强制清算、Mosta 企业卡扩至 160 国",
+    },
+    description: {
+      en: "Checked on 28 December 2026: MetaMask's official UK migration guide says UK Virtual and Metal cards issued before 28 September 2026 stop working on 29 December, replaced by a virtual-only Immersve card spending USDC on Base after re-verification with UK ID and proof of address; Ledger and CL Card's official FAQs say US CL Cards move from Cross River Bank to Connect Financial, with the current card working until 31 December or until the new card is issued, balances staying with Coinme and platform withdrawals currently unavailable; UK records reported by multiple insolvency trackers show Plutus operator Block Code Ltd (09674279) entered compulsory liquidation on 9 December under the Official Receiver; and Mosta's 15 December announcement says its Reap-powered business cards will reach 160 countries by year-end, with fees and country list unpublished.",
+      zh: "2026 年 12 月 28 日核查：MetaMask 官方英国迁移指南称，2026 年 9 月 28 日前发行的英国虚拟卡与 Metal 卡将于 12 月 29 日停用，持卡人凭英国身份证件与住址证明重新认证后，换成仅虚拟、通过 Immersve 发行、在 Base 上花 USDC 的新卡；Ledger 与 CL Card 官方 FAQ 称，美国 CL 卡从 Cross River Bank 迁往 Connect Financial，现卡可用至 12 月 31 日或新卡发行时（以先到为准），余额留在 Coinme、平台提现目前不可用；多家破产记录追踪站转述的英国记录显示，Plutus 运营方 Block Code Ltd（09674279）已于 12 月 9 日进入强制清算、由 Official Receiver 接管；Mosta 12 月 15 日公告称，其由 Reap 支撑的企业卡将在年底覆盖 160 国，但费率与国家名单未公布。",
+    },
+    tldr: {
+      en: "Year-end card news mixes three different events that demand three different actions. An issuer migration (MetaMask UK, Ledger US) keeps your money reachable but kills the old card number on a fixed date: re-verify, accept new terms, and update every subscription and wallet token. A liquidation (Plutus's parent) is not a migration: stop funding, preserve records, and follow the Official Receiver and the actual account provider, not the marketing page. An expansion announcement (Mosta and Reap) is a target, not eligibility: 160 countries by year-end means nothing for your business until the country list, fees and onboarding requirements are published. Read the dated official notice, identify which of the three you are looking at, and act on that — not on the headline.",
+      zh: "年末的卡新闻混着三类完全不同的事件，需要三种完全不同的动作。发卡方迁移（MetaMask 英国、Ledger 美国）保住资金可达性，但旧卡号在固定日期失效：重新认证、接受新条款、更新每个订阅与钱包令牌。清算（Plutus 母公司）不是迁移：停止充值、保存记录、跟 Official Receiver 与实际账户服务商走，不要跟营销页走。扩张公告（Mosta 与 Reap）是目标，不是资格：在国家名单、费率与开户要求公布前，160 国对你的企业毫无意义。读带日期的官方通知，先分清你面对的是哪一类，再按那一类行动——不要按标题行动。",
+    },
+    relatedCards: [
+      "metamask-card",
+      "ledger-cl-card",
+      "plutus-card",
+    ],
+    sections: [
+      {
+        heading: {
+          en: "Three events, three playbooks",
+          zh: "三类事件，三套打法",
+        },
+        paragraphs: {
+          en: [
+            "December 2026 has produced shutdowns, fee changes and cashback cuts, and the last week of the year adds a quieter category: the issuer or provider behind a card changing while the brand stays the same. That is easy to misread in both directions. Treating a migration as a closure makes users abandon balances they could keep spending. Treating a liquidation as a migration makes users keep funding a company a court has already wound up. And treating an expansion press release as live eligibility makes businesses plan around countries and fees that have not been published. This article works through one verified example of each, all checked on 28 December 2026, with the two hard deadlines falling on 29 and 31 December.",
+            "The common thread is that the brand on the card is rarely the entity holding your money or issuing the card. MetaMask's UK card is moving to Immersve. Ledger's CL Card is provided by Baanx, issued in the US by Cross River Bank until now and by Connect Financial next, with balances held at Coinme. Plutus was operated by Block Code Ltd, whose fate is now a UK insolvency record. Mosta's business cards run on Reap, which Payward — Kraken's parent — acquired in 2026. In every case the useful question is not what the app is called, but who issues, who holds, who is solvent, and what date applies to you.",
+          ],
+          zh: [
+            "2026 年 12 月已经有停服、费率调整与返现收缩，年末最后一周又添一类更安静的变化：卡背后的发卡方或服务商在换，品牌却不变。这类变化两个方向都容易误读。把迁移当关停，用户会放弃本可继续花的余额；把清算当迁移，用户会继续给一家已被法院清盘的公司充值；把扩张新闻稿当现行资格，企业会围着尚未公布的国家与费率做计划。本文逐一拆解每类一个已核实案例，全部于 2026 年 12 月 28 日核查，两个硬截止分别落在 12 月 29 日与 31 日。",
+            "共同点是：卡面上的品牌很少是持有你资金或发行卡片的实体。MetaMask 英国卡迁往 Immersve。Ledger 的 CL 卡由 Baanx 提供，美国此前由 Cross River Bank 发行、接下来换 Connect Financial，余额留在 Coinme。Plutus 由 Block Code Ltd 运营，其命运如今是一条英国破产记录。Mosta 的企业卡跑在 Reap 之上，而 Reap 已于 2026 年被 Kraken 母公司 Payward 收购。每一例里有用的问题都不是 App 叫什么，而是谁发行、谁持有、谁还有偿付能力、哪个日期适用于你。",
+          ],
+        },
+      },
+      {
+        heading: {
+          en: "MetaMask UK: legacy cards stop Dec 29, Metal is not reissued",
+          zh: "MetaMask 英国：旧卡 12 月 29 日停用，Metal 不补发",
+        },
+        paragraphs: {
+          en: [
+            "MetaMask's official UK card migration guide, re-read on 28 December 2026, applies to active UK cardholders issued a Virtual or Metal card before 28 September 2026. MetaMask now partners with Immersve in the UK, and those holders must be issued a new card through the new provider. The previously issued card stops working on 29 December 2026. Metal cards are no longer available and will not work after that date; Metal holders are migrated to a virtual-only card with no annual fee, and there is no Metal replacement at this time. This is a provider swap with re-issuance, not a UK exit — but the old number, and anything billed to it, dies on schedule regardless.",
+            "The migration steps matter because they are not automatic. You open MetaMask Mobile version 8.13 or later, start from the card prompt or notifications, enter email, phone and the MetaMask account to link, then re-verify identity with an ID and proof of address of residency in the UK. The new card is managed entirely in MetaMask Mobile and spends USDC on Base, so you need ETH on Base for gas covering conversion, account delegation and spending; the flow offers to swap your old balance into USDC on Base, with network fees, or to skip that step. Only then do you receive a new number, expiry and CVV to add to Apple Pay or Google Pay. Anyone whose UK residency proof has lapsed, or who cannot pass re-verification, should treat 29 December as a hard stop and move funds accordingly. Mainland China residents are not part of this programme: it requires UK residency, and we do not provide ways around residency or KYC checks. Separately, claims that MetaMask Card closes in the US on 31 December remain tracker-reported banners, not an official dated announcement we could verify; the official position we have repeatedly read is that US sign-ups are temporarily paused.",
+          ],
+          zh: [
+            "MetaMask 官方英国卡迁移指南（2026 年 12 月 28 日复读）适用于 2026 年 9 月 28 日前获发虚拟卡或 Metal 卡的现行英国持卡人。MetaMask 如今在英国与 Immersve 合作，这些持卡人必须通过新服务商获发新卡。此前发行的卡将于 2026 年 12 月 29 日停用。Metal 卡已不再提供、该日后不可用；Metal 持卡人迁往仅虚拟、无年费的新卡，目前没有 Metal 补发。这是带重新发卡的服务商更换，不是退出英国——但旧卡号及绑在它上面的所有扣款，都会如期失效。",
+            "迁移步骤重要，因为它不是自动完成的。你要打开 MetaMask Mobile 8.13 或更高版本，从卡片提示或通知进入，填写邮箱、电话与要绑定的 MetaMask 账户，再凭身份证件与英国居住住址证明重新认证。新卡完全在 MetaMask Mobile 内管理、在 Base 上花 USDC，因此需要 Base 上的 ETH 付兑换、账户授权与消费的网络费；流程可把旧余额换成 Base 上的 USDC（收网络费），也可跳过。之后你才拿到新卡号、有效期与 CVV，再加入 Apple Pay 或 Google Pay。英国住址证明已失效、或无法通过重新认证的人，应把 12 月 29 日当硬停并相应转移资金。中国大陆居民不在此项目范围内：它要求英国居住，我们不提供绕过居住或 KYC 审查的方法。另外，MetaMask 卡将于 12 月 31 日在美国关闭的说法仍只是追踪站记录的横幅，不是我们能核实的官方带日期公告；我们反复读到的官方口径是美国新注册暂时暂停。",
+          ],
+        },
+      },
+      {
+        heading: {
+          en: "Ledger CL Card US: new issuer Dec 31, balance stays at Coinme, withdrawals unavailable",
+          zh: "Ledger CL 卡美国：12 月 31 日换发卡行，余额留在 Coinme，提现不可用",
+        },
+        paragraphs: {
+          en: [
+            "Ledger's official CL Card FAQ, re-read on 28 December 2026, carries three notices at once: the CL Card section inside Ledger Wallet is temporarily unavailable due to provider-side maintenance, so balance checks and transactions go through card.withcl.com; US cardholders are being notified that their card is moving from Cross River Bank to a new card with Connect Financial; and an earlier incident involved unauthorised access to personal information of certain US users in the Baanx-operated programme, which Ledger says has been contained, with Ledger signers, wallet and systems unaffected. The dedicated CL Card migration FAQ adds the dates: the current card works for purchases and ATM withdrawals until 31 December 2026 or until the new card is issued, whichever comes first, and purchases made before it stops still settle normally.",
+            "Two details decide how US holders should act. First, the balance stays with Coinme and can be used with the new card; nothing needs to be moved or withdrawn to migrate. Second, if you do not accept the new terms you receive no new card, the current card closes automatically on 31 December, and any remaining balance is returned by contacting support@cl-cards.com — because withdrawals are not currently available on the platform. You can still accept the terms after 31 December to get the new card, but the old card will not work in the meantime. In other words, declining is allowed but exits through a support ticket, not a self-service withdrawal, so decide before the deadline rather than after. Ledger lists the CL Card as available in the US except Vermont, Switzerland, the EEA, Argentina, Brazil, Australia, New Zealand and Canada, with 1% cashback in BTC or USDC in the US and BTC or USDT elsewhere; mainland China is not on the list. Full fees sit in the CL terms rather than the FAQ, so check the Platform Fees section for your region before assuming the migration is cost-neutral — the new issuer's fee schedule is the document that counts, and we did not verify it line by line on 28 December.",
+          ],
+          zh: [
+            "Ledger 官方 CL 卡 FAQ（2026 年 12 月 28 日复读）同时挂着三条通知：Ledger Wallet 内的 CL 卡入口因服务商侧维护暂时不可用，查余额与交易改走 card.withcl.com；美国持卡人正收到通知，卡从 Cross River Bank 迁往 Connect Financial 的新卡；此前 Baanx 运营的项目发生过涉及部分美国用户个人信息的未授权访问，Ledger 称已控制，Ledger 签名设备、钱包与系统未受影响。CL 卡专用迁移 FAQ 补上日期：现卡可用于消费与 ATM 取现至 2026 年 12 月 31 日或新卡发行时，以先到为准，停用前的消费仍正常结算。",
+            "两个细节决定美国持卡人该怎么做。第一，余额留在 Coinme，可与新卡一起使用；迁移不需要转移或提取任何东西。第二，不接受新条款就拿不到新卡，现卡于 12 月 31 日自动关闭，剩余余额通过联系 support@cl-cards.com 退回——因为平台提现目前不可用。12 月 31 日后仍可接受条款拿新卡，但期间旧卡不可用。换言之，拒绝是允许的，但出口是客服工单而非自助提现，所以要在截止前决定，不要拖到截止后。Ledger 列明 CL 卡在美国（佛蒙特州除外）、瑞士、欧洲经济区、阿根廷、巴西、澳大利亚、新西兰与加拿大可用，美国返现 1% 以 BTC 或 USDC 支付、其他地区为 BTC 或 USDT；中国大陆不在名单。完整费率在 CL 条款而非 FAQ 中，假设迁移零成本前先查你所在地区的 Platform Fees 章节——新发卡行的费率表才是算数的那份文件，我们 12 月 28 日未逐行核实它。",
+          ],
+        },
+      },
+      {
+        heading: {
+          en: "Plutus: the operator is in compulsory liquidation, whatever the homepage says",
+          zh: "Plutus：运营方已强制清算，不管主页写什么",
+        },
+        paragraphs: {
+          en: [
+            "Plutus is the counterexample. Multiple UK insolvency trackers reporting Companies House and London Gazette records state that Block Code Ltd, company number 09674279 and the operator behind Plutus, entered compulsory liquidation on 9 December 2026 following a winding-up order, with the Official Receiver appointed and the Gazette notice published on 13 December; the winding-up petition had been presented in September and published in October. We could not open the primary Companies House insolvency page directly on 28 December, so treat the case details as consistently reported public-record data rather than a document we read at source — but no source we found disputes the liquidation itself, and reviews updated on 27 December likewise found no announcement that Plutus card spending, paused since a 2026 banking-partner move, had resumed, while the marketing site still advertised cashback.",
+            "The action list for a liquidation is different from a migration. Do not top up, do not buy a subscription to unlock anything, and do not pay anyone who offers to release funds for a fee. Screenshot balances, rewards, transaction history and any support tickets while logins still work. Work out which entity actually holds each asset — a card programme's banking partner, an e-money account and a token balance can sit in three different places with three different claim routes — and follow the Official Receiver's creditor process for anything owed by Block Code Ltd itself, keeping proof of debt and identity documents ready. If you paid the company by credit card, ask your card provider about chargeback or, in the UK, Section 75 routes rather than assuming a liquidation dividend. Above all, a live homepage and an old cashback percentage are marketing artefacts, not evidence of solvency; the insolvency register outranks them.",
+          ],
+          zh: [
+            "Plutus 是反例。多家转述 Companies House 与 London Gazette 记录的英国破产追踪站称，Plutus 背后的运营方 Block Code Ltd（公司号 09674279）已于 2026 年 12 月 9 日在清盘令后进入强制清算，由 Official Receiver 接管，Gazette 公告于 12 月 13 日发布；清盘呈请 9 月提出、10 月公布。我们 12 月 28 日未能直接打开 Companies House 破产原始页，因此案件细节应视为一致转述的公开记录数据，而非我们源头读过的文件——但我们找到的来源无一质疑清算本身，12 月 27 日更新的评测同样未找到 Plutus 卡消费（自 2026 年换银行伙伴起暂停）已恢复的公告，而营销站仍在宣传返现。",
+            "清算的行动清单与迁移不同。不要充值，不要为解锁任何东西买订阅，不要向任何收费帮你放款的人付款。趁登录还能用，截图余额、奖励、交易记录与客服工单。弄清每项资产实际由哪个实体持有——卡项目的银行伙伴、电子货币账户与代币余额可能在三个地方、对应三条索赔路径——Block Code Ltd 本身欠你的部分走 Official Receiver 的债权人流程，备好债务证明与身份文件。若你曾用信用卡向该公司付款，向你的发卡行询问 chargeback 或英国的 Section 75 路径，不要指望清算分红。最重要的是：活着的主页与旧返现百分比是营销遗迹，不是偿付能力证据；破产登记的效力高于它们。",
+          ],
+        },
+      },
+      {
+        heading: {
+          en: "Mosta and Reap: 160 countries is a target, not a fee schedule",
+          zh: "Mosta 与 Reap：160 国是目标，不是费率表",
+        },
+        paragraphs: {
+          en: [
+            "On the expansion side, Mosta's official announcement of 15 December 2026 says the AI-native business banking platform is partnering with Reap to expand its business cards, joining Reap's Agentic Payments Program as a design partner. The promised capabilities are cards in 160 countries under one platform and the same controls, domestic-currency switching starting with ten currencies, and Priority Pass lounge access with further rewards planned. Rollout is phased, with 160-country coverage expected by the end of 2026 and additional programmes by early 2027. Reap, headquartered in Hong Kong, was acquired by Payward in 2026, which is why a Kraken-group issuer now sits behind a growing list of third-party card brands.",
+            "For a business reader, the gaps are the story. The announcement publishes no country list, so whether your company's incorporation or your team's residences are covered is unconfirmed; mainland-China eligibility for Mosta business accounts is likewise unconfirmed on published material. It publishes no card fees, FX margins, currency-switching costs, minimum balances or onboarding and KYC requirements, and the agentic-card work is a design-partner pilot ahead of wider release, not a product your finance team can issue to an AI agent today. None of that makes the partnership unimportant — issuer infrastructure consolidating under groups like Payward is the same force behind the migrations above — but a coverage target dated 31 December should be verified in January against the live country list and fee schedule before it enters a treasury plan. Consumer readers should also note this is a business card: it is not a personal U-card opening route.",
+          ],
+          zh: [
+            "扩张一侧，Mosta 2026 年 12 月 15 日的官方公告称，这家 AI 原生企业银行平台与 Reap 合作扩张企业卡，并作为设计伙伴加入 Reap 的 Agentic Payments Program。承诺的能力包括：在同一平台与同一套控制下覆盖 160 国的卡、首批十种货币的本币切换、Priority Pass 贵宾厅权益及后续奖励计划。上线分阶段进行，160 国覆盖预计 2026 年底达成，更多项目在 2027 年初。Reap 总部在香港，2026 年被 Payward 收购，这正是 Kraken 集团的发卡基础设施如今站在越来越多第三方卡品牌背后的原因。",
+            "对企业读者而言，空白才是重点。公告没有公布国家名单，你公司注册地或团队居住地是否覆盖属未确认；Mosta 企业账户对中国大陆的资格在公布材料中同样未确认。它没有公布卡费、汇兑差价、货币切换成本、最低余额或开户与 KYC 要求，智能体卡也只是面向更广泛发布的设计伙伴试点，不是财务团队今天就能发给 AI 智能体的产品。这不意味着合作不重要——发卡基础设施向 Payward 这类集团集中，正是上述迁移背后的同一股力量——但一个以 12 月 31 日为目标的覆盖承诺，应在 1 月对照现行国家名单与费率表核实后，再进入资金计划。个人读者也请注意：这是企业卡，不是个人 U 卡的开卡通道。",
+          ],
+        },
+      },
+      {
+        heading: {
+          en: "The year-end checklist: identify, then act",
+          zh: "年末清单：先识别，再行动",
+        },
+        paragraphs: {
+          en: [
+            "Before 29 December, UK MetaMask holders issued cards before 28 September should complete the Immersve re-verification or move funds, then update Apple Pay, Google Pay, transit and every recurring charge to the new number. Before 31 December, US Ledger CL holders should either accept the Connect Financial terms or consciously choose the support-ticket exit, knowing platform withdrawals are unavailable; everyone else with a 31 December deadline from earlier notices — Crypto.com Hong Kong, DeCard Mastercard, Offramp, Bitwala's DAC8 date — should already be executing, not reading. Plutus users should stop funding and preserve records now. Businesses eyeing Mosta should ask for the country list and fee schedule in writing and treat anything unpublished as unconfirmed.",
+            "The general rule for 2027 is to keep a one-line record for every card you hold: brand, issuer, balance holder, residence basis, and the next dated notice. Migrations, liquidations and expansions all arrive as brand-level headlines, but your money's fate is decided at the entity level underneath. Verify on the issuer's dated notice rather than a comparison site, including this one, keep working balances small enough that a frozen programme is an inconvenience rather than a crisis, and hold a second card on different infrastructure.",
+          ],
+          zh: [
+            "12 月 29 日前，9 月 28 日前获发卡的英国 MetaMask 持卡人应完成 Immersve 重新认证或转移资金，再把 Apple Pay、Google Pay、交通与每个定期扣款更新到新卡号。12 月 31 日前，美国 Ledger CL 持卡人应接受 Connect Financial 条款，或明知平台提现不可用而主动选择客服工单出口；其他背着更早通知的 12 月 31 日截止的人——Crypto.com 香港、DeCard Mastercard、Offramp、Bitwala 的 DAC8 日期——应该已经在执行，而不是在阅读。Plutus 用户现在就应停止充值并保存记录。考虑 Mosta 的企业应书面索取国家名单与费率表，未公布的一律视为未确认。",
+            "2027 年的通用规则是为你持有的每张卡留一行记录：品牌、发卡方、余额持有方、居住依据、下一条带日期的通知。迁移、清算与扩张都以品牌级标题到来，但你的钱的命运由底下的实体层决定。去发卡方带日期的通知核实，而不是比价站，包括本站；周转余额保持在小到项目冻结只是麻烦而非危机的程度；另备一张不同基础设施的第二张卡。",
+          ],
+        },
+        bullets: {
+          en: [
+            "MetaMask UK: cards issued before 28 Sep 2026 stop 29 Dec 2026; re-verify with UK ID + proof of address in MetaMask Mobile 8.13+, new virtual-only Immersve card spends USDC on Base, no annual fee, Metal not reissued, Base ETH needed for gas.",
+            "Ledger CL Card US: Cross River Bank to Connect Financial; current card works until 31 Dec 2026 or new-card issuance; balance stays at Coinme; declining means automatic closure and a support-arranged refund, as platform withdrawals are unavailable; Ledger Wallet card section under maintenance, use card.withcl.com.",
+            "Plutus: operator Block Code Ltd (09674279) reported in compulsory liquidation from 9 Dec 2026 under the Official Receiver (Gazette notice 13 Dec); primary Companies House page not opened directly on 28 Dec, marketing page still live — stop funding, preserve records, claim through the proper entity.",
+            "Mosta x Reap: business cards targeting 160 countries by end-2026, ten-currency domestic switching, Priority Pass, agentic-card design partnership; country list, fees, FX and onboarding requirements unpublished, mainland-China eligibility unconfirmed, business accounts only.",
+            "MetaMask US 31 Dec closure claims remain tracker-reported, not officially confirmed; official position read repeatedly is US sign-ups temporarily paused.",
+          ],
+          zh: [
+            "MetaMask 英国：2026 年 9 月 28 日前发行的卡 12 月 29 日停用；在 MetaMask Mobile 8.13+ 凭英国身份证件与住址证明重新认证，新卡仅虚拟、由 Immersve 发行、在 Base 花 USDC、无年费，Metal 不补发，需 Base ETH 付网络费。",
+            "Ledger CL 卡美国：从 Cross River Bank 迁往 Connect Financial；现卡可用至 2026 年 12 月 31 日或新卡发行；余额留在 Coinme；拒绝条款即自动关闭并由客服安排退款，因平台提现不可用；Ledger Wallet 卡入口维护中，改用 card.withcl.com。",
+            "Plutus：运营方 Block Code Ltd（09674279）据报自 2026 年 12 月 9 日进入强制清算、由 Official Receiver 接管（Gazette 公告 12 月 13 日）；12 月 28 日未直接打开 Companies House 原始页，营销页仍在——停止充值、保存记录、向正确实体索赔。",
+            "Mosta × Reap：企业卡目标 2026 年底覆盖 160 国、十种货币本币切换、Priority Pass、智能体卡设计伙伴；国家名单、费率、汇兑与开户要求未公布，中国大陆资格未确认，仅企业账户。",
+            "MetaMask 美国 12 月 31 日关闭的说法仍是追踪站转述、未经官方确认；反复读到的官方口径是美国新注册暂时暂停。",
+          ],
+        },
+        callout: {
+          en: "Risk note: prepaid and e-money card balances are not bank deposits and carry platform, issuer, programme-shutdown, liquidation and freeze risk; fees, eligibility and providers can change on dated notice. A migration preserves access only if you complete its steps, and a liquidation claim may recover little or nothing. Verify your own status in the official app and dated issuer notices, and never pay a third party to release your funds or share recovery phrases or one-time codes with anyone claiming to help.",
+          zh: "风险提示：预付卡与电子货币余额不是银行存款，存在平台、发卡行、项目关停、清算与冻结风险；费率、资格与服务商可凭带日期的通知变更。迁移只有完成其步骤才保住可达性，清算索赔可能只收回很少或一无所获。在官方 App 与发卡方带日期的通知中核实自己的状态，绝不要付费给第三方帮你放款，也不要向任何声称帮忙的人透露助记词或一次性验证码。",
+        },
+      },
+    ],
+    faqs: [
+      {
+        q: {
+          en: "My MetaMask Metal card is UK-issued. Do I get a new Metal card?",
+          zh: "我的 MetaMask Metal 卡是英国发行的。能换到新 Metal 卡吗？",
+        },
+        a: {
+          en: "No. MetaMask's official UK migration guide says Metal cards are no longer available, will not work after 29 December 2026, and cannot be replaced at this time; UK Metal holders issued before 28 September 2026 are migrated to a virtual-only card with no annual fee through Immersve, spending USDC on Base, after re-verifying identity with UK ID and proof of address in MetaMask Mobile 8.13 or later. Update wallet tokens and recurring payments to the new number before the old one stops.",
+          zh: "不能。MetaMask 官方英国迁移指南称，Metal 卡已不再提供、2026 年 12 月 29 日后不可用、目前无法补发；2026 年 9 月 28 日前获发卡的英国 Metal 持卡人，在 MetaMask Mobile 8.13 或更高版本凭英国身份证件与住址证明重新认证后，迁往 Immersve 发行的仅虚拟、无年费新卡，在 Base 上花 USDC。旧卡停用前，把钱包令牌与定期付款更新到新卡号。",
+        },
+      },
+      {
+        q: {
+          en: "If I decline Ledger CL Card's new US terms, how do I get my balance back?",
+          zh: "如果我拒绝 Ledger CL 卡美国新条款，余额怎么拿回？",
+        },
+        a: {
+          en: "Per the official CL Card migration FAQ read on 28 December 2026, you receive no new card and your current card closes automatically on 31 December 2026. Your balance stays with Coinme, and because withdrawals are not currently available on the platform, you contact support@cl-cards.com to arrange a return of funds. You may still accept the new terms after 31 December to receive the Connect Financial card, but the old card will not work in the meantime. Screenshot your balance and history before deciding.",
+          zh: "按 2026 年 12 月 28 日读到的 CL 卡官方迁移 FAQ，你拿不到新卡，现卡于 2026 年 12 月 31 日自动关闭。余额留在 Coinme，且因平台提现目前不可用，你需联系 support@cl-cards.com 安排退款。12 月 31 日后仍可接受新条款领取 Connect Financial 新卡，但期间旧卡不可用。决定前先截图余额与记录。",
+        },
+      },
+      {
+        q: {
+          en: "Can mainland China residents use any of these four routes?",
+          zh: "中国大陆居民能用这四条通道中的任何一条吗？",
+        },
+        a: {
+          en: "Not on published information checked on 28 December 2026. The MetaMask migration requires UK residency with proof of address, Ledger's CL Card country list does not include mainland China, Plutus's operator is in compulsory liquidation and is not a route to anything, and Mosta is a business platform whose country list and mainland-China eligibility are unpublished and therefore unconfirmed. We do not provide methods to bypass KYC, residency or regional restrictions; if a product does not support your residence, it is not available to you.",
+          zh: "按 2026 年 12 月 28 日核查的公布信息，不能。MetaMask 迁移要求英国居住及住址证明，Ledger CL 卡国家名单不含中国大陆，Plutus 运营方已强制清算、不是任何通道，Mosta 是企业平台，其国家名单与中国大陆资格未公布、属未确认。我们不提供绕过 KYC、居住地或地区限制的方法；产品不支持你的居住地，就是对你不可用。",
+        },
+      },
+    ],
+  },
 ];
 
 export function getGuideBySlug(slug: string): GuideArticle | undefined {
