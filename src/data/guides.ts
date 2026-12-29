@@ -1604,6 +1604,177 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
       },
     ],
   },
+  {
+    slug: "stablecoin-card-infrastructure-december-2026-stripe-moonpay-volume",
+    category: "market-news",
+    publishedAt: "2026-12-29",
+    updatedAt: "2026-12-29",
+    readMinutes: 9,
+    title: {
+      en: "In 2027 Crypto Cards Compete on Issuing Infrastructure: Stripe and MoonPay Race to Run Other Brands' Cards, KAST's Weekly Volume Passes ether.fi for the First Time in 12 Weeks, and RedotPay's Dubai Approval Is Only In-Principle",
+      zh: "2027 年 U 卡拼的是发卡基础设施：Stripe 与 MoonPay 抢着替别人运营卡项目、KAST 周交易量 12 周来首超 ether.fi、RedotPay 迪拜拿到的只是原则批准",
+    },
+    description: {
+      en: "Checked on 29 December 2026: Stripe's official 2 December announcement offers neobanks and fintechs branded virtual stablecoin cards usable in more than 30 markets, with the business keeping 100% of collected interchange on eligible purchases and Stripe handling KYC, processing, fraud and support, but no published programme or cardholder fee schedule; MoonPay announced on 21 December a competing end-to-end Visa programme for wallets, fintechs, remittance and payroll firms rolling out from January 2027, issued in the US by Lead Bank, with MoonPay taking a share of interchange instead; SpendNode's onchain measurement for the week ending 27 December puts measured spend across 14 programmes at $110.44 million, with KAST settlement of $33.49 million just ahead of ether.fi's $33.04 million and RedotPay account funding of $110.14 million shown separately as a top-up proxy, not spend; and RedotPay's 22 December announcement says its UAE entity received VARA in-principle approval for broker-dealer and lending/borrowing licences, explicitly not a licence and not yet operating in or from Dubai.",
+      zh: "2026 年 12 月 29 日核查：Stripe 12 月 2 日官方公告向 neobank 与金融科技公司提供品牌虚拟稳定币卡，可在 30 多个市场使用，商家保留合资格消费的 100% 已收交换费，Stripe 负责 KYC、处理、欺诈与客服，但未公布项目或持卡人费率表；MoonPay 12 月 21 日宣布竞争性的端到端 Visa 项目，面向钱包、金融科技、汇款与薪资平台，2027 年 1 月起上线，美国由 Lead Bank 发行，MoonPay 改为分成交换费；SpendNode 对截至 12 月 27 日一周的链上测算显示，14 个项目的可测消费为 1.1044 亿美元，KAST 结算 3,349 万美元、略超 ether.fi 的 3,304 万美元，RedotPay 账户入金 1.1014 亿美元单列为充值代理指标、不是消费；RedotPay 12 月 22 日公告称其阿联酋实体获 VARA 针对经纪交易与借贷牌照的原则批准，并明示这不是牌照、尚未在迪拜或从迪拜运营。",
+    },
+    tldr: {
+      en: "The card you hold is increasingly a brand skin over someone else's issuing stack. Stripe (2 December) and MoonPay (21 December) both now sell the whole programme — issuer bank, KYC, processing, fraud, disputes — to any wallet or fintech that wants its logo on a stablecoin card, differing mainly in who keeps the interchange: Stripe passes 100% of collected interchange on eligible purchases to the business, MoonPay takes a share. That economics is what funds headline cashback, and neither announcement publishes what the end cardholder will pay, so eligibility and fees remain per-programme and unconfirmed until each partner launches. Meanwhile SpendNode's week ending 27 December shows real usage concentrating at the top — KAST $33.49M of settlement edging ether.fi's $33.04M, RedotPay funding $110.14M as a separate proxy — and RedotPay's Dubai news is an in-principle approval, not a licence. For holders the 2027 skill is reading past the logo: who issues, who holds the balance, who keeps the interchange, and which licence actually exists today.",
+      zh: "你手里的卡，越来越只是别人发卡基础设施上的一层品牌皮肤。Stripe（12 月 2 日）与 MoonPay（12 月 21 日）如今都向任何想把 logo 印上稳定币卡的钱包或金融科技公司出售整套项目——发卡行、KYC、处理、欺诈、争议——主要差别在谁保留交换费：Stripe 把合资格消费的 100% 已收交换费给商家，MoonPay 则分一杯羹。这套经济模型正是头条返现的资金来源，而两份公告都没公布最终持卡人要付多少，所以资格与费率仍逐项目而定、在各合作方上线前属未确认。与此同时，SpendNode 截至 12 月 27 日一周的数据显示真实使用向头部集中——KAST 结算 3,349 万美元、略超 ether.fi 的 3,304 万美元，RedotPay 入金 1.1014 亿美元为单列代理指标——而 RedotPay 的迪拜消息只是原则批准、不是牌照。对持卡人而言，2027 年的技能是看穿 logo：谁发行、谁持有余额、谁保留交换费、今天实际存在的是哪张牌照。",
+    },
+    relatedCards: [
+      "kast-card",
+      "etherfi-cash",
+      "redotpay",
+      "plasma-one",
+    ],
+    sections: [
+      {
+        heading: {
+          en: "Why everyone suddenly wants to run other people's cards",
+          zh: "为什么所有人突然都想替别人运营卡项目",
+        },
+        paragraphs: {
+          en: [
+            "Visa's fiscal fourth-quarter 2026 earnings call on 27 October 2026 put numbers on the shift: more than 225 stablecoin-linked card programmes, up over 70% year over year, with volume up more than 150% across about 5 million cards in more than 50 countries, and a stablecoin settlement run rate above $25 billion annualised. Those figures come from Visa's own call as reported by multiple outlets, and the settlement figure is a run rate, not a settled total. Even discounted, they explain December's two infrastructure launches: when hundreds of brands want a card and few can run one, selling the programme itself becomes the business.",
+            "Running a card programme means an issuing bank or e-money licence in each market, KYC and sanctions screening, authorisation processing, fraud scoring, dispute handling, cardholder support and network compliance. That fixed cost is why smaller crypto cards kept dying or migrating issuers through 2026, as our recent shutdown and migration coverage documented. A managed programme converts that fixed cost into a revenue share, which is precisely the trade Stripe and MoonPay are now offering — and it changes what a cardholder should check, because the brand taking your deposit may operate almost none of the stack underneath.",
+          ],
+          zh: [
+            "Visa 2026 财年第四季度财报电话会（2026 年 10 月 27 日）给这场转变标了数字：稳定币关联卡项目超过 225 个、同比增长 70% 以上，约 500 万张卡、覆盖 50 多国，交易量增长 150% 以上，稳定币结算年化运行率超过 250 亿美元。这些数字来自 Visa 自己的电话会、多家媒体转述，且结算数字是运行率、不是已结算总额。即便打折看，它们也解释了 12 月的两个基础设施发布：当数百个品牌都想要一张卡、却很少有谁运营得起时，出售项目本身就成了生意。",
+            "运营一个卡项目意味着每个市场的发卡行或电子货币牌照、KYC 与制裁筛查、授权处理、欺诈评分、争议处理、持卡人客服与卡组织合规。这笔固定成本正是 2026 年小加密卡不断关停或迁移发卡方的原因，我们近期的关停与迁移报道已逐一记录。托管项目把这笔固定成本换成收入分成，这正是 Stripe 与 MoonPay 现在提供的交易——它也改变了持卡人该查的东西，因为收你存款的品牌可能几乎不运营底下任何一层。",
+          ],
+        },
+      },
+      {
+        heading: {
+          en: "Stripe: 100% of interchange to the business, no public fee schedule",
+          zh: "Stripe：交换费 100% 给商家，未公布费率表",
+        },
+        paragraphs: {
+          en: [
+            "Stripe's official blog post of 2 December 2026, re-read on 29 December, introduces a managed stablecoin card programme: businesses offer branded virtual cards linked to customers' stablecoin balances, customers in more than 30 markets can use them for everyday purchases including Apple Pay and Google Pay, funds convert to fiat automatically at purchase, and the business earns 100% of collected interchange revenue on eligible purchases. Stripe provides prebuilt components for identity verification, card access, transaction history and balances, runs its own KYC process, and handles card creation and processing on Stripe Issuing — which Stripe says has issued more than 400 million cards — plus Radar fraud scoring and managed cardholder support for frozen or lost cards, complaints and disputes. Named early users are Artisan Cash, a neobank, and Contra, a freelance platform adding cards so freelancers can spend earnings.",
+            "What the announcement does not publish decides what it means for you. There is no programme pricing for businesses, no cardholder fee schedule, no market list behind the 'more than 30 markets' line, and no supported-stablecoin list in the post; access is through contacting Stripe's team. Secondary reporting on Stripe's documentation describes public-preview status and cardholder issuance in more than 60 countries approved programme by programme, which is a different number from the blog's 30-plus usage markets — issuance eligibility and acceptance are not the same thing, and neither figure tells a mainland China resident whether a future partner card will accept their documents. Treat any specific country, fee or cashback claim for a Stripe-run card as unconfirmed until that partner publishes its own terms; the interchange pass-through funds the partner's economics, it does not guarantee the cardholder sees any of it.",
+          ],
+          zh: [
+            "Stripe 2026 年 12 月 2 日的官方博客（12 月 29 日复读）推出托管稳定币卡项目：商家提供与客户稳定币余额挂钩的品牌虚拟卡，30 多个市场的客户可用于日常消费、含 Apple Pay 与 Google Pay，资金在消费时自动换成法币，商家赚取合资格消费 100% 的已收交换费。Stripe 提供身份验证、卡片访问、交易记录与余额的预制组件，运行自己的 KYC 流程，并在 Stripe Issuing 上处理发卡与交易——Stripe 称其已发行超过 4 亿张卡——另加 Radar 欺诈评分与针对冻结/丢失卡、投诉与争议的托管客服。点名的早期用户是 neobank Artisan Cash 与自由职业平台 Contra，后者加卡是让自由职业者花掉收入。",
+            "公告没公布的东西，决定它对你的意义。没有面向商家的项目定价、没有持卡人费率表、没有「30 多个市场」背后的名单、博文里也没有支持的稳定币清单；接入要联系 Stripe 团队。关于 Stripe 文档的二手报道称其为公开预览状态、持卡人可在 60 多国发行且逐项目批准，这与博文的 30 多个使用市场是两个数字——发行资格与受理不是一回事，两个数字也都不能告诉中国大陆居民未来的合作方卡是否接受其证件。在合作方公布自己的条款前，任何关于 Stripe 运营卡的具体国家、费率或返现说法都属未确认；交换费全额转交资助的是合作方的经济模型，不保证持卡人能分到一分。",
+          ],
+        },
+      },
+      {
+        heading: {
+          en: "MoonPay: same end-to-end pitch, but it keeps a share",
+          zh: "MoonPay：同样的端到端方案，但它要分成交换费",
+        },
+        paragraphs: {
+          en: [
+            "Nineteen days later, on 21 December 2026, MoonPay announced MoonPay Cards, a business-to-business stablecoin Visa debit programme rolling out from January 2027 for crypto wallets, fintechs, remittance companies and payroll platforms. Multiple reports of the announcement and of MoonPay's card-services lead describe the same shape as Stripe's offer with one economic difference: Lead Bank issues the cards in the United States, MoonPay manages programmes end to end — contracting, partner-bank approvals, fraud monitoring, disputes and escalations — partners provide first-line support, and MoonPay earns a share of interchange rather than passing through all of it. Launch partners named are Flutterwave with technology partner Nuvion, corporate expense platform Mesh Payments, and SquareFi, with more businesses waitlisted through 2027.",
+            "The product details reported so far: virtual and physical Visa cards with Apple Pay and Google Pay, initial stablecoins USDC, USDT and PYUSD on Solana and EVM networks, and two funding models — a MoonPay-managed topped-up balance or spending directly from the user's own wallet. Eligibility depends on where the user lives and on identity and financial-crime checks; the programme is open to eligible US businesses that can offer US-issued cards to users in select international markets, with EU issuance planned but undated. No partner fee schedule was published, so what a cardholder pays — issuance, FX, top-up, ATM — is unconfirmed for every future MoonPay-run card, and mainland China eligibility is likewise unconfirmed; this is infrastructure sold to businesses, not a consumer card you can apply for today. MoonPay's own disclosure that digital assets are not deposits and are not FDIC insured is worth keeping attached to any partner marketing that follows.",
+          ],
+          zh: [
+            "19 天后，2026 年 12 月 21 日，MoonPay 宣布 MoonPay Cards：面向加密钱包、金融科技、汇款公司与薪资平台的 B2B 稳定币 Visa 借记卡项目，2027 年 1 月起上线。多家对公告及 MoonPay 卡业务负责人的报道描述了与 Stripe 相同的形态，只有一个经济差别：美国由 Lead Bank 发行，MoonPay 端到端管理项目——签约、合作银行批准、欺诈监控、争议与升级——合作方提供一线客服，而 MoonPay 分成交换费、不是全额转交。点名的首批合作方是 Flutterwave 与其技术伙伴 Nuvion、企业支出平台 Mesh Payments 与 SquareFi，更多商家在 2027 年的候补名单上。",
+            "目前报道的产品细节：虚拟与实体 Visa 卡、支持 Apple Pay 与 Google Pay，首批稳定币为 Solana 与 EVM 网络上的 USDC、USDT 与 PYUSD，两种资金模式——MoonPay 管理的充值余额，或直接从用户自己的钱包消费。资格取决于用户居住地及身份与金融犯罪审查；项目面向合资格的美国企业，它们可向选定国际市场的用户提供美国发行的卡，欧盟发行在计划中但无日期。没有公布合作方费率表，因此持卡人要付多少——开卡、汇兑、充值、ATM——对每张未来的 MoonPay 运营卡都属未确认，中国大陆资格同样未确认；这是卖给企业的基础设施，不是你今天能申请的个人卡。MoonPay 自己披露的「数字资产不是存款、不受 FDIC 保险」值得贴在后续任何合作方营销旁边。",
+          ],
+        },
+      },
+      {
+        heading: {
+          en: "The volume check: KAST edges ether.fi, RedotPay funding is not spend",
+          zh: "交易量核查：KAST 略超 ether.fi，RedotPay 入金不是消费",
+        },
+        paragraphs: {
+          en: [
+            "Infrastructure pitches are claims about the future; SpendNode's onchain measurement for the week of 21 to 27 December 2026, published 28 December and re-read on 29 December, is a check on the present. It tracked $110.44 million of measured spend and settlement across 14 programmes, up 11.2% for the 13 returning programmes, plus $110.14 million of RedotPay account funding shown separately. KAST took first place with $33,491,002 of settlement-based spend, up 40.1%, ending a 12-week run at the top for ether.fi, which recorded $33,040,921 across 454,660 payments — a margin of only $450,080. Karta was third at $13.78 million, then Plasma One at $10.23 million across 14,440 wallets and Wirex One at $8.90 million; Ethena Pay entered the ranking eighth at $1.64 million of gross authorisation-time wallet debits.",
+            "Read the methodology before quoting the ranking. KAST's figure is seven issuer settlements, averaging $4.78 million, with several days of purchases potentially bundled into one transfer, so it cannot show how much was Christmas shopping; ether.fi's is payment-level, with the average payment falling from $80.05 to $72.67. Ethena Pay's debits are counted at authorisation, so reversals can leave it above what merchants received. And RedotPay's $110.14 million is observed top-ups across nine chains — 153,908 deposits, average up from $618 to $716, with Tron carrying $54.93 million of it — explicitly a funding proxy excluded from the spend ranking: money entering accounts is not money spent. The honest conclusion is concentration, not a coronation: the top two measured programmes are roughly 60% of measured spend, and the largest funding flow sits outside the spend table entirely, which is exactly why programme-level economics, not brand counts, will decide which cards survive 2027.",
+          ],
+          zh: [
+            "基础设施方案是对未来的宣称；SpendNode 对 2026 年 12 月 21 至 27 日一周的链上测算（12 月 28 日发布、29 日复读）是对当下的核查。它追踪到 14 个项目共 1.1044 亿美元可测消费与结算，13 个延续项目增长 11.2%，另有单列的 RedotPay 账户入金 1.1014 亿美元。KAST 以 33,491,002 美元的结算型消费居首、增长 40.1%，终结 ether.fi 连续 12 周的第一，后者录得 33,040,921 美元、454,660 笔支付——差距只有 450,080 美元。Karta 以 1,378 万美元第三，其后 Plasma One 1,023 万美元、14,440 个钱包，Wirex One 890 万美元；Ethena Pay 以 164 万美元的授权时钱包扣款总额新进榜单第八。",
+            "引用排名前先读方法。KAST 的数字是 7 笔发卡方结算、平均 478 万美元，多日消费可能打包在一笔转账里，因此看不出多少是圣诞购物；ether.fi 是支付级数据，平均每笔从 80.05 美元降至 72.67 美元。Ethena Pay 的扣款在授权时计数，冲正会让它高于商家实际收到的金额。而 RedotPay 的 1.1014 亿美元是九条链上观测到的充值——153,908 笔入金，平均从 618 美元升至 716 美元，其中 Tron 承载 5,493 万美元——明确是被排除在消费排名外的入金代理指标：进账户的钱不是花掉的钱。诚实的结论是集中、不是加冕：前两名可测项目约占可测消费的 60%，而最大的入金流完全在消费表之外，这正是为什么项目级经济模型、而非品牌数量，将决定哪些卡活过 2027 年。",
+          ],
+        },
+      },
+      {
+        heading: {
+          en: "Licences and local rails: an IPA is not a licence, a peso rail is not a fee table",
+          zh: "牌照与本地通道：原则批准不是牌照，比索通道不是费率表",
+        },
+        paragraphs: {
+          en: [
+            "Two RedotPay items from the same week show the other two ways card brands grow. On 22 December 2026 RedotPay announced that RedotX Oasis FZE, a group entity, received In-Principle Approval from Dubai's Virtual Assets Regulatory Authority relating to licence applications for broker-dealer services and lending and borrowing services. RedotPay's own disclaimer, in the announcement, is unambiguous: in-principle approval is not a licence, and the entity does not yet offer services in or from Dubai; the approval lets it continue through VARA's process toward full VASP licences, with no timeline given. Any headline calling this a Dubai licence or a UAE card launch overstates it, and it changes nothing about current eligibility — RedotPay's official unsupported-countries list, checked earlier this month, still names mainland China, so mainland residents cannot complete KYC or use the service.",
+            "Separately, on 21 December RedotPay announced local Argentine peso bank transfers to buy crypto in-app, and its 16 December Latin America post describes building on local rails — SPEI in Mexico, Bre-B in Colombia, local bank transfer in Argentina, scan-to-pay QR in Argentina, Bolivia and Peru. No ARS fee schedule, limits or settlement times were published in the announcement, so the cost of the peso on-ramp is unconfirmed until checked in-app. The same pattern appeared at ether.fi on 23 December: ZCHF deposits from Ethereum and Base via rhino.fi bridging, pairing with 0% FX markup on Swiss-franc-billed purchases live since 16 November, while the exact bridging fee and minimum for the new routes had not yet appeared in the help-centre table — check the deposit screen before sending. Local rails and local licences are real moats, but each announcement still has to be read for what is live, what is conditional, and what is merely priced later.",
+          ],
+          zh: [
+            "同一周的两条 RedotPay 消息展示了卡品牌增长的另外两条路。2026 年 12 月 22 日，RedotPay 宣布集团实体 RedotX Oasis FZE 获迪拜虚拟资产监管局（VARA）的原则批准，涉及其经纪交易服务与借贷服务的牌照申请。公告中 RedotPay 自己的免责声明毫不含糊：原则批准不是牌照，该实体尚未在迪拜或从迪拜提供服务；批准只是让它继续走 VARA 流程、朝完整 VASP 牌照前进，且未给出时间表。任何称之为迪拜牌照或阿联酋发卡上线的标题都夸大了它，它也不改变当前资格——RedotPay 官方不支持地区名单（本月早些时候核查）仍点名中国大陆，大陆居民无法完成 KYC 或使用服务。",
+            "另外，12 月 21 日 RedotPay 宣布阿根廷比索本地银行转账在 App 内买加密资产，其 12 月 16 日的拉美博文描述了建在本地通道之上的布局——墨西哥 SPEI、哥伦比亚 Bre-B、阿根廷本地银行转账，阿根廷、玻利维亚与秘鲁的扫码支付。公告未公布比索通道的费率表、限额或结算时间，因此其成本在 App 内核查前属未确认。同样的模式 12 月 23 日出现在 ether.fi：经 rhino.fi 跨链从以太坊与 Base 存入 ZCHF，配合 11 月 16 日起生效的瑞郎账单消费 0% 汇兑加价，而新通道的确切跨链费与最低额尚未出现在帮助中心表格中——发送前先看存款界面。本地通道与本地牌照是真护城河，但每份公告仍要分清什么已上线、什么有条件、什么只是日后定价。",
+          ],
+        },
+      },
+      {
+        heading: {
+          en: "What to check before your next card, whoever's logo is on it",
+          zh: "下一张卡之前查什么，不管上面是谁的 logo",
+        },
+        paragraphs: {
+          en: [
+            "The practical consequence of managed issuing is that two cards with different brands can share an issuer, a KYC vendor and a dispute queue, while two cards from the same brand in different countries can sit on entirely different stacks. Before funding any 2027 launch — Stripe-run, MoonPay-run or otherwise — identify five things from dated official terms, not launch posts: the issuing bank or e-money institution and its regulator; who holds your balance between top-up and purchase, and whether it is segregated; the full fee schedule including FX markup over which reference rate, top-up and ATM fees; the residence and document list that decides your eligibility, stated for your country rather than a market count; and the wind-down terms if the brand or the programme manager exits, including how balances are returned and over what period.",
+            "Keep the risk frame attached. Prepaid and debit crypto cards are not bank deposits, balances are generally not deposit-insured, programmes can be frozen or terminated by an issuer or manager you have never heard of, interchange-funded cashback can be cut when economics change, and fees and eligibility change with little notice. Hold working balances sized so a frozen programme is an inconvenience, keep a second card on different infrastructure, and never use borrowed identities, fabricated address proof or other people's documents to pass KYC or regional checks — if a programme does not support your residence, it is not available to you, and infrastructure announcements do not change that until a partner publishes terms naming your country.",
+          ],
+          zh: [
+            "托管发卡的实际后果是：两个不同品牌的卡可以共享同一发卡行、同一 KYC 供应商与同一争议队列，而同一品牌在不同国家的两张卡可以坐在完全不同的基础设施上。在给任何 2027 年新卡充值前——无论 Stripe 运营、MoonPay 运营还是其他——从带日期的官方条款而非上线帖中确认五件事：发卡银行或电子货币机构及其监管者；充值与消费之间谁持有你的余额、是否隔离；完整费率表，包括汇兑加价相对于哪个参考汇率、充值与 ATM 费；决定你资格的居住地与证件名单，要针对你的国家而非市场计数；以及品牌或项目管理方退出时的收尾条款，包括余额如何退还、多久退还。",
+            "把风险框架贴牢。预付与借记加密卡不是银行存款，余额通常不受存款保险，项目可能被你从未听说过的发卡方或管理方冻结或终止，交换费资助的返现会在经济模型变化时被削减，费率与资格也可能在很少通知下改变。周转余额保持在项目冻结只是麻烦的规模，另备一张不同基础设施的第二张卡，绝不用借用身份、伪造住址证明或他人证件通过 KYC 或地区审查——项目不支持你的居住地，就是对你不可用，基础设施公告在合作方公布点名你国家的条款前改变不了这一点。",
+          ],
+        },
+        bullets: {
+          en: [
+            "Stripe (official, 2 Dec 2026): branded virtual stablecoin cards, usable in 30+ markets incl. Apple/Google Pay, business keeps 100% of collected interchange on eligible purchases, Stripe runs KYC/processing/fraud/support; programme pricing, cardholder fees, market list and stablecoin list unpublished — per-partner terms unconfirmed.",
+            "MoonPay Cards (announced 21 Dec 2026, rollout from Jan 2027): B2B Visa debit for wallets/fintechs/remittance/payroll, US issuer Lead Bank, MoonPay manages end to end and takes a share of interchange; USDC/USDT/PYUSD, virtual + physical; partner fees and mainland-China eligibility unconfirmed, not a consumer application route today.",
+            "SpendNode week ending 27 Dec 2026: measured spend $110.44M across 14 programmes; KAST settlement $33,491,002 (+40.1%, seven settlements) just ahead of ether.fi $33,040,921 (454,660 payments); RedotPay funding $110.14M is a top-up proxy, excluded from spend — do not quote it as card spend.",
+            "RedotPay Dubai (22 Dec 2026): VARA in-principle approval for broker-dealer and lending/borrowing licence applications — explicitly not a licence, not yet operating in/from Dubai, no timeline; mainland China remains on RedotPay's official unsupported list.",
+            "Local rails without price tags: RedotPay ARS bank transfers (21 Dec) publish no fees/limits; ether.fi ZCHF deposits from Ethereum/Base via rhino.fi (23 Dec) pair with 0% CHF FX markup since 16 Nov, bridging fee/minimum for new routes not yet in the help-centre table — verify in-app before sending.",
+          ],
+          zh: [
+            "Stripe（官方，2026 年 12 月 2 日）：品牌虚拟稳定币卡，可在 30 多个市场使用、含 Apple/Google Pay，商家保留合资格消费 100% 已收交换费，Stripe 负责 KYC/处理/欺诈/客服；项目定价、持卡人费率、市场名单与稳定币名单未公布——各合作方条款未确认。",
+            "MoonPay Cards（2026 年 12 月 21 日宣布，2027 年 1 月起上线）：面向钱包/金融科技/汇款/薪资的 B2B Visa 借记卡，美国发卡行 Lead Bank，MoonPay 端到端管理并分成交换费；USDC/USDT/PYUSD，虚拟+实体；合作方费率与中国大陆资格未确认，今天不是个人申请通道。",
+            "SpendNode 截至 2026 年 12 月 27 日一周：14 个项目可测消费 1.1044 亿美元；KAST 结算 33,491,002 美元（+40.1%，7 笔结算）略超 ether.fi 的 33,040,921 美元（454,660 笔支付）；RedotPay 入金 1.1014 亿美元是充值代理指标、已排除在消费外——不要把它引作卡消费。",
+            "RedotPay 迪拜（2026 年 12 月 22 日）：VARA 针对经纪交易与借贷牌照申请的原则批准——明示不是牌照、尚未在迪拜或从迪拜运营、无时间表；中国大陆仍在 RedotPay 官方不支持名单上。",
+            "没有价签的本地通道：RedotPay 阿根廷比索银行转账（12 月 21 日）未公布费率/限额；ether.fi 经 rhino.fi 从以太坊/Base 存 ZCHF（12 月 23 日）配合 11 月 16 日起的瑞郎 0% 汇兑加价，新通道跨链费/最低额尚未进帮助中心表格——发送前在 App 内核实。",
+          ],
+        },
+      },
+    ],
+    faqs: [
+      {
+        q: {
+          en: "Can I apply for a Stripe or MoonPay stablecoin card directly?",
+          zh: "我能直接申请 Stripe 或 MoonPay 的稳定币卡吗？",
+        },
+        a: {
+          en: "No, not on the announcements checked on 29 December 2026. Both are business-to-business programmes: Stripe sells managed issuing to neobanks and fintechs, MoonPay manages Visa programmes for wallets, fintechs, remittance and payroll firms from January 2027. You would apply to a partner brand when it launches, under that partner's published eligibility, KYC and fee terms — none of which exist yet for future partners, so country eligibility including mainland China is unconfirmed.",
+          zh: "不能，按 2026 年 12 月 29 日核查的公告不能。两者都是 B2B 项目：Stripe 向 neobank 与金融科技公司出售托管发卡，MoonPay 自 2027 年 1 月起为钱包、金融科技、汇款与薪资公司管理 Visa 项目。你将来是向合作品牌申请、按该合作方公布的资格、KYC 与费率条款——这些对未来合作方尚不存在，因此包括中国大陆在内的国家资格属未确认。",
+        },
+      },
+      {
+        q: {
+          en: "If Stripe gives businesses 100% of interchange, does that mean free cards and high cashback?",
+          zh: "Stripe 把交换费 100% 给商家，意味着免年费和高返现吗？",
+        },
+        a: {
+          en: "Not necessarily. Interchange is the merchant-side fee paid to the issuer on each purchase; passing 100% of collected interchange on eligible purchases to the business funds that business's economics, but Stripe published no programme pricing and no cardholder fee schedule on 2 December 2026, and the partner decides how much becomes cashback versus margin, FX markup or other fees. MoonPay's model, taking a share of interchange, leaves the partner less. Judge each launched card on its own dated fee table, not on the infrastructure announcement.",
+          zh: "不必然。交换费是商家侧在每笔消费中付给发卡方的费用；把合资格消费的 100% 已收交换费转交商家，资助的是该商家的经济模型，但 Stripe 2026 年 12 月 2 日未公布项目定价与持卡人费率表，多少变成返现、多少变成利润、汇兑加价或其他费用由合作方决定。MoonPay 分成交换费的模式留给合作方的更少。按每张已上线卡自己的带日期费率表判断，不要按基础设施公告判断。",
+        },
+      },
+      {
+        q: {
+          en: "Is KAST now bigger than ether.fi, and is RedotPay bigger than both?",
+          zh: "KAST 现在比 ether.fi 大了吗？RedotPay 比两者都大吗？",
+        },
+        a: {
+          en: "On SpendNode's measurement for the week ending 27 December 2026, KAST's settlement-based spend of $33,491,002 edged ether.fi's measured $33,040,921 by $450,080, ending ether.fi's 12-week run — but KAST's figure is seven bundled issuer settlements while ether.fi's is 454,660 individual payments, so one week and different measurement stages do not settle the question. RedotPay's $110.14 million that week was account funding across nine chains, a top-up proxy SpendNode explicitly excludes from spend; it shows money entering RedotPay accounts, not card purchases, and must not be compared with spend figures.",
+          zh: "按 SpendNode 对截至 2026 年 12 月 27 日一周的测算，KAST 结算型消费 33,491,002 美元以 450,080 美元之差略超 ether.fi 可测的 33,040,921 美元，终结 ether.fi 连续 12 周第一——但 KAST 的数字是 7 笔打包的发卡方结算，ether.fi 是 454,660 笔单笔支付，一周与不同测算阶段定不了这个问题。RedotPay 当周 1.1014 亿美元是九条链上的账户入金，是 SpendNode 明示排除在消费外的充值代理指标；它显示钱进入 RedotPay 账户，不是卡消费，不得与消费数字比较。",
+        },
+      },
+    ],
+  },
 ];
 
 export function getGuideBySlug(slug: string): GuideArticle | undefined {
