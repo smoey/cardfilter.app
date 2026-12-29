@@ -11,6 +11,7 @@ import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { GlassRuntime } from "@/components/GlassRuntime";
 import { JsonLd } from "@/components/JsonLd";
+import { MotionProvider } from "@/components/MotionProvider";
 import "../globals.css";
 
 export const dynamicParams = false;
@@ -86,15 +87,17 @@ export default async function LocaleLayout({
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
       </head>
       <body className="min-h-screen flex flex-col">
-        <div className="flex min-h-screen flex-col">
-          <JsonLd
-            data={[buildOrganizationSchema(), buildWebsiteSchema(locale)]}
-          />
-          <GlassRuntime locale={locale} />
-          <Navbar locale={locale} />
-          <main className="flex-1">{children}</main>
-          <Footer locale={locale} />
-        </div>
+        <MotionProvider>
+          <div className="flex min-h-screen flex-col">
+            <JsonLd
+              data={[buildOrganizationSchema(), buildWebsiteSchema(locale)]}
+            />
+            <GlassRuntime locale={locale} />
+            <Navbar locale={locale} />
+            <main className="flex-1">{children}</main>
+            <Footer locale={locale} />
+          </div>
+        </MotionProvider>
       </body>
     </html>
   );

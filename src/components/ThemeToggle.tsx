@@ -1,7 +1,9 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { AnimatePresence, m } from "motion/react";
 import type { Locale } from "@/types/card";
+import { SPRING_POP } from "@/lib/motion";
 import { IconThemeMoon, IconThemeSun } from "@/components/icons/CardFilterIcons";
 
 export function ThemeToggle({ locale }: { locale: Locale }) {
@@ -53,20 +55,31 @@ export function ThemeToggle({ locale }: { locale: Locale }) {
       className="inline-flex h-9 w-9 items-center justify-center rounded-lg border border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-[transform,background-color,color] duration-150 active:scale-[0.95]"
     >
       <span className="relative flex h-4 w-4 items-center justify-center">
-        <IconThemeSun
-          className={`absolute h-4 w-4 transition-[transform,opacity,filter] duration-300 ease-[cubic-bezier(0.2,0,0,1)] ${
-            isDark
-              ? "scale-100 opacity-100 blur-0"
-              : "scale-25 opacity-0 blur-[4px] pointer-events-none"
-          }`}
-        />
-        <IconThemeMoon
-          className={`absolute h-4 w-4 transition-[transform,opacity,filter] duration-300 ease-[cubic-bezier(0.2,0,0,1)] ${
-            !isDark
-              ? "scale-100 opacity-100 blur-0"
-              : "scale-25 opacity-0 blur-[4px] pointer-events-none"
-          }`}
-        />
+        <AnimatePresence mode="wait" initial={false}>
+          {isDark ? (
+            <m.span
+              key="sun"
+              initial={{ opacity: 0, scale: 0.55, rotate: -45, filter: "blur(3px)" }}
+              animate={{ opacity: 1, scale: 1, rotate: 0, filter: "blur(0px)" }}
+              exit={{ opacity: 0, scale: 0.55, rotate: 45, filter: "blur(3px)" }}
+              transition={SPRING_POP}
+              className="inline-flex h-4 w-4 items-center justify-center"
+            >
+              <IconThemeSun className="h-4 w-4" />
+            </m.span>
+          ) : (
+            <m.span
+              key="moon"
+              initial={{ opacity: 0, scale: 0.55, rotate: 45, filter: "blur(3px)" }}
+              animate={{ opacity: 1, scale: 1, rotate: 0, filter: "blur(0px)" }}
+              exit={{ opacity: 0, scale: 0.55, rotate: -45, filter: "blur(3px)" }}
+              transition={SPRING_POP}
+              className="inline-flex h-4 w-4 items-center justify-center"
+            >
+              <IconThemeMoon className="h-4 w-4" />
+            </m.span>
+          )}
+        </AnimatePresence>
       </span>
     </button>
   );

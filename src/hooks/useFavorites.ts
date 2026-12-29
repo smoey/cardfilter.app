@@ -82,6 +82,12 @@ export function useFavorites() {
     setFavorites(merged);
   }, []);
 
+  const reorderFavorites = useCallback((nextSlugs: string[]) => {
+    const dedup = Array.from(new Set(nextSlugs));
+    writeStorage(dedup);
+    setFavorites(dedup);
+  }, []);
+
   const clearFavorites = useCallback(() => {
     writeStorage([]);
     setFavorites([]);
@@ -94,6 +100,7 @@ export function useFavorites() {
     isFavorite,
     toggleFavorite,
     addManyFavorites,
+    reorderFavorites,
     clearFavorites,
   };
 }

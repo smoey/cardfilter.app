@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { m } from "motion/react";
 import {
   ArrowDown,
   ArrowUpRight,
@@ -12,7 +13,9 @@ import {
 import { TOOLS_CATALOG } from "@/data/tools";
 import { calculateCardEconomics, type CardRates } from "@/lib/calculator";
 import { localePath } from "@/lib/i18n";
+import { SPRING_PILL } from "@/lib/motion";
 import type { Locale } from "@/types/card";
+import { NumberFlowGroup, RollingNumber } from "./RollingNumber";
 import { ToolsGrid } from "./ToolsGrid";
 
 type Choice = CardRates & { slug: string; name: string };
@@ -36,10 +39,12 @@ const scenarios = [
   { zh: "AI 订阅", en: "AI plans", usd: "60", fx: "0" },
   { zh: "出境旅行", en: "Travel", usd: "100", fx: "1500" },
 ];
-const money = new Intl.NumberFormat("en-US", {
+const USD_CENTS = {
   style: "currency",
   currency: "USD",
-});
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2,
+} as const;
 
 function CardPicker({
   cards,
@@ -263,68 +268,81 @@ function CostComparison({
             : "Virtual card, 12 identical months, all spend eligible. Base rewards capped monthly. Excludes bonus tiers, deposits and withdrawals. Negative cost means rewards exceed fees."}
         </p>
       </div>
-      <div className="flex min-w-0 flex-col justify-center rounded-2xl bg-[radial-gradient(ellipse_at_top_right,#146354,#082d28_65%)] p-5 text-white sm:p-6">
-        <div aria-live="polite" aria-atomic="true">
-          <p className="text-sm text-emerald-100">
-            {!valid
-              ? zh
-                ? "每项请输入 0 至 1,000,000"
-                : "Enter 0 to 1,000,000 in each field"
-              : diff === 0
+      <NumberFlowGroup>
+        <div className="flex min-w-0 flex-col justify-center rounded-2xl bg-[radial-gradient(ellipse_at_top_right,#146354,#082d28_65%)] p-5 text-white sm:p-6">
+          <div aria-live="polite" aria-atomic="true">
+            <p className="text-sm text-emerald-100">
+              {!valid
                 ? zh
-                  ? "两张卡首年净成本相同"
-                  : "Equal first-year costs"
-                : (diff > 0 ? a.name : b.name) +
-                  (zh ? " 首年预计少花" : " · estimated first-year savings")}
-          </p>
-          <p className="mt-2 break-words text-3xl font-bold tracking-tight text-emerald-300 tabular-nums sm:text-4xl">
-            {valid ? money.format(Math.abs(diff) / 100) : "—"}
-          </p>
-        </div>
-        <div className="mt-4 overflow-x-auto">
-          <table className="w-full text-right text-xs tabular-nums sm:text-sm">
-            <thead>
-              <tr className="text-emerald-100/80">
-                <th className="text-left font-normal">
-                  {zh ? "首年明细" : "Year one"}
-                </th>
-                <th>A</th>
-                <th>B</th>
-              </tr>
-            </thead>
-            <tbody>
-              {rows.map((row, i) => (
-                <tr
-                  key={row.label}
-                  className="border-b border-white/10 last:border-0 last:font-bold"
-                >
-                  <th scope="row" className="py-2 text-left font-normal">
-                    {row.label}
+                  ? "每项请输入 0 至 1,000,000"
+                  : "Enter 0 to 1,000,000 in each field"
+                : diff === 0
+                  ? zh
+                    ? "两张卡首年净成本相同"
+                    : "Equal first-year costs"
+                  : (diff > 0 ? a.name : b.name) +
+                    (zh ? " 首年预计少花" : " · estimated first-year savings")}
+            </p>
+            <p className="mt-2 break-words text-3xl font-bold tracking-tight text-emerald-300 tabular-nums sm:text-4xl">
+              {valid ? (
+                <RollingNumber
+                  value={Math.abs(diff) / 100}
+                  format={USD_CENTS}
+                />
+              ) : (
+                "—"
+              )}
+            </p>
+          </div>
+          <div className="mt-4 overflow-x-auto">
+            <table className="w-full text-right text-xs tabular-nums sm:text-sm">
+              <thead>
+                <tr className="text-emerald-100/80">
+                  <th className="text-left font-normal">
+                    {zh ? "首年明细" : "Year one"}
                   </th>
-                  {row.values.map((value, j) => (
-                    <td key={j} className="pl-2">
-                      {valid ? money.format(value) : "—"}
-                      {valid && i === 2 && results[j].hitCashbackCap && "*"}
-                    </td>
-                  ))}
+                  <th>A</th>
+                  <th>B</th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
+              </thead>
+              <tbody>
+                {rows.map((row, i) => (
+                  <tr
+                    key={row.label}
+                    className="border-b border-white/10 last:border-0 last:font-bold"
+                  >
+                    <th scope="row" className="py-2 text-left font-normal">
+                      {row.label}
+                    </th>
+                    {row.values.map((value, j) => (
+                      <td key={j} className="pl-2">
+                        {valid ? (
+                          <RollingNumber value={value} format={USD_CENTS} />
+                        ) : (
+                          "—"
+                        )}
+                        {valid && i === 2 && results[j].hitCashbackCap && "*"}
+                      </td>
+                    ))}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          {valid && results.some((r) => r.hitCashbackCap) && (
+            <p className="text-xs text-emerald-200">
+              {zh ? "* 已按月返现上限计算" : "* Monthly reward cap applied"}
+            </p>
+          )}
+          <Link
+            href={localePath(locale, `/compare?cards=${a.slug},${b.slug}`)}
+            className="mt-4 inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-300 p-3 text-sm font-semibold text-emerald-950 hover:bg-emerald-200 transition-colors"
+          >
+            {zh ? "对比两张卡的完整条款" : "Compare full card terms"}
+            <ArrowUpRight size={16} />
+          </Link>
         </div>
-        {valid && results.some((r) => r.hitCashbackCap) && (
-          <p className="text-xs text-emerald-200">
-            {zh ? "* 已按月返现上限计算" : "* Monthly reward cap applied"}
-          </p>
-        )}
-        <Link
-          href={localePath(locale, `/compare?cards=${a.slug},${b.slug}`)}
-          className="mt-4 inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-300 p-3 text-sm font-semibold text-emerald-950 hover:bg-emerald-200"
-        >
-          {zh ? "对比两张卡的完整条款" : "Compare full card terms"}
-          <ArrowUpRight size={16} />
-        </Link>
-      </div>
+      </NumberFlowGroup>
     </section>
   );
 }
@@ -387,16 +405,31 @@ export function ToolsHub({
           </label>
         </div>
         <div className="flex flex-wrap gap-x-5 gap-y-1 border-b border-zinc-200 dark:border-zinc-800">
-          {groups.map((g) => (
-            <button
-              key={g.en}
-              onClick={() => setGroup(g)}
-              aria-pressed={group === g}
-              className="border-b-2 border-transparent pb-2 text-sm text-zinc-500 aria-pressed:border-emerald-600 aria-pressed:font-semibold aria-pressed:text-emerald-700 dark:text-zinc-400 dark:aria-pressed:text-emerald-400"
-            >
-              {g[locale]}
-            </button>
-          ))}
+          {groups.map((g) => {
+            const active = group === g;
+            return (
+              <button
+                key={g.en}
+                type="button"
+                onClick={() => setGroup(g)}
+                aria-pressed={active}
+                className={`relative pb-2.5 text-sm transition-colors ${
+                  active
+                    ? "font-semibold text-emerald-700 dark:text-emerald-400"
+                    : "text-zinc-500 hover:text-zinc-800 dark:text-zinc-400 dark:hover:text-zinc-200"
+                }`}
+              >
+                {g[locale]}
+                {active && (
+                  <m.span
+                    layoutId="tools-group-underline"
+                    transition={SPRING_PILL}
+                    className="pointer-events-none absolute inset-x-0 -bottom-px h-0.5 rounded-full bg-emerald-600 dark:bg-emerald-400"
+                  />
+                )}
+              </button>
+            );
+          })}
         </div>
         {tools.length ? (
           <ToolsGrid

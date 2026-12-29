@@ -3,12 +3,30 @@
 import { useEffect, useMemo, useState, type CSSProperties, type ReactNode } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
+import { AnimatePresence, m } from "motion/react";
+import {
+  DndContext,
+  KeyboardSensor,
+  PointerSensor,
+  closestCenter,
+  useSensor,
+  useSensors,
+  type DragEndEvent,
+} from "@dnd-kit/core";
+import {
+  SortableContext,
+  arrayMove,
+  rectSortingStrategy,
+  sortableKeyboardCoordinates,
+  useSortable,
+} from "@dnd-kit/sortable";
+import { CSS } from "@dnd-kit/utilities";
 import {
   ArrowUpRight,
   Check,
   ChevronDown,
+  GripVertical,
   Plus,
-  Share2,
   SlidersHorizontal,
   X,
 } from "lucide-react";
@@ -16,8 +34,10 @@ import type { Locale, MerchantSupport } from "@/types/card";
 import type { CompareCardItem } from "@/lib/card-catalog";
 import { UI_COPY, localePath } from "@/lib/i18n";
 import { comparePath } from "@/lib/compare-path";
+import { EASE_OUT_EXPO } from "@/lib/motion";
 import { getAffiliateLink } from "@/config/affiliates";
 import { toast } from "@/components/liquid-glass/glass-toast";
+import { AnimatedCopyButton } from "./AnimatedCopyButton";
 import { CardVisual, type CardVisualData } from "./CardVisual";
 import { CalculatorCard, CardPreview } from "./CalculatorCard";
 import { CnEligibilityBadge, MerchantStatusBadge } from "./StatusPill";
@@ -279,8 +299,12 @@ export function CompareClient({
   const [selectedSlugs, setSelectedSlugs] = useState<string[]>(initialSlugList);
   const [editing, setEditing] = useState(false);
   const [diffOnly, setDiffOnly] = useState(false);
-  const [copied, setCopied] = useState(false);
   const [preview, setPreview] = useState<CardVisualData | null>(null);
+
+  const sensors = useSensors(
+    useSensor(PointerSensor, { activationConstraint: { distance: 6 } }),
+    useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }),
+  );
 
   useEffect(() => {
     let active = true;
@@ -360,23 +384,21 @@ export function CompareClient({
     }
   };
 
-  const handleCopyShare = async () => {
-    if (typeof window === "undefined") return;
-    const shareUrl = `${window.location.origin}${localePath(
+  const getShareUrl = () => {
+    if (typeof window === "undefined") return "";
+    return `${window.location.origin}${localePath(
       locale,
       comparePath(cards.map((c) => c.slug)),
     )}`;
-    try {
-      await navigator.clipboard.writeText(shareUrl);
-      track("report_shared");
-      setCopied(true);
-      toast.success(
-        zh ? "已复制对比分享链接" : "Comparison share link copied",
-      );
-      setTimeout(() => setCopied(false), 2000);
-    } catch {
-      toast.info(shareUrl);
-    }
+  };
+
+  const handleSlotDragEnd = ({ active, over }: DragEndEvent) => {
+    if (!over || active.id === over.id) return;
+    const slugs = cards.map((c) => c.slug);
+    const oldIndex = slugs.indexOf(String(active.id));
+    const newIndex = slugs.indexOf(String(over.id));
+    if (oldIndex === -1 || newIndex === -1) return;
+    updateSelected(arrayMove(slugs, oldIndex, newIndex));
   };
 
   return (
@@ -410,45 +432,42 @@ export function CompareClient({
           id="compare-pickers"
           className={`${editing ? "grid" : "hidden"} gap-2 pt-2 md:grid md:grid-cols-2 md:pt-0 lg:flex lg:flex-wrap lg:items-center`}
         >
-          {cards.map((card, idx) => (
-            <div
-              key={card.slug}
-              className="flex min-w-0 items-center gap-1.5 lg:w-56"
+          <DndContext
+            id="compare-slots-dnd"
+            sensors={sensors}
+            collisionDetection={closestCenter}
+            onDragEnd={handleSlotDragEnd}
+          >
+            <SortableContext
+              items={cards.map((c) => c.slug)}
+              strategy={rectSortingStrategy}
             >
-              <SearchableCardPicker
-                options={catalog}
-                selectedSlug={card.slug}
-                selectedLabel={card.name}
-                disabledSlugs={cards.map((c) => c.slug)}
-                locale={locale}
-                loading={!catalogLoaded}
-                ariaLabel={zh ? `对比卡 #${idx + 1}` : `Card #${idx + 1}`}
-                prefix={`#${idx + 1}`}
-                className="flex-1"
-                onSelect={(chosen) =>
-                  updateSelected(
-                    cards.map((c, i) => (i === idx ? chosen.slug : c.slug)),
-                  )
-                }
-              />
-              {cards.length > 2 && (
-                <button
-                  type="button"
-                  className="grid size-11 shrink-0 place-items-center rounded-xl bg-zinc-500/10 hover:bg-zinc-500/20 transition-colors"
-                  aria-label={`${zh ? "移除" : "Remove"} ${card.name}`}
-                  onClick={() =>
+              {cards.map((card, idx) => (
+                <SortableCompareSlot
+                  key={card.slug}
+                  card={card}
+                  index={idx}
+                  catalog={catalog}
+                  catalogLoaded={catalogLoaded}
+                  selectedSlugs={cards.map((c) => c.slug)}
+                  canRemove={cards.length > 2}
+                  locale={locale}
+                  onSelect={(chosen) =>
+                    updateSelected(
+                      cards.map((c, i) => (i === idx ? chosen.slug : c.slug)),
+                    )
+                  }
+                  onRemove={() =>
                     updateSelected(
                       cards
                         .map((c) => c.slug)
                         .filter((s) => s !== card.slug),
                     )
                   }
-                >
-                  <X size={16} />
-                </button>
-              )}
-            </div>
-          ))}
+                />
+              ))}
+            </SortableContext>
+          </DndContext>
           {cards.length < 4 && (
             <button
               type="button"
@@ -462,30 +481,37 @@ export function CompareClient({
           )}
         </div>
         <div className="mt-2 flex flex-wrap items-center gap-2 border-t border-zinc-400/15 pt-3">
-          <ReportImage locale={locale} title={zh?"卡片对比":"Card comparison"}
-            subtitle={zh?"基础返现与年费 · 不含其他成本":"Base rewards and annual fees · Other costs excluded"}
-            lines={cards.map(c=>({name:c.name,metric:c.unverifiedFields?.includes("cashback")?"—":c.rewards.baseCashbackPct+"%",
-              note:c.unverifiedFields?.includes("annualFee")?"—":"$"+c.fees.annualFeeUsd+(zh?" 年费":" annual fee")}))}/>
-          <button
-            type="button"
-            onClick={handleCopyShare}
-            className="inline-flex h-11 items-center justify-center gap-1.5 rounded-xl border border-zinc-200 bg-white px-3.5 text-xs font-semibold text-zinc-700 hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800 transition-colors lg:ml-auto"
-          >
-            {copied ? (
-              <Check size={15} className="text-emerald-500" />
-            ) : (
-              <Share2 size={15} />
-            )}
-            <span>
-              {copied
-                ? zh
-                  ? "已复制"
-                  : "Copied"
-                : zh
-                  ? "分享对比"
-                  : "Share"}
-            </span>
-          </button>
+          <ReportImage
+            locale={locale}
+            title={zh ? "卡片对比" : "Card comparison"}
+            subtitle={
+              zh
+                ? "基础返现与年费 · 不含其他成本"
+                : "Base rewards and annual fees · Other costs excluded"
+            }
+            lines={cards.map((c) => ({
+              name: c.name,
+              metric: c.unverifiedFields?.includes("cashback")
+                ? "—"
+                : c.rewards.baseCashbackPct + "%",
+              note: c.unverifiedFields?.includes("annualFee")
+                ? "—"
+                : "$" + c.fees.annualFeeUsd + (zh ? " 年费" : " annual fee"),
+            }))}
+          />
+          <AnimatedCopyButton
+            getText={getShareUrl}
+            label={zh ? "分享对比" : "Share"}
+            copiedLabel={zh ? "已复制" : "Copied"}
+            onCopied={() => {
+              track("report_shared");
+              toast.success(
+                zh ? "已复制对比分享链接" : "Comparison share link copied",
+              );
+            }}
+            onFallback={(url) => toast.info(url)}
+            className="h-11 rounded-xl border border-zinc-200 bg-white px-3.5 text-xs font-semibold text-zinc-700 hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800 lg:ml-auto"
+          />
         </div>
       </div>
 
@@ -555,22 +581,31 @@ export function CompareClient({
                     {group.title}
                   </th>
                 </tr>
-                {rows.map((row) => (
-                  <tr className={styles.metric} key={row.label}>
-                    <th scope="row">{row.label}</th>
-                    {cards.map((c, i) => {
-                      const isBest =
-                        row.bestVal !== null &&
-                        row.numeric !== undefined &&
-                        row.numeric(c) === row.bestVal;
-                      return (
-                        <td key={c.slug} data-slot={"ABCD"[i]}>
-                          {row.render ? row.render(c, isBest) : row.value(c)}
-                        </td>
-                      );
-                    })}
-                  </tr>
-                ))}
+                <AnimatePresence initial={false}>
+                  {rows.map((row) => (
+                    <m.tr
+                      key={row.label}
+                      initial={{ opacity: 0 }}
+                      animate={{ opacity: 1 }}
+                      exit={{ opacity: 0 }}
+                      transition={{ duration: 0.16, ease: EASE_OUT_EXPO }}
+                      className={styles.metric}
+                    >
+                      <th scope="row">{row.label}</th>
+                      {cards.map((c, i) => {
+                        const isBest =
+                          row.bestVal !== null &&
+                          row.numeric !== undefined &&
+                          row.numeric(c) === row.bestVal;
+                        return (
+                          <td key={c.slug} data-slot={"ABCD"[i]}>
+                            {row.render ? row.render(c, isBest) : row.value(c)}
+                          </td>
+                        );
+                      })}
+                    </m.tr>
+                  ))}
+                </AnimatePresence>
               </tbody>
             );
           })}
@@ -616,6 +651,94 @@ export function CompareClient({
           </tfoot>
         </table>
       </div>
+    </div>
+  );
+}
+
+function SortableCompareSlot({
+  card,
+  index,
+  catalog,
+  catalogLoaded,
+  selectedSlugs,
+  canRemove,
+  locale,
+  onSelect,
+  onRemove,
+}: {
+  card: CompareCardItem;
+  index: number;
+  catalog: CompareCardItem[];
+  catalogLoaded: boolean;
+  selectedSlugs: string[];
+  canRemove: boolean;
+  locale: Locale;
+  onSelect: (chosen: CompareCardItem) => void;
+  onRemove: () => void;
+}) {
+  const zh = locale === "zh";
+  const {
+    attributes,
+    listeners,
+    setNodeRef,
+    setActivatorNodeRef,
+    transform,
+    transition,
+    isDragging,
+  } = useSortable({ id: card.slug });
+
+  const style = {
+    transform: CSS.Transform.toString(transform),
+    transition,
+  };
+
+  return (
+    <div
+      ref={setNodeRef}
+      style={style}
+      className={`flex min-w-0 items-center gap-1 lg:w-60 rounded-xl ${
+        isDragging
+          ? "relative z-30 bg-white dark:bg-zinc-900 shadow-lg ring-2 ring-emerald-500/45"
+          : ""
+      }`}
+    >
+      <button
+        ref={setActivatorNodeRef}
+        type="button"
+        {...attributes}
+        {...listeners}
+        aria-label={
+          zh
+            ? `拖拽调整第 ${index + 1} 列（${card.name}）顺序`
+            : `Drag to reorder column #${index + 1} (${card.name})`
+        }
+        title={zh ? "拖拽调整列顺序" : "Drag to reorder columns"}
+        className="grid h-11 w-7 shrink-0 place-items-center rounded-xl text-zinc-400 hover:bg-zinc-500/10 hover:text-zinc-700 dark:hover:text-zinc-200 touch-none cursor-grab active:cursor-grabbing transition-colors"
+      >
+        <GripVertical size={15} aria-hidden />
+      </button>
+      <SearchableCardPicker
+        options={catalog}
+        selectedSlug={card.slug}
+        selectedLabel={card.name}
+        disabledSlugs={selectedSlugs}
+        locale={locale}
+        loading={!catalogLoaded}
+        ariaLabel={zh ? `对比卡 #${index + 1}` : `Card #${index + 1}`}
+        prefix={`#${index + 1}`}
+        className="flex-1"
+        onSelect={onSelect}
+      />
+      {canRemove && (
+        <button
+          type="button"
+          className="grid size-11 shrink-0 place-items-center rounded-xl bg-zinc-500/10 hover:bg-zinc-500/20 transition-colors"
+          aria-label={`${zh ? "移除" : "Remove"} ${card.name}`}
+          onClick={onRemove}
+        >
+          <X size={16} />
+        </button>
+      )}
     </div>
   );
 }

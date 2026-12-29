@@ -19,10 +19,15 @@
     "cards:check-links": "node scripts/card-monitor.mjs --check-links"
   },
   "dependencies": {
+    "@dnd-kit/core": "^6.3.1",
+    "@dnd-kit/sortable": "^10.0.0",
+    "@dnd-kit/utilities": "^3.2.2",
+    "@number-flow/react": "^0.6.2",
     "@ui-sdk/core": "^0.1.0-beta.13",
     "@ui-sdk/react": "^0.1.0-beta.13",
     "clsx": "^2.1.1",
     "lucide-react": "^0.469.0",
+    "motion": "^15.0.3",
     "next": "^15.1.6",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",

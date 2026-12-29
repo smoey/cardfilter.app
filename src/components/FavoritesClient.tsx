@@ -1,26 +1,44 @@
 "use client";
 
-import { WalletBackup } from "./WalletBackup";
-import { WalletEntry, useWallet } from "./Wallet";
-import { track } from "@/lib/events";
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
+import {
+  DndContext,
+  KeyboardSensor,
+  PointerSensor,
+  closestCenter,
+  useSensor,
+  useSensors,
+  type DragEndEvent,
+} from "@dnd-kit/core";
+import {
+  SortableContext,
+  arrayMove,
+  rectSortingStrategy,
+  sortableKeyboardCoordinates,
+  useSortable,
+} from "@dnd-kit/sortable";
+import { CSS } from "@dnd-kit/utilities";
 import {
   ArrowLeft,
   ArrowUpRight,
   Bookmark,
-  Check,
   GitCompare,
-  Share2,
+  GripVertical,
   Trash2,
 } from "lucide-react";
+import type { CardWallItem } from "@/lib/card-catalog";
 import type { Locale } from "@/types/card";
 import { useCatalog, CatalogStatus } from "./CatalogLoader";
+import { WalletBackup } from "./WalletBackup";
+import { WalletEntry, useWallet } from "./Wallet";
+import { track } from "@/lib/events";
 import { UI_COPY, localePath } from "@/lib/i18n";
 import { comparePath } from "@/lib/compare-path";
 import { getAffiliateLink } from "@/config/affiliates";
 import { useFavorites } from "@/hooks/useFavorites";
+import { AnimatedCopyButton } from "./AnimatedCopyButton";
 import { CardVisual } from "./CardVisual";
 import { CnEligibilityBadge } from "./StatusPill";
 import { FavoriteButton } from "./FavoriteButton";
@@ -35,14 +53,18 @@ interface FavoritesClientProps {
 export function FavoritesClient({ url, parts, locale }: FavoritesClientProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const t = UI_COPY[locale];
   const {
     favorites,
     hydrated: localReady,
     addManyFavorites,
+    reorderFavorites,
     clearFavorites,
   } = useFavorites();
-  const [copied, setCopied] = useState(false);
+
+  const sensors = useSensors(
+    useSensor(PointerSensor, { activationConstraint: { distance: 6 } }),
+    useSensor(KeyboardSensor, { coordinateGetter: sortableKeyboardCoordinates }),
+  );
 
   const shared = useMemo(() => {
     const values = searchParams.get("saved")?.split(",") ?? [];
@@ -69,25 +91,21 @@ export function FavoritesClient({ url, parts, locale }: FavoritesClientProps) {
     router.push(localePath(locale, comparePath(slugs)));
   };
 
-  const handleShareList = async () => {
-    if (savedCards.length === 0) return;
-    const url = `${window.location.origin}${localePath(
+  const getShareUrl = () => {
+    if (savedCards.length === 0 || typeof window === "undefined") return "";
+    return `${window.location.origin}${localePath(
       locale,
       `/favorites?saved=${savedCards.map((c) => c.slug).join(",")}`,
     )}`;
-    try {
-      await navigator.clipboard.writeText(url);
-      track("report_shared");
-      setCopied(true);
-      toast.success(
-        locale === "zh"
-          ? "已复制收藏夹分享链接，可在其他设备打开导入"
-          : "Share link copied — open on any device to import",
-      );
-      setTimeout(() => setCopied(false), 2000);
-    } catch {
-      toast.info(url);
-    }
+  };
+
+  const handleDragEnd = ({ active, over }: DragEndEvent) => {
+    if (!over || active.id === over.id) return;
+    const slugs = savedCards.map((c) => c.slug);
+    const oldIndex = slugs.indexOf(String(active.id));
+    const newIndex = slugs.indexOf(String(over.id));
+    if (oldIndex === -1 || newIndex === -1) return;
+    reorderFavorites(arrayMove(slugs, oldIndex, newIndex));
   };
 
   const handleImportShared = () => {
@@ -100,6 +118,8 @@ export function FavoritesClient({ url, parts, locale }: FavoritesClientProps) {
     );
     router.replace(`${localePath(locale, "/favorites")}`);
   };
+
+  const canSort = savedCards.length >= 2;
 
   return (
     <div className="space-y-5 min-w-0">
@@ -138,9 +158,13 @@ export function FavoritesClient({ url, parts, locale }: FavoritesClientProps) {
                   : "Loading local favorites..."}
           </p>
           <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
-            {locale === "zh"
-              ? "收藏记录保存在本机，可用分享链接在其他设备导入卡片列表。"
-              : "Saved locally. Use a share link to import your card list on another device."}
+            {canSort
+              ? locale === "zh"
+                ? "可拖拽卡片右上角手柄调整顺序（保存在本机），前 4 张可直接用于一键对比。"
+                : "Drag the grip handle on any card to reorder (saved locally) — top 4 are used for 1-click compare."
+              : locale === "zh"
+                ? "收藏记录保存在本机，可用分享链接在其他设备导入卡片列表。"
+                : "Saved locally. Use a share link to import your card list on another device."}
           </p>
         </div>
 
@@ -160,26 +184,21 @@ export function FavoritesClient({ url, parts, locale }: FavoritesClientProps) {
                 </span>
               </button>
             )}
-            <button
-              type="button"
-              onClick={handleShareList}
-              className="inline-flex h-8 items-center gap-1.5 rounded-lg border border-zinc-200 dark:border-zinc-800 px-3 text-xs font-medium text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
-            >
-              {copied ? (
-                <Check className="h-3.5 w-3.5 text-emerald-500" />
-              ) : (
-                <Share2 className="h-3.5 w-3.5" />
-              )}
-              <span>
-                {copied
-                  ? locale === "zh"
-                    ? "已复制"
-                    : "Copied"
-                  : locale === "zh"
-                    ? "分享/同步链接"
-                    : "Share / Sync"}
-              </span>
-            </button>
+            <AnimatedCopyButton
+              getText={getShareUrl}
+              label={locale === "zh" ? "分享/同步链接" : "Share / Sync"}
+              copiedLabel={locale === "zh" ? "已复制" : "Copied"}
+              onCopied={() => {
+                track("report_shared");
+                toast.success(
+                  locale === "zh"
+                    ? "已复制收藏夹分享链接，可在其他设备打开导入"
+                    : "Share link copied — open on any device to import",
+                );
+              }}
+              onFallback={(url) => toast.info(url)}
+              className="h-8 rounded-lg border border-zinc-200 dark:border-zinc-800 px-3 text-xs font-medium text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800"
+            />
             <button
               type="button"
               onClick={() => {
@@ -231,99 +250,33 @@ export function FavoritesClient({ url, parts, locale }: FavoritesClientProps) {
           </p>
         </div>
       )}
+
+      {/* Saved Cards Grid (Drag-and-drop + keyboard sortable) */}
       {hydrated && savedCards.length > 0 && (
-        <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
-          {savedCards.map((card) => {
-            const affiliate = getAffiliateLink(card.slug, card);
-            const combinedFx =
-              card.fees.cryptoConversionPct + card.fees.fxNonUsdPct;
-
-            return (
-              <article
-                key={card.slug}
-                className="group flex min-w-0 flex-col rounded-2xl p-3.5 sm:p-4 surface-card-interactive"
-              >
-                <Link
-                  href={`${localePath(locale, `/cards/${card.slug}`)}`}
-                  className="block w-full min-w-0 transition-transform duration-200 ease-[cubic-bezier(0.2,0,0,1)] group-hover:-translate-y-0.5 active:scale-[0.985]"
-                >
-                  <CardVisual card={card} />
-                </Link>
-
-                <div className="mt-3 flex items-center justify-between gap-2 min-w-0">
-                  <div className="min-w-0 truncate">
-                    <CnEligibilityBadge
-                      status={card.eligibility.cnEligibility}
-                      locale={locale}
-                    />
-                  </div>
-                  <FavoriteButton
-                    slug={card.slug}
-                    name={card.name}
-                    locale={locale}
-                    variant="icon"
-                  />
-                </div>
-
-                <div className="mt-2 min-w-0">
-                  <Link
-                    href={`${localePath(locale, `/cards/${card.slug}`)}`}
-                    className="block truncate text-[15px] font-bold text-zinc-950 dark:text-zinc-50 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
-                  >
-                    {card.name}
-                  </Link>
-                  <p className="mt-1 text-xs leading-relaxed text-zinc-600 dark:text-zinc-400 line-clamp-2">
-                    {card.summaryText}
-                  </p>
-                </div>
-
-                <WalletEntry wallet={wallet} card={card} locale={locale} />
-                <div className="mt-3 grid grid-cols-2 gap-2 rounded-xl bg-zinc-50 dark:bg-zinc-900/70 p-2.5 ring-1 ring-zinc-900/[0.05] dark:ring-white/[0.06]">
-                  <div>
-                    <p className="text-[10px] text-zinc-500 dark:text-zinc-400">
-                      {t.card.baseCashback}
-                    </p>
-                    <p className="mt-0.5 text-[13px] font-bold text-emerald-700 dark:text-emerald-400 tabular-nums">
-                      {card.rewards.baseCashbackPct}%
-                    </p>
-                  </div>
-                  <div>
-                    <p className="text-[10px] text-zinc-500 dark:text-zinc-400">
-                      {t.card.fxConv}
-                    </p>
-                    <p className="mt-0.5 text-[13px] font-bold text-zinc-900 dark:text-zinc-100 tabular-nums">
-                      {combinedFx.toFixed(1)}%
-                    </p>
-                  </div>
-                </div>
-
-                <div className="mt-auto pt-3 flex items-center gap-1.5">
-                  <Link
-                    href={`${localePath(locale, `/cards/${card.slug}`)}`}
-                    className="inline-flex h-8 flex-1 items-center justify-center rounded-lg border border-zinc-200 dark:border-zinc-800 px-2.5 text-xs font-medium text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
-                  >
-                    {t.card.details}
-                  </Link>
-                  <a
-                    href={affiliate.url}
-                    target="_blank"
-                    rel="noopener noreferrer sponsored"
-                    className="inline-flex h-8 flex-1 items-center justify-center gap-1 rounded-lg bg-zinc-950 dark:bg-zinc-100 px-3 text-xs font-semibold text-white dark:text-zinc-950 hover:bg-zinc-800 dark:hover:bg-zinc-200 transition-colors"
-                  >
-                    <span>
-                      {affiliate.isSearchFallback
-                        ? locale === "zh"
-                          ? "搜索官网"
-                          : "Find Official"
-                        : t.card.apply}
-                    </span>
-                    <ArrowUpRight className="h-3.5 w-3.5" />
-                  </a>
-                </div>
-              </article>
-            );
-          })}
-        </div>
+        <DndContext
+          id="favorites-dnd"
+          sensors={sensors}
+          collisionDetection={closestCenter}
+          onDragEnd={handleDragEnd}
+        >
+          <SortableContext
+            items={savedCards.map((c) => c.slug)}
+            strategy={rectSortingStrategy}
+          >
+            <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
+              {savedCards.map((card, index) => (
+                <SortableFavoriteCard
+                  key={card.slug}
+                  card={card}
+                  index={index}
+                  locale={locale}
+                  sortable={canSort}
+                  wallet={wallet}
+                />
+              ))}
+            </div>
+          </SortableContext>
+        </DndContext>
       )}
 
       {/* Empty State */}
@@ -354,5 +307,153 @@ export function FavoritesClient({ url, parts, locale }: FavoritesClientProps) {
         </div>
       )}
     </div>
+  );
+}
+
+function SortableFavoriteCard({
+  card,
+  index,
+  locale,
+  sortable,
+  wallet,
+}: {
+  card: CardWallItem;
+  index: number;
+  locale: Locale;
+  sortable: boolean;
+  wallet: ReturnType<typeof useWallet>;
+}) {
+  const t = UI_COPY[locale];
+  const affiliate = getAffiliateLink(card.slug, card);
+  const combinedFx = card.fees.cryptoConversionPct + card.fees.fxNonUsdPct;
+
+  const {
+    attributes,
+    listeners,
+    setNodeRef,
+    setActivatorNodeRef,
+    transform,
+    transition,
+    isDragging,
+  } = useSortable({ id: card.slug, disabled: !sortable });
+
+  const style = {
+    transform: CSS.Transform.toString(transform),
+    transition,
+  };
+
+  return (
+    <article
+      ref={setNodeRef}
+      style={style}
+      className={`group flex min-w-0 flex-col rounded-2xl p-3.5 sm:p-4 surface-card-interactive ${
+        isDragging
+          ? "relative z-20 shadow-2xl ring-2 ring-emerald-500/50 opacity-95"
+          : ""
+      }`}
+    >
+      <Link
+        href={`${localePath(locale, `/cards/${card.slug}`)}`}
+        className="block w-full min-w-0 transition-transform duration-200 ease-[cubic-bezier(0.2,0,0,1)] group-hover:-translate-y-0.5 active:scale-[0.985]"
+      >
+        <CardVisual card={card} />
+      </Link>
+
+      <div className="mt-3 flex items-center justify-between gap-2 min-w-0">
+        <div className="flex items-center gap-1.5 min-w-0 truncate">
+          {sortable && (
+            <span className="shrink-0 font-mono text-[10px] font-bold text-zinc-400 dark:text-zinc-500 tabular-nums">
+              #{index + 1}
+            </span>
+          )}
+          <CnEligibilityBadge
+            status={card.eligibility.cnEligibility}
+            locale={locale}
+          />
+        </div>
+        <div className="flex items-center gap-1 shrink-0">
+          {sortable && (
+            <button
+              ref={setActivatorNodeRef}
+              type="button"
+              {...attributes}
+              {...listeners}
+              aria-label={
+                locale === "zh"
+                  ? `拖拽调整 ${card.name} 顺序`
+                  : `Drag to reorder ${card.name}`
+              }
+              title={locale === "zh" ? "拖拽排序" : "Drag to reorder"}
+              className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-zinc-200/80 dark:border-zinc-800 text-zinc-400 hover:border-zinc-300 dark:hover:border-zinc-700 hover:text-zinc-700 dark:hover:text-zinc-200 touch-none cursor-grab active:cursor-grabbing transition-colors"
+            >
+              <GripVertical className="h-3.5 w-3.5" aria-hidden />
+            </button>
+          )}
+          <FavoriteButton
+            slug={card.slug}
+            name={card.name}
+            locale={locale}
+            variant="icon"
+          />
+        </div>
+      </div>
+
+      <div className="mt-2 min-w-0">
+        <Link
+          href={`${localePath(locale, `/cards/${card.slug}`)}`}
+          className="block truncate text-[15px] font-bold text-zinc-950 dark:text-zinc-50 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
+        >
+          {card.name}
+        </Link>
+        <p className="mt-1 text-xs leading-relaxed text-zinc-600 dark:text-zinc-400 line-clamp-2">
+          {card.summaryText}
+        </p>
+      </div>
+
+      <WalletEntry wallet={wallet} card={card} locale={locale} />
+
+      <div className="mt-3 grid grid-cols-2 gap-2 rounded-xl bg-zinc-50 dark:bg-zinc-900/70 p-2.5 ring-1 ring-zinc-900/[0.05] dark:ring-white/[0.06]">
+        <div>
+          <p className="text-[10px] text-zinc-500 dark:text-zinc-400">
+            {t.card.baseCashback}
+          </p>
+          <p className="mt-0.5 text-[13px] font-bold text-emerald-700 dark:text-emerald-400 tabular-nums">
+            {card.rewards.baseCashbackPct}%
+          </p>
+        </div>
+        <div>
+          <p className="text-[10px] text-zinc-500 dark:text-zinc-400">
+            {t.card.fxConv}
+          </p>
+          <p className="mt-0.5 text-[13px] font-bold text-zinc-900 dark:text-zinc-100 tabular-nums">
+            {combinedFx.toFixed(1)}%
+          </p>
+        </div>
+      </div>
+
+      <div className="mt-auto pt-3 flex items-center gap-1.5">
+        <Link
+          href={`${localePath(locale, `/cards/${card.slug}`)}`}
+          className="inline-flex h-8 flex-1 items-center justify-center rounded-lg border border-zinc-200 dark:border-zinc-800 px-2.5 text-xs font-medium text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors"
+        >
+          {t.card.details}
+        </Link>
+        <a
+          href={affiliate.url}
+          target="_blank"
+          rel="noopener noreferrer sponsored"
+          className="inline-flex h-8 flex-1 items-center justify-center gap-1 rounded-lg bg-zinc-950 dark:bg-zinc-100 px-3 text-xs font-semibold text-white dark:text-zinc-950 hover:bg-zinc-800 dark:hover:bg-zinc-200 transition-colors"
+        >
+          <span>
+            {affiliate.isSearchFallback
+              ? locale === "zh"
+                ? "搜索官网"
+                : "Find Official"
+              : t.card.apply}
+          </span>
+          <ArrowUpRight className="h-3.5 w-3.5" />
+        </a>
+      </div>
+    </article>
   );
 }

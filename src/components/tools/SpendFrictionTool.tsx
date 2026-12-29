@@ -6,6 +6,19 @@ import { GlassBadge } from "@/components/liquid-glass/glass-badge";
 import { GlassCard } from "@/components/liquid-glass/glass-card";
 import { RangeSlider } from "@/components/liquid-glass/controls/RangeSlider";
 import { Switch } from "@/components/liquid-glass/controls/Switch";
+import { NumberFlowGroup, RollingNumber } from "@/components/RollingNumber";
+
+const USD_CENTS = {
+  style: "currency",
+  currency: "USD",
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2,
+} as const;
+
+const PCT_TWO = {
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2,
+} as const;
 
 export function SpendFrictionTool({ locale }: { locale: Locale }) {
   const [amount, setAmount] = useState(500);
@@ -93,76 +106,107 @@ export function SpendFrictionTool({ locale }: { locale: Locale }) {
           </div>
         </div>
 
-        <div className="lg:col-span-5 rounded-[28px] border border-white/80 dark:border-white/12 lg-backdrop-hero p-6 flex flex-col justify-between gap-5">
-          <div className="flex items-center justify-between">
-            <span className="text-sm font-semibold text-slate-700 dark:text-slate-300">
-              {isGain
-                ? locale === "zh"
-                  ? "实算净赚"
-                  : "Net Reward"
-                : locale === "zh"
-                  ? "真实净磨损"
-                  : "True Net Friction"}
-            </span>
-            <GlassBadge
-              className={
-                isGain
-                  ? "bg-emerald-600 text-white"
-                  : "bg-rose-600 text-white"
-              }
-            >
-              {isGain ? "Gain" : "Cost"}
-            </GlassBadge>
+        <NumberFlowGroup>
+          <div className="lg:col-span-5 rounded-[28px] border border-white/80 dark:border-white/12 lg-backdrop-hero p-6 flex flex-col justify-between gap-5">
+            <div className="flex items-center justify-between">
+              <span className="text-sm font-semibold text-slate-700 dark:text-slate-300">
+                {isGain
+                  ? locale === "zh"
+                    ? "实算净赚"
+                    : "Net Reward"
+                  : locale === "zh"
+                    ? "真实净磨损"
+                    : "True Net Friction"}
+              </span>
+              <GlassBadge
+                className={
+                  isGain
+                    ? "bg-emerald-600 text-white"
+                    : "bg-rose-600 text-white"
+                }
+              >
+                {isGain ? "Gain" : "Cost"}
+              </GlassBadge>
+            </div>
+
+            <GlassCard className="p-5 space-y-1">
+              <p
+                className={`text-4xl font-extrabold tabular-nums ${
+                  isGain
+                    ? "text-emerald-700 dark:text-emerald-400"
+                    : "text-rose-600 dark:text-rose-400"
+                }`}
+              >
+                <RollingNumber
+                  value={Math.abs(netFrictionPct)}
+                  format={PCT_TWO}
+                  prefix={netFrictionPct > 0 ? "-" : "+"}
+                  suffix="%"
+                />
+              </p>
+              <p className="text-sm text-slate-600 dark:text-slate-300 tabular-nums">
+                {locale === "zh" ? "净差额：" : "Net delta: "}
+                <strong>
+                  <RollingNumber
+                    value={Math.abs(netFrictionUsd)}
+                    format={USD_CENTS}
+                    prefix={netFrictionUsd >= 0 ? "-" : "+"}
+                  />
+                </strong>{" "}
+                / <RollingNumber value={amount} format={USD_CENTS} />
+              </p>
+            </GlassCard>
+
+            <dl className="divide-y divide-slate-900/10 dark:divide-white/10 text-sm">
+              <div className="flex justify-between py-2.5">
+                <dt className="text-slate-600 dark:text-slate-400">
+                  {locale === "zh" ? "总手续费 (含 FX/充值)" : "Gross Fees + FX"}
+                </dt>
+                <dd className="font-mono font-semibold text-rose-600 dark:text-rose-400 tabular-nums">
+                  <RollingNumber
+                    value={grossFeeUsd}
+                    format={USD_CENTS}
+                    prefix="+"
+                  />{" "}
+                  (
+                  <RollingNumber
+                    value={grossFeePct}
+                    format={PCT_TWO}
+                    suffix="%"
+                  />
+                  )
+                </dd>
+              </div>
+              <div className="flex justify-between py-2.5">
+                <dt className="text-slate-600 dark:text-slate-400">
+                  {locale === "zh" ? "预计返现抵扣" : "Cashback Offset"}
+                </dt>
+                <dd className="font-mono font-semibold text-emerald-700 dark:text-emerald-400 tabular-nums">
+                  <RollingNumber
+                    value={cashbackUsd}
+                    format={USD_CENTS}
+                    prefix="-"
+                  />{" "}
+                  (
+                  <RollingNumber
+                    value={cashbackPct}
+                    format={PCT_TWO}
+                    suffix="%"
+                  />
+                  )
+                </dd>
+              </div>
+              <div className="flex justify-between py-2.5">
+                <dt className="font-semibold text-slate-900 dark:text-white">
+                  {locale === "zh" ? "折算实际掏出" : "Effective Out-of-Pocket"}
+                </dt>
+                <dd className="font-mono text-base font-extrabold text-slate-950 dark:text-white tabular-nums">
+                  <RollingNumber value={totalOutOfPocket} format={USD_CENTS} />
+                </dd>
+              </div>
+            </dl>
           </div>
-
-          <GlassCard className="p-5 space-y-1">
-            <p
-              className={`text-4xl font-extrabold tabular-nums ${
-                isGain
-                  ? "text-emerald-700 dark:text-emerald-400"
-                  : "text-rose-600 dark:text-rose-400"
-              }`}
-            >
-              {netFrictionPct > 0 ? "-" : "+"}
-              {Math.abs(netFrictionPct).toFixed(2)}%
-            </p>
-            <p className="text-sm text-slate-600 dark:text-slate-300 tabular-nums">
-              {locale === "zh" ? "净差额：" : "Net delta: "}
-              <strong>
-                {netFrictionUsd >= 0 ? "-" : "+"}$
-                {Math.abs(netFrictionUsd).toFixed(2)}
-              </strong>{" "}
-              / ${amount.toFixed(2)}
-            </p>
-          </GlassCard>
-
-          <dl className="divide-y divide-slate-900/10 dark:divide-white/10 text-sm">
-            <div className="flex justify-between py-2.5">
-              <dt className="text-slate-600 dark:text-slate-400">
-                {locale === "zh" ? "总手续费 (含 FX/充值)" : "Gross Fees + FX"}
-              </dt>
-              <dd className="font-mono font-semibold text-rose-600 dark:text-rose-400 tabular-nums">
-                +${grossFeeUsd.toFixed(2)} ({grossFeePct.toFixed(2)}%)
-              </dd>
-            </div>
-            <div className="flex justify-between py-2.5">
-              <dt className="text-slate-600 dark:text-slate-400">
-                {locale === "zh" ? "预计返现抵扣" : "Cashback Offset"}
-              </dt>
-              <dd className="font-mono font-semibold text-emerald-700 dark:text-emerald-400 tabular-nums">
-                -${cashbackUsd.toFixed(2)} ({cashbackPct.toFixed(2)}%)
-              </dd>
-            </div>
-            <div className="flex justify-between py-2.5">
-              <dt className="font-semibold text-slate-900 dark:text-white">
-                {locale === "zh" ? "折算实际掏出" : "Effective Out-of-Pocket"}
-              </dt>
-              <dd className="font-mono text-base font-extrabold text-slate-950 dark:text-white tabular-nums">
-                ${totalOutOfPocket.toFixed(2)}
-              </dd>
-            </div>
-          </dl>
-        </div>
+        </NumberFlowGroup>
       </div>
     </div>
   );

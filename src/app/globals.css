@@ -195,8 +195,55 @@
   }
 }
 
+:root {
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-snappy: cubic-bezier(0.2, 0, 0, 1);
+}
+
+/* Subtle top-edge emerald highlight beam for the #1 ranked net-value card */
+@keyframes emerald-beam {
+  0% {
+    transform: translateX(-120%);
+  }
+  100% {
+    transform: translateX(260%);
+  }
+}
+
+.best-value-spotlight {
+  position: relative;
+  overflow: hidden;
+}
+
+.best-value-spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  width: 42%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(16, 185, 129, 0.85),
+    transparent
+  );
+  animation: emerald-beam 4.5s var(--ease-out-expo) infinite;
+  pointer-events: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .best-value-spotlight::before {
+    animation: none;
+    width: 100%;
+    transform: none;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(16, 185, 129, 0.45),
+      transparent
+    );
   }
 }

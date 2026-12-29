@@ -4,7 +4,20 @@ import { useState } from "react";
 import type { Locale } from "@/types/card";
 import { GlassCard } from "@/components/liquid-glass/glass-card";
 import { GlassTabs } from "@/components/liquid-glass/glass-tabs";
+import { NumberFlowGroup, RollingNumber } from "@/components/RollingNumber";
 import { depositQuote } from "@/lib/calculator";
+
+const USD_CENTS = {
+  style: "currency",
+  currency: "USD",
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2,
+} as const;
+
+const PCT_TWO = {
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2,
+} as const;
 
 export function DepositCalcTool({ locale }: { locale: Locale }) {
   const [mode, setMode] = useState<"budget" | "target">("budget");
@@ -118,49 +131,65 @@ export function DepositCalcTool({ locale }: { locale: Locale }) {
         )}
       </div>
 
-      <div className="lg:col-span-5 rounded-[28px] border border-white/80 dark:border-white/12 lg-backdrop-hero p-6 space-y-5">
-        <GlassCard className="p-5 space-y-1">
-          <p className="text-xs font-medium text-slate-500 dark:text-slate-300">
-            {mode === "budget"
-              ? locale === "zh"
-                ? "预计卡内实际到账"
-                : "Estimated Card Arrival"
-              : locale === "zh"
-                ? "需要准备的总转出金额"
-                : "Required Total to Send"}
-          </p>
-          <p className="break-words text-3xl sm:text-4xl font-extrabold text-teal-700 dark:text-teal-400 tabular-nums">
-            ${(mode === "budget" ? received : requiredSend).toFixed(2)}
-          </p>
-        </GlassCard>
+      <NumberFlowGroup>
+        <div className="lg:col-span-5 rounded-[28px] border border-white/80 dark:border-white/12 lg-backdrop-hero p-6 space-y-5">
+          <GlassCard className="p-5 space-y-1">
+            <p className="text-xs font-medium text-slate-500 dark:text-slate-300">
+              {mode === "budget"
+                ? locale === "zh"
+                  ? "预计卡内实际到账"
+                  : "Estimated Card Arrival"
+                : locale === "zh"
+                  ? "需要准备的总转出金额"
+                  : "Required Total to Send"}
+            </p>
+            <p className="break-words text-3xl sm:text-4xl font-extrabold text-teal-700 dark:text-teal-400 tabular-nums">
+              <RollingNumber
+                value={mode === "budget" ? received : requiredSend}
+                format={USD_CENTS}
+              />
+            </p>
+          </GlassCard>
 
-        <dl className="divide-y divide-slate-900/10 dark:divide-white/10 text-sm">
-          <div className="flex justify-between py-2.5">
-            <dt className="text-slate-600 dark:text-slate-400">
-              {locale === "zh" ? "钱包实际扣款" : "Total Wallet Outflow"}
-            </dt>
-            <dd className="font-mono font-semibold text-slate-950 dark:text-white tabular-nums">
-              ${requiredSend.toFixed(2)}
-            </dd>
-          </div>
-          <div className="flex justify-between py-2.5">
-            <dt className="text-slate-600 dark:text-slate-400">
-              {locale === "zh" ? "卡内可用余额" : "Usable Card Balance"}
-            </dt>
-            <dd className="font-mono font-semibold text-emerald-700 dark:text-emerald-400 tabular-nums">
-              ${received.toFixed(2)}
-            </dd>
-          </div>
-          <div className="flex justify-between py-2.5">
-            <dt className="text-slate-600 dark:text-slate-400">
-              {locale === "zh" ? "总入金损耗" : "Total Deposit Friction"}
-            </dt>
-            <dd className="font-mono font-semibold text-rose-600 dark:text-rose-400 tabular-nums">
-              -${totalFees.toFixed(2)} ({totalFeePct.toFixed(2)}%)
-            </dd>
-          </div>
-        </dl>
-      </div>
+          <dl className="divide-y divide-slate-900/10 dark:divide-white/10 text-sm">
+            <div className="flex justify-between py-2.5">
+              <dt className="text-slate-600 dark:text-slate-400">
+                {locale === "zh" ? "钱包实际扣款" : "Total Wallet Outflow"}
+              </dt>
+              <dd className="font-mono font-semibold text-slate-950 dark:text-white tabular-nums">
+                <RollingNumber value={requiredSend} format={USD_CENTS} />
+              </dd>
+            </div>
+            <div className="flex justify-between py-2.5">
+              <dt className="text-slate-600 dark:text-slate-400">
+                {locale === "zh" ? "卡内可用余额" : "Usable Card Balance"}
+              </dt>
+              <dd className="font-mono font-semibold text-emerald-700 dark:text-emerald-400 tabular-nums">
+                <RollingNumber value={received} format={USD_CENTS} />
+              </dd>
+            </div>
+            <div className="flex justify-between py-2.5">
+              <dt className="text-slate-600 dark:text-slate-400">
+                {locale === "zh" ? "总入金损耗" : "Total Deposit Friction"}
+              </dt>
+              <dd className="font-mono font-semibold text-rose-600 dark:text-rose-400 tabular-nums">
+                <RollingNumber
+                  value={totalFees}
+                  format={USD_CENTS}
+                  prefix="-"
+                />{" "}
+                (
+                <RollingNumber
+                  value={totalFeePct}
+                  format={PCT_TWO}
+                  suffix="%"
+                />
+                )
+              </dd>
+            </div>
+          </dl>
+        </div>
+      </NumberFlowGroup>
     </div>
   );
 }

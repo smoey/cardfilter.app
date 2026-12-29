@@ -3,6 +3,7 @@
 import { useEffect, useDeferredValue, useMemo, useState } from "react";
 import { track } from "@/lib/events";
 import Link from "next/link";
+import { m } from "motion/react";
 import {
   AlertCircle,
   ArrowUpRight,
@@ -12,16 +13,32 @@ import {
   TrendingUp,
 } from "lucide-react";
 import type { CardCategory, Locale } from "@/types/card";
+import type { CardWallItem } from "@/lib/card-catalog";
 import { useCatalog, CatalogStatus, type CatalogSeed } from "./CatalogLoader";
-import { rankCardsByNetReturn } from "@/lib/calculator";
+import {
+  DEFAULT_SPEND,
+  RESULTS_PAGE_SIZE as PAGE_SIZE,
+  rankCardsByNetReturn,
+  type CardEconomicsResult,
+} from "@/lib/calculator";
 import { UI_COPY, localePath } from "@/lib/i18n";
+import { SPRING_PILL } from "@/lib/motion";
 import { getAffiliateLink } from "@/config/affiliates";
 import { RangeSlider } from "@/components/liquid-glass/controls/RangeSlider";
 import { Switch } from "@/components/liquid-glass/controls/Switch";
 import { CalculatorCard, CardPreview } from "./CalculatorCard";
 import type { CardVisualData } from "./CardVisual";
+import { NumberFlowGroup, RollingNumber } from "./RollingNumber";
 
-import { RESULTS_PAGE_SIZE as PAGE_SIZE, DEFAULT_SPEND } from "@/lib/calculator";
+const USD_WHOLE = {
+  style: "currency",
+  currency: "USD",
+  maximumFractionDigits: 0,
+} as const;
+const PCT_TWO = {
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2,
+} as const;
 
 interface CalculatorClientProps {
   seed: CatalogSeed;
@@ -186,13 +203,20 @@ export function CalculatorClient({ seed, locale }: CalculatorClientProps) {
                   key={p.id}
                   type="button"
                   onClick={() => handlePresetChange(p.id)}
-                  className={`shrink-0 h-8 rounded-lg px-3 text-xs font-medium transition-[background-color,color,transform] duration-150 active:scale-[0.97] ${
+                  className={`relative shrink-0 h-8 rounded-lg px-3 text-xs font-medium bg-zinc-100/80 dark:bg-zinc-800/70 transition-[color,transform] duration-150 active:scale-[0.97] ${
                     active
-                      ? "bg-zinc-950 text-white dark:bg-zinc-100 dark:text-zinc-950"
-                      : "bg-zinc-100/80 dark:bg-zinc-800/70 text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-100"
+                      ? "text-white dark:text-zinc-950"
+                      : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-100"
                   }`}
                 >
-                  {p.label[locale]}
+                  {active && (
+                    <m.span
+                      layoutId="calc-preset-pill"
+                      transition={SPRING_PILL}
+                      className="pointer-events-none absolute inset-0 rounded-lg bg-zinc-950 dark:bg-zinc-100"
+                    />
+                  )}
+                  <span className="relative z-10">{p.label[locale]}</span>
                 </button>
               );
             })}
@@ -204,26 +228,38 @@ export function CalculatorClient({ seed, locale }: CalculatorClientProps) {
               aria-label={zh ? "测算周期" : "Holding horizon"}
               className="inline-flex rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 p-0.5 text-xs font-medium"
             >
-              {([12, 24] as const).map((m) => (
-                <button
-                  key={m}
-                  type="button"
-                  onClick={() => setMonths(m)}
-                  className={`h-7 rounded-md px-2.5 transition-colors ${
-                    months === m
-                      ? "bg-white dark:bg-zinc-800 text-zinc-950 dark:text-white shadow-xs"
-                      : "text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200"
-                  }`}
-                >
-                  {m === 12
-                    ? zh
-                      ? "1 年"
-                      : "1 Yr"
-                    : zh
-                      ? "2 年"
-                      : "2 Yrs"}
-                </button>
-              ))}
+              {([12, 24] as const).map((horizon) => {
+                const active = months === horizon;
+                return (
+                  <button
+                    key={horizon}
+                    type="button"
+                    onClick={() => setMonths(horizon)}
+                    className={`relative h-7 rounded-md px-2.5 transition-colors ${
+                      active
+                        ? "text-zinc-950 dark:text-white"
+                        : "text-zinc-500 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200"
+                    }`}
+                  >
+                    {active && (
+                      <m.span
+                        layoutId="calc-horizon-pill"
+                        transition={SPRING_PILL}
+                        className="pointer-events-none absolute inset-0 rounded-md bg-white dark:bg-zinc-800 shadow-xs"
+                      />
+                    )}
+                    <span className="relative z-10">
+                      {horizon === 12
+                        ? zh
+                          ? "1 年"
+                          : "1 Yr"
+                        : zh
+                          ? "2 年"
+                          : "2 Yrs"}
+                    </span>
+                  </button>
+                );
+              })}
             </div>
 
             <div className="flex items-baseline gap-2 sm:block rounded-xl bg-zinc-50 dark:bg-zinc-900 px-3.5 py-2 ring-1 ring-zinc-900/[0.06] dark:ring-white/[0.08]">
@@ -237,7 +273,7 @@ export function CalculatorClient({ seed, locale }: CalculatorClientProps) {
                     : "24-Mo Spend"}
               </p>
               <p className="text-base font-bold text-zinc-950 dark:text-white tabular-nums">
-                ${totalPeriodSpend.toLocaleString()}
+                <RollingNumber value={totalPeriodSpend} format={USD_WHOLE} />
               </p>
             </div>
           </div>
@@ -345,13 +381,20 @@ export function CalculatorClient({ seed, locale }: CalculatorClientProps) {
                       setCategory(opt.value);
                       setVisibleCount(PAGE_SIZE);
                     }}
-                    className={`shrink-0 h-8 rounded-lg px-2.5 text-xs font-medium transition-colors ${
+                    className={`relative shrink-0 h-8 rounded-lg px-2.5 text-xs font-medium bg-zinc-100/80 dark:bg-zinc-800/70 transition-colors ${
                       active
-                        ? "bg-emerald-600 text-white"
-                        : "bg-zinc-100/80 dark:bg-zinc-800/70 text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-100"
+                        ? "text-white"
+                        : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-100"
                     }`}
                   >
-                    {opt.label[locale]}
+                    {active && (
+                      <m.span
+                        layoutId="calc-category-pill"
+                        transition={SPRING_PILL}
+                        className="pointer-events-none absolute inset-0 rounded-lg bg-emerald-600"
+                      />
+                    )}
+                    <span className="relative z-10">{opt.label[locale]}</span>
                   </button>
                 );
               })}
@@ -394,6 +437,13 @@ export function CalculatorClient({ seed, locale }: CalculatorClientProps) {
         </div>
       ) : (
         <>
+          <BestPickSpotlight
+            row={ranked[0]}
+            months={months}
+            locale={locale}
+            onPreview={setPreview}
+          />
+
           {/* Mobile Card List */}
           {desktop !== true && <div className="space-y-3 md:hidden">
             {visibleRows.map((row, idx) => {
@@ -701,5 +751,147 @@ export function CalculatorClient({ seed, locale }: CalculatorClientProps) {
         </>
       )}
     </div>
+  );
+}
+
+function BestPickSpotlight({
+  row,
+  months,
+  locale,
+  onPreview,
+}: {
+  row: CardEconomicsResult<CardWallItem>;
+  months: 12 | 24;
+  locale: Locale;
+  onPreview: (card: CardVisualData) => void;
+}) {
+  const t = UI_COPY[locale].calculator;
+  const cardT = UI_COPY[locale].card;
+  const zh = locale === "zh";
+  const isPositive = row.netAnnualUsd >= 0;
+  const affiliate = getAffiliateLink(row.card.slug, row.card);
+  const applyLabel = affiliate.isSearchFallback
+    ? zh
+      ? "搜索官网"
+      : "Find Official"
+    : cardT.apply;
+
+  return (
+    <NumberFlowGroup>
+      <div className="rounded-2xl surface-card best-value-spotlight p-4 sm:p-5 ring-1 ring-emerald-500/25 dark:ring-emerald-400/25">
+        <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex items-center gap-3 min-w-0">
+            <CalculatorCard
+              card={row.card}
+              locale={locale}
+              onPreview={onPreview}
+            />
+            <div className="min-w-0">
+              <div className="flex flex-wrap items-center gap-1.5">
+                <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 dark:bg-emerald-500/20 px-2.5 py-0.5 text-[11px] font-bold text-emerald-800 dark:text-emerald-300">
+                  <Sparkles className="h-3 w-3" />
+                  #1 {zh ? "当前测算最优" : "Top Net Value"}
+                </span>
+                {row.hitCashbackCap && (
+                  <span className="inline-flex items-center gap-0.5 rounded-full bg-amber-50 dark:bg-amber-500/15 px-2 py-0.5 text-[10px] font-medium text-amber-700 dark:text-amber-300">
+                    <AlertCircle className="h-2.5 w-2.5" />
+                    {t.capHit}
+                  </span>
+                )}
+              </div>
+              <Link
+                href={localePath(locale, `/cards/${row.card.slug}`)}
+                className="mt-1 block truncate text-base font-bold text-zinc-950 dark:text-white hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
+              >
+                {row.card.name}
+              </Link>
+              <p className="text-[11px] text-zinc-500 dark:text-zinc-400 tabular-nums">
+                {row.card.rewards.baseCashbackPct}% {zh ? "基础返现" : "base"} ·{" "}
+                {row.card.fees.cryptoConversionPct}%+
+                {row.card.fees.fxNonUsdPct}% FX
+              </p>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center justify-between gap-4 sm:gap-6">
+            <div className="grid grid-cols-3 gap-4 sm:gap-6 text-right tabular-nums">
+              <div>
+                <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
+                  {t.totalCashback}
+                </p>
+                <p className="mt-0.5 font-mono text-sm font-semibold text-emerald-700 dark:text-emerald-400">
+                  <RollingNumber
+                    value={row.annualCashback}
+                    format={USD_WHOLE}
+                    prefix="+"
+                  />
+                </p>
+              </div>
+              <div>
+                <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
+                  {t.totalFees}
+                </p>
+                <p className="mt-0.5 font-mono text-sm font-semibold text-rose-600 dark:text-rose-400">
+                  <RollingNumber
+                    value={row.totalFees}
+                    format={USD_WHOLE}
+                    prefix="-"
+                  />
+                </p>
+              </div>
+              <div>
+                <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
+                  {months === 12
+                    ? t.netAnnual
+                    : zh
+                      ? "24 个月净收益"
+                      : "24-Mo Net"}
+                </p>
+                <p
+                  className={`mt-0.5 font-mono text-base font-bold ${
+                    isPositive
+                      ? "text-emerald-700 dark:text-emerald-400"
+                      : "text-rose-600 dark:text-rose-400"
+                  }`}
+                >
+                  <RollingNumber
+                    value={Math.abs(row.netAnnualUsd)}
+                    format={USD_WHOLE}
+                    prefix={isPositive ? "+" : "-"}
+                  />
+                </p>
+              </div>
+            </div>
+
+            <div className="flex items-center gap-2 shrink-0">
+              <span
+                className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 font-mono text-xs font-semibold tabular-nums ${
+                  isPositive
+                    ? "bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
+                    : "bg-rose-50 dark:bg-rose-500/15 text-rose-700 dark:text-rose-300"
+                }`}
+              >
+                <TrendingUp className="h-3 w-3" />
+                <RollingNumber
+                  value={Math.abs(row.effectiveNetRatePct)}
+                  format={PCT_TWO}
+                  prefix={isPositive ? "+" : "-"}
+                  suffix="%"
+                />
+              </span>
+              <a
+                href={affiliate.url}
+                target="_blank"
+                rel="noopener noreferrer sponsored"
+                className="inline-flex h-9 items-center gap-1 rounded-xl bg-zinc-950 dark:bg-zinc-100 px-3.5 text-xs font-semibold text-white dark:text-zinc-950 hover:bg-zinc-800 dark:hover:bg-zinc-200 transition-colors"
+              >
+                <span>{applyLabel}</span>
+                <ArrowUpRight className="h-3.5 w-3.5" />
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </NumberFlowGroup>
   );
 }

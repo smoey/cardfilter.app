@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { track } from "@/lib/events";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { AnimatePresence, m } from "motion/react";
 import {
   ArrowUpRight,
   Bookmark,
@@ -26,6 +27,7 @@ import type {
 import { SCENARIOS } from "@/data/scenarios";
 import { UI_COPY, localePath } from "@/lib/i18n";
 import { comparePath } from "@/lib/compare-path";
+import { SPRING_DOCK, SPRING_PILL, SPRING_POP } from "@/lib/motion";
 import {
   buildSubmitCardUrl,
   isFieldUnverified,
@@ -402,15 +404,22 @@ export function CardWallClient({
                   type="button"
                   aria-pressed={active}
                   onClick={() => setCategory(tab.value)}
-                  className={`shrink-0 inline-flex h-7 items-center gap-1.5 rounded-lg px-2.5 text-[11px] font-semibold transition-[background-color,color,transform] duration-150 active:scale-[0.97] ${
+                  className={`relative shrink-0 inline-flex h-7 items-center gap-1.5 rounded-lg bg-zinc-100/80 dark:bg-zinc-800/70 px-2.5 text-[11px] font-semibold transition-[color,transform] duration-150 active:scale-[0.97] ${
                     active
-                      ? "bg-emerald-600 text-white"
-                      : "bg-zinc-100/80 dark:bg-zinc-800/70 text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-100"
+                      ? "text-white"
+                      : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-100"
                   }`}
                 >
-                  <span>{tab.label[locale]}</span>
+                  {active && (
+                    <m.span
+                      layoutId="wall-category-pill"
+                      transition={SPRING_PILL}
+                      className="pointer-events-none absolute inset-0 rounded-lg bg-emerald-600"
+                    />
+                  )}
+                  <span className="relative z-10">{tab.label[locale]}</span>
                   <span
-                    className={`tabular-nums text-[10px] ${
+                    className={`relative z-10 tabular-nums text-[10px] ${
                       active
                         ? "text-emerald-100"
                         : "text-zinc-400 dark:text-zinc-500"
@@ -439,13 +448,20 @@ export function CardWallClient({
                 role="tab"
                 aria-selected={active}
                 onClick={() => setScenario(opt.value)}
-                className={`shrink-0 h-8 rounded-lg px-3 text-xs font-medium transition-[background-color,color,transform] duration-150 active:scale-[0.97] ${
+                className={`relative shrink-0 h-8 rounded-lg bg-zinc-100/80 dark:bg-zinc-800/70 px-3 text-xs font-medium transition-[color,transform] duration-150 active:scale-[0.97] ${
                   active
-                    ? "bg-zinc-950 text-white dark:bg-zinc-100 dark:text-zinc-950"
-                    : "bg-zinc-100/80 dark:bg-zinc-800/70 text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-100"
+                    ? "text-white dark:text-zinc-950"
+                    : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-100"
                 }`}
               >
-                {opt.label}
+                {active && (
+                  <m.span
+                    layoutId="wall-scenario-pill"
+                    transition={SPRING_PILL}
+                    className="pointer-events-none absolute inset-0 rounded-lg bg-zinc-950 dark:bg-zinc-100"
+                  />
+                )}
+                <span className="relative z-10">{opt.label}</span>
               </button>
             );
           })}
@@ -917,62 +933,78 @@ export function CardWallClient({
       )}
 
       {/* Floating Compare Dock (crisp monochrome surface above mobile bottom bar) */}
-      {selectedSlugs.length > 0 && (
-        <div className="fixed bottom-[var(--dock-clearance)] max-md:in-[html[data-nav-keyboard]]:hidden md:bottom-4 left-1/2 z-50 w-[calc(100%-1.5rem)] max-w-xl -translate-x-1/2">
-          <div className="rounded-xl surface-card p-3 shadow-xl">
-            <div className="flex flex-wrap items-center justify-between gap-2.5">
-              <div className="flex w-full items-center gap-1.5 min-w-0 overflow-x-auto no-scrollbar md:w-auto md:flex-wrap">
-                <span className="shrink-0 text-xs font-semibold text-zinc-500 dark:text-zinc-400 tabular-nums">
-                  {selectedSlugs.length} {t.compareBar.selected}
-                </span>
-                {selectedSlugs.map((slug) => {
-                  const c = cardBySlug.get(slug);
-                  if (!c) return null;
-                  return (
-                    <span
-                      key={slug}
-                      className="inline-flex shrink-0 items-center gap-2 rounded-md bg-zinc-100 dark:bg-zinc-800 px-2 py-1.5 md:py-0.5 text-xs font-medium text-zinc-900 dark:text-zinc-100"
-                    >
-                      {c.name}
-                      <button
-                        type="button"
-                        onClick={() => toggleCompare(slug)}
-                        className="relative text-zinc-500 hover:text-zinc-950 dark:hover:text-white after:absolute after:-inset-2"
-                        aria-label={`Remove ${c.name}`}
-                      >
-                        <X className="h-3 w-3" />
-                      </button>
-                    </span>
-                  );
-                })}
-              </div>
+      <div className="pointer-events-none fixed bottom-[var(--dock-clearance)] max-md:in-[html[data-nav-keyboard]]:hidden md:bottom-4 inset-x-0 z-50 flex justify-center px-3">
+        <AnimatePresence>
+          {selectedSlugs.length > 0 && (
+            <m.div
+              key="compare-dock"
+              initial={{ opacity: 0, y: 20, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 16, scale: 0.96 }}
+              transition={SPRING_DOCK}
+              className="pointer-events-auto w-full max-w-xl rounded-xl surface-card p-3 shadow-xl"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2.5">
+                <div className="flex w-full items-center gap-1.5 min-w-0 overflow-x-auto no-scrollbar md:w-auto md:flex-wrap">
+                  <span className="shrink-0 text-xs font-semibold text-zinc-500 dark:text-zinc-400 tabular-nums">
+                    {selectedSlugs.length} {t.compareBar.selected}
+                  </span>
+                  <AnimatePresence mode="popLayout" initial={false}>
+                    {selectedSlugs.map((slug) => {
+                      const c = cardBySlug.get(slug);
+                      if (!c) return null;
+                      return (
+                        <m.span
+                          key={slug}
+                          layout
+                          initial={{ opacity: 0, scale: 0.85 }}
+                          animate={{ opacity: 1, scale: 1 }}
+                          exit={{ opacity: 0, scale: 0.85 }}
+                          transition={SPRING_POP}
+                          className="inline-flex shrink-0 items-center gap-2 rounded-md bg-zinc-100 dark:bg-zinc-800 px-2 py-1.5 md:py-0.5 text-xs font-medium text-zinc-900 dark:text-zinc-100"
+                        >
+                          {c.name}
+                          <button
+                            type="button"
+                            onClick={() => toggleCompare(slug)}
+                            className="relative text-zinc-500 hover:text-zinc-950 dark:hover:text-white after:absolute after:-inset-2"
+                            aria-label={`Remove ${c.name}`}
+                          >
+                            <X className="h-3 w-3" />
+                          </button>
+                        </m.span>
+                      );
+                    })}
+                  </AnimatePresence>
+                </div>
 
-              <div className="flex items-center gap-1.5 shrink-0 max-md:w-full max-md:[&>button]:h-10 max-md:[&>button:last-child]:flex-1">
-                <button
-                  type="button"
-                  onClick={() => setSelectedSlugs([])}
-                  className="h-8 rounded-lg border border-zinc-200 dark:border-zinc-700 px-2.5 text-xs font-medium text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800"
-                >
-                  {t.compareBar.clear}
-                </button>
-                <button
-                  type="button"
-                  disabled={selectedSlugs.length < 2}
-                  onClick={handleGoCompare}
-                  className="h-8 rounded-lg bg-emerald-600 px-3 text-xs font-semibold text-white hover:bg-emerald-500 disabled:opacity-40"
-                >
-                  {t.compareBar.compareNow}
-                </button>
+                <div className="flex items-center gap-1.5 shrink-0 max-md:w-full max-md:[&>button]:h-10 max-md:[&>button:last-child]:flex-1">
+                  <button
+                    type="button"
+                    onClick={() => setSelectedSlugs([])}
+                    className="h-8 rounded-lg border border-zinc-200 dark:border-zinc-700 px-2.5 text-xs font-medium text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800"
+                  >
+                    {t.compareBar.clear}
+                  </button>
+                  <button
+                    type="button"
+                    disabled={selectedSlugs.length < 2}
+                    onClick={handleGoCompare}
+                    className="h-8 rounded-lg bg-emerald-600 px-3 text-xs font-semibold text-white hover:bg-emerald-500 disabled:opacity-40"
+                  >
+                    {t.compareBar.compareNow}
+                  </button>
+                </div>
               </div>
-            </div>
-            {selectedSlugs.length < 2 && (
-              <p className="mt-1.5 text-[11px] text-zinc-500 dark:text-zinc-400">
-                {t.compareBar.hint}
-              </p>
-            )}
-          </div>
-        </div>
-      )}
+              {selectedSlugs.length < 2 && (
+                <p className="mt-1.5 text-[11px] text-zinc-500 dark:text-zinc-400">
+                  {t.compareBar.hint}
+                </p>
+              )}
+            </m.div>
+          )}
+        </AnimatePresence>
+      </div>
     </div>
   );
 }

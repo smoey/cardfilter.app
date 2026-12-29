@@ -2,11 +2,13 @@
 
 import { useEffect, useState, type CSSProperties } from "react";
 import Link, { useLinkStatus } from "next/link";
+import { AnimatePresence, m } from "motion/react";
 import styles from "./Navbar.module.css";
 import { usePathname } from "next/navigation";
 import { Globe } from "lucide-react";
 import type { Locale } from "@/types/card";
 import { UI_COPY, localePath, stripLocale } from "@/lib/i18n";
+import { SPRING_PILL, SPRING_POP } from "@/lib/motion";
 import { useFavorites } from "@/hooks/useFavorites";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { BrandLogo } from "@/components/BrandLogo";
@@ -164,20 +166,27 @@ export function Navbar({ locale }: NavbarProps) {
                   key={key}
                   href={href}
                   aria-current={isActive ? "page" : undefined}
-                  className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-md px-2 lg:px-3 py-1.5 text-xs font-medium transition-[background-color,color] duration-150 ${
+                  className={`relative inline-flex items-center gap-1.5 whitespace-nowrap rounded-md px-2 lg:px-3 py-1.5 text-xs font-medium transition-colors duration-150 ${
                     isActive
-                      ? "bg-white dark:bg-zinc-800 text-zinc-950 dark:text-white shadow-xs"
+                      ? "text-zinc-950 dark:text-white"
                       : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-100"
                   }`}
                 >
+                  {isActive && (
+                    <m.span
+                      layoutId="desktop-nav-pill"
+                      transition={SPRING_PILL}
+                      className="pointer-events-none absolute inset-0 rounded-md bg-white dark:bg-zinc-800 shadow-xs"
+                    />
+                  )}
                   <Icon
-                    className={`hidden lg:block h-3.5 w-3.5 ${
+                    className={`relative z-10 hidden lg:block h-3.5 w-3.5 ${
                       isActive
                         ? "text-emerald-600 dark:text-emerald-400"
                         : "opacity-70"
                     }`}
                   />
-                  <span>{label}</span>
+                  <span className="relative z-10">{label}</span>
                 </Link>
               );
             })}
@@ -211,13 +220,20 @@ export function Navbar({ locale }: NavbarProps) {
               <span className="hidden lg:inline">
                 {locale === "zh" ? "收藏" : "Saved"}
               </span>
-              {favHydrated && favCount > 0 && (
-                <span
-                  className={`${styles.count} inline-flex min-w-[18px] h-[18px] items-center justify-center rounded-md bg-amber-500/15 px-1 text-[10px] font-bold text-amber-700 dark:text-amber-300 tabular-nums`}
-                >
-                  {favCount}
-                </span>
-              )}
+              <AnimatePresence initial={false}>
+                {favHydrated && favCount > 0 && (
+                  <m.span
+                    key="fav-count"
+                    initial={{ scale: 0.65, opacity: 0 }}
+                    animate={{ scale: 1, opacity: 1 }}
+                    exit={{ scale: 0.65, opacity: 0 }}
+                    transition={SPRING_POP}
+                    className={`${styles.count} inline-flex min-w-[18px] h-[18px] items-center justify-center rounded-md bg-amber-500/15 px-1 text-[10px] font-bold text-amber-700 dark:text-amber-300 tabular-nums`}
+                  >
+                    {favCount}
+                  </m.span>
+                )}
+              </AnimatePresence>
             </Link>
             <ThemeToggle locale={locale} />
             <Link
