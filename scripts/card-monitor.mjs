@@ -43,19 +43,6 @@ function getArgValue(flag) {
 const reportMdPath = getArgValue("--report-md");
 const reportJsonPath = getArgValue("--report-json");
 
-const DEFAULT_VERIFIED_AT = {
-  "src/data/cards-wave2.ts": "2026-12-18",
-  "src/data/cards-wave3.ts": "2026-12-22",
-  "src/data/cards-wave4.ts": "2026-12-23",
-  "src/data/cards-wave5.ts": "2026-12-23",
-  "src/data/cards-wave6.ts": "2026-12-23",
-  "src/data/cards-wave7.ts": "2026-12-23",
-  "src/data/cards-wave8.ts": "2026-12-23",
-  "src/data/cards-wave9.ts": "2026-12-23",
-  "src/data/cards-wave10.ts": "2026-12-23",
-  "src/data/cards-wave11.ts": "2026-12-23",
-};
-
 function loadJsonIfExists(filePath, fallback) {
   if (!fs.existsSync(filePath)) return fallback;
   return JSON.parse(fs.readFileSync(filePath, "utf8"));
@@ -106,7 +93,7 @@ function extractCardMetaFromTs(filePath) {
       issuerId: str("issuerId"),
       status,
       tier,
-      verifiedAt: str("verifiedAt") || DEFAULT_VERIFIED_AT[filePath] || "unknown",
+      verifiedAt: str("verifiedAt") || "unknown",
       inlinePricingUrl: str("pricingUrl"),
       pricingUrl: str("pricingUrl"),
       urlSource: str("pricingUrl") ? "inline" : "none",
@@ -306,7 +293,7 @@ async function main() {
   if (staleTier1.length > 0) {
     console.log("\n[Action Required] Tier 1 cards due for biweekly/monthly audit:");
     for (const c of staleTier1.slice(0, 15)) {
-      console.log(`  - ${c.name} (${c.slug}) · verified ${c.verifiedAt} (${c.age}d ago)`);
+      console.log(`  - ${c.name} (${c.slug}) · verified ${c.verifiedAt} (${c.verifiedAt === "unknown" ? "date missing" : c.age + "d ago"})`);
     }
   }
 
@@ -489,7 +476,7 @@ function writeReports(data) {
       lines.push(`### 🕒 超期未复核的 Tier 1 核心卡 (>30天, ${data.staleTier1.length})`, ``);
       for (const c of data.staleTier1) {
         const link = c.pricingUrl ? ` — [官方费率页](${c.pricingUrl})` : "";
-        lines.push(`- [ ] **${c.name}** (\`${c.slug}\`) · 上次核验 \`${c.verifiedAt}\` (${c.age}天前)${link}`);
+        lines.push(`- [ ] **${c.name}** (\`${c.slug}\`) · 上次核验 \`${c.verifiedAt}\` (${c.verifiedAt === "unknown" ? "暂无核验日期" : c.age + "天前"})${link}`);
       }
       lines.push(``);
     }

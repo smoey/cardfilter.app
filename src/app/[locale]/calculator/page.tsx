@@ -1,7 +1,6 @@
+import { calculatorSeed } from "@/lib/catalog-server";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { CRYPTO_CARDS } from "@/data/cards";
-import { toCalculatorItems } from "@/lib/card-catalog";
 import { isValidLocale, UI_COPY, localePath } from "@/lib/i18n";
 import { buildBreadcrumbSchema, buildPageMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
@@ -56,7 +55,7 @@ export default async function CalculatorPage({
         </p>
       </section>
 
-      <CalculatorClient cards={toCalculatorItems(CRYPTO_CARDS)} locale={locale} />
+      <CalculatorClient seed={calculatorSeed(locale)} locale={locale} />
     </div>
   );
 }

@@ -1,0 +1,261 @@
+[
+  {
+    "date": "2026-12-27",
+    "slug": "cryptocom-icy-white",
+    "field": "stake",
+    "before": null,
+    "after": 50000
+  },
+  {
+    "date": "2026-12-27",
+    "slug": "cryptocom-obsidian",
+    "field": "stake",
+    "before": null,
+    "after": 500000
+  },
+  {
+    "date": "2026-12-27",
+    "slug": "coinbase-one-amex",
+    "field": "network",
+    "before": "Visa",
+    "after": "Amex"
+  },
+  {
+    "date": "2026-12-27",
+    "slug": "cryptocom-jade-indigo",
+    "field": "stake",
+    "before": null,
+    "after": 5000
+  },
+  {
+    "date": "2026-12-27",
+    "slug": "amex-platinum-us",
+    "field": "network",
+    "before": "Visa",
+    "after": "Amex"
+  },
+  {
+    "date": "2026-12-27",
+    "slug": "amex-gold-us",
+    "field": "network",
+    "before": "Visa",
+    "after": "Amex"
+  },
+  {
+    "date": "2026-12-27",
+    "slug": "hsbc-pulse-hk",
+    "field": "network",
+    "before": "Mastercard",
+    "after": "UnionPay"
+  },
+  {
+    "date": "2026-12-27",
+    "slug": "cryptocom-prime",
+    "field": "stake",
+    "before": null,
+    "after": 1000000
+  },
+  {
+    "date": "2026-12-27",
+    "slug": "amex-blue-cash-preferred",
+    "field": "network",
+    "before": "Visa",
+    "after": "Amex"
+  },
+  {
+    "date": "2026-12-27",
+    "slug": "amex-green-us",
+    "field": "network",
+    "before": "Visa",
+    "after": "Amex"
+  },
+  {
+    "date": "2026-12-27",
+    "slug": "discover-it-cashback",
+    "field": "network",
+    "before": "Visa",
+    "after": "Discover"
+  },
+  {
+    "date": "2026-12-27",
+    "slug": "amex-cobalt-ca",
+    "field": "network",
+    "before": "Visa",
+    "after": "Amex"
+  },
+  {
+    "date": "2026-12-27",
+    "slug": "amex-ba-uk",
+    "field": "network",
+    "before": "Visa",
+    "after": "Amex"
+  },
+  {
+    "date": "2026-12-27",
+    "slug": "amex-preferred-rewards-gold-uk",
+    "field": "network",
+    "before": "Visa",
+    "after": "Amex"
+  },
+  {
+    "date": "2026-12-27",
+    "slug": "amex-platinum-uk",
+    "field": "network",
+    "before": "Visa",
+    "after": "Amex"
+  },
+  {
+    "date": "2026-12-27",
+    "slug": "amex-payback-de",
+    "field": "network",
+    "before": "Visa",
+    "after": "Amex"
+  },
+  {
+    "date": "2026-12-27",
+    "slug": "amex-platinum-de",
+    "field": "network",
+    "before": "Visa",
+    "after": "Amex"
+  },
+  {
+    "date": "2026-12-27",
+    "slug": "amex-air-france-klm-gold-fr",
+    "field": "network",
+    "before": "Visa",
+    "after": "Amex"
+  },
+  {
+    "date": "2026-12-27",
+    "slug": "jcb-card-w-jp",
+    "field": "network",
+    "before": "Visa",
+    "after": "JCB"
+  },
+  {
+    "date": "2026-12-27",
+    "slug": "ana-amex-jp",
+    "field": "network",
+    "before": "Visa",
+    "after": "Amex"
+  },
+  {
+    "date": "2026-12-27",
+    "slug": "marriott-bonvoy-amex-jp",
+    "field": "network",
+    "before": "Visa",
+    "after": "Amex"
+  },
+  {
+    "date": "2026-12-27",
+    "slug": "earnmore-unionpay-hk",
+    "field": "network",
+    "before": "Visa",
+    "after": "UnionPay"
+  },
+  {
+    "date": "2026-12-27",
+    "slug": "amex-explorer-hk",
+    "field": "network",
+    "before": "Visa",
+    "after": "Amex"
+  },
+  {
+    "date": "2026-12-27",
+    "slug": "wewa-unionpay-hk",
+    "field": "network",
+    "before": "Visa",
+    "after": "UnionPay"
+  },
+  {
+    "date": "2026-12-27",
+    "slug": "fubon-j-card-tw",
+    "field": "network",
+    "before": "Visa",
+    "after": "JCB"
+  },
+  {
+    "date": "2026-12-27",
+    "slug": "ubot-jihe-tw",
+    "field": "network",
+    "before": "Visa",
+    "after": "JCB"
+  },
+  {
+    "date": "2026-12-27",
+    "slug": "amex-explorer-au",
+    "field": "network",
+    "before": "Visa",
+    "after": "Amex"
+  },
+  {
+    "date": "2026-12-27",
+    "slug": "amex-platinum-travel-in",
+    "field": "network",
+    "before": "Visa",
+    "after": "Amex"
+  },
+  {
+    "date": "2026-12-27",
+    "slug": "delta-skymiles-gold-us",
+    "field": "network",
+    "before": "Visa",
+    "after": "Amex"
+  },
+  {
+    "date": "2026-12-27",
+    "slug": "delta-skymiles-platinum-us",
+    "field": "network",
+    "before": "Visa",
+    "after": "Amex"
+  },
+  {
+    "date": "2026-12-27",
+    "slug": "delta-skymiles-reserve-us",
+    "field": "network",
+    "before": "Visa",
+    "after": "Amex"
+  },
+  {
+    "date": "2026-12-27",
+    "slug": "hilton-honors-amex-us",
+    "field": "network",
+    "before": "Visa",
+    "after": "Amex"
+  },
+  {
+    "date": "2026-12-27",
+    "slug": "hilton-honors-surpass-us",
+    "field": "network",
+    "before": "Visa",
+    "after": "Amex"
+  },
+  {
+    "date": "2026-12-27",
+    "slug": "hilton-honors-aspire-us",
+    "field": "network",
+    "before": "Visa",
+    "after": "Amex"
+  },
+  {
+    "date": "2026-12-27",
+    "slug": "marriott-bonvoy-brilliant-us",
+    "field": "network",
+    "before": "Visa",
+    "after": "Amex"
+  },
+  {
+    "date": "2026-12-27",
+    "slug": "schwab-amex-platinum-us",
+    "field": "network",
+    "before": "Visa",
+    "after": "Amex"
+  },
+  {
+    "date": "2026-12-27",
+    "slug": "morgan-stanley-amex-platinum-us",
+    "field": "network",
+    "before": "Visa",
+    "after": "Amex"
+  }
+]

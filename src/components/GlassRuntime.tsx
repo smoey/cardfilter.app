@@ -1,11 +1,26 @@
 "use client";
 
+import { usePathname } from "next/navigation";
+import { track } from "@/lib/events";
 import { useEffect } from "react";
 import { setGlassTempo } from "@/components/liquid-glass/engine";
 import { GlassToaster } from "@/components/liquid-glass/glass-toast";
 import type { Locale } from "@/types/card";
 
 export function GlassRuntime({ locale }: { locale: Locale }) {
+  const path = usePathname();
+  useEffect(() => {
+    if (path.includes("/cards/")) track("card_view");
+    const onClick = (e: MouseEvent) => {
+      if (
+        e.target instanceof Element &&
+        e.target.closest('a[rel~="sponsored"]')
+      )
+        track("apply_clicked");
+    };
+    document.addEventListener("click", onClick);
+    return () => document.removeEventListener("click", onClick);
+  }, [path]);
   useEffect(() => {
     setGlassTempo("quick");
   }, []);

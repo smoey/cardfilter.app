@@ -1,5 +1,6 @@
 "use client";
 
+import { track } from "@/lib/events";
 import type { Locale } from "@/types/card";
 import { useFavorites } from "@/hooks/useFavorites";
 import { IconBookmark } from "@/components/icons/CardFilterIcons";
@@ -26,6 +27,7 @@ export function FavoriteButton({
     e.stopPropagation();
     const added = toggleFavorite(slug);
     if (added) {
+      track("card_saved");
       toast.success(
         locale === "zh" ? `已收藏：${name}` : `Saved ${name} to favorites`
       );

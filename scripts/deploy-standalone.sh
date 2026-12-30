@@ -38,6 +38,14 @@ tar -xzf "$upload/cardfilter.tar.gz" -C "releases/$id"
 test -s "releases/$id/server.js"
 test -s "releases/$id/.next/static/cardfilter-build.txt"
 echo "$port" > "releases/$id/port"
+bytes=$(wc -c < "$upload/cardfilter.tar.gz")
+echo "$bytes" > "releases/$id/archive-bytes"
+if [[ -n $previous && -f $previous/archive-bytes ]]; then
+  old=$(cat "$previous/archive-bytes")
+  if [[ $old =~ ^[0-9]+$ ]] && (( bytes * 100 > old * 120 )); then
+    echo "::warning::Release archive grew by over 20% ($old to $bytes bytes)"
+  fi
+fi
 # PM2 keeps one stable entry point across atomic symlink switches.
 cat > launch.cjs <<'JS'
 const fs = require('node:fs')
@@ -94,3 +102,4 @@ if [[ -n $previous && $previous != "releases/$id" && $(readlink current) == "rel
   fi
 fi
 df -h .
+bash current/check-storage.sh || echo "::warning::Review storage monitor output"

@@ -26,7 +26,7 @@ export function GET() {
   ]);
 
   const lines = [
-    `# ${SITE_CONFIG.brandName} — Complete Audited Crypto Card Dataset (${SITE_CONFIG.dataUpdatedLabel.en})`,
+    `# ${SITE_CONFIG.brandName} — Card Directory (${SITE_CONFIG.dataUpdatedLabel.en})`,
     "",
     `Canonical domain: ${base}`,
     "",

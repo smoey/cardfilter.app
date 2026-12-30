@@ -59,7 +59,11 @@ export interface CardWallItem {
   summaryText: string;
   supportedAssets: CryptoCard["supportedAssets"];
   scenarios: CryptoCard["scenarios"];
+  regions: { us: boolean | null; eu: boolean | null; apac: boolean | null };
   fees: {
+    monthlyFeeUsd: number;
+    physicalIssuanceUsd: number | null;
+    fxUsdPct: number;
     virtualIssuanceUsd: number;
     annualFeeUsd: number;
     cryptoConversionPct: number;
@@ -68,18 +72,13 @@ export interface CardWallItem {
   rewards: {
     baseCashbackPct: number;
     maxCashbackPct: number;
+    monthlyCapUsd: number | null;
   };
   eligibility: {
     cnEligibility: CryptoCard["eligibility"]["cnEligibility"];
   };
-  wallets: {
-    applePay: boolean;
-    alipayWechat: CryptoCard["wallets"]["alipayWechat"];
-  };
-  aiSaasMatrix: {
-    chatgpt: CryptoCard["aiSaasMatrix"]["chatgpt"];
-    claude: CryptoCard["aiSaasMatrix"]["claude"];
-  };
+  wallets: CryptoCard["wallets"];
+  aiSaasMatrix: CryptoCard["aiSaasMatrix"];
 }
 
 export function toCardWallItems(
@@ -106,8 +105,12 @@ export function toCardWallItems(
     visual: card.visual,
     summaryText: card.summary[locale],
     supportedAssets: card.supportedAssets,
+    regions: { us: card.eligibility.usSupported, eu: card.eligibility.euSupported, apac: card.eligibility.apacSupported },
     scenarios: card.scenarios,
     fees: {
+      monthlyFeeUsd: card.fees.monthlyFeeUsd,
+      physicalIssuanceUsd: card.fees.physicalIssuanceUsd,
+      fxUsdPct: card.fees.fxUsdPct,
       virtualIssuanceUsd: card.fees.virtualIssuanceUsd,
       annualFeeUsd: card.fees.annualFeeUsd,
       cryptoConversionPct: card.fees.cryptoConversionPct,
@@ -116,18 +119,13 @@ export function toCardWallItems(
     rewards: {
       baseCashbackPct: card.rewards.baseCashbackPct,
       maxCashbackPct: card.rewards.maxCashbackPct,
+      monthlyCapUsd: card.rewards.monthlyCapUsd,
     },
     eligibility: {
       cnEligibility: card.eligibility.cnEligibility,
     },
-    wallets: {
-      applePay: card.wallets.applePay,
-      alipayWechat: card.wallets.alipayWechat,
-    },
-    aiSaasMatrix: {
-      chatgpt: card.aiSaasMatrix.chatgpt,
-      claude: card.aiSaasMatrix.claude,
-    },
+    wallets: card.wallets,
+    aiSaasMatrix: card.aiSaasMatrix,
   }));
 }
 
@@ -358,7 +356,7 @@ export function buildCardFeedbackUrl(card: CryptoCard, locale: Locale): string {
           `### 卡片信息`,
           `- 卡片名称：${card.name}`,
           `- Slug：\`${card.slug}\``,
-          `- 当前页面核验日期：${card.verifiedAt}`,
+          `- 当前页面核验日期：${card.verifiedAt ?? "—"}`,
           `- 当前记录：虚拟卡 $${card.fees.virtualIssuanceUsd} / 年费 $${card.fees.annualFeeUsd} / 兑换+非美FX ${card.fees.cryptoConversionPct}%+${card.fees.fxNonUsdPct}%`,
           ``,
           `### 变动内容（请填写）`,
@@ -370,7 +368,7 @@ export function buildCardFeedbackUrl(card: CryptoCard, locale: Locale): string {
           `### Card Info`,
           `- Card Name: ${card.name}`,
           `- Slug: \`${card.slug}\``,
-          `- Current Verified Date: ${card.verifiedAt}`,
+          `- Current Verified Date: ${card.verifiedAt ?? "—"}`,
           `- Recorded Fees: Virtual $${card.fees.virtualIssuanceUsd} / Annual $${card.fees.annualFeeUsd} / Conv+FX ${card.fees.cryptoConversionPct}%+${card.fees.fxNonUsdPct}%`,
           ``,
           `### What Changed?`,
@@ -425,4 +423,23 @@ export function buildSubmitCardUrl(locale: Locale): string {
     body,
   });
   return `${SITE_CONFIG.repoUrl}/issues/new?${params.toString()}`;
+}
+// Stable placement lets a cold favorites page request only matching buckets.
+export function favoriteBucket(slug: string, count: number) {
+  let hash = 0;
+  for (let i = 0; i < slug.length; i++) hash = (hash * 31 + slug.charCodeAt(i)) >>> 0;
+  return hash % count;
+}
+
+export const WALL_PAGE_SIZE = 18;
+export function byVolume(a: CardWallItem, b: CardWallItem) {
+  const volDiff = (b.monthlyVolumeUsd ?? 0) - (a.monthlyVolumeUsd ?? 0);
+  if (volDiff !== 0) return volDiff;
+  if (a.maintenanceTier !== b.maintenanceTier) {
+    return a.maintenanceTier - b.maintenanceTier;
+  }
+  const aUnvCount = a.unverifiedFields?.length ?? 0;
+  const bUnvCount = b.unverifiedFields?.length ?? 0;
+  if (aUnvCount !== bUnvCount) return aUnvCount - bUnvCount;
+  return a.name.localeCompare(b.name, "en");
 }

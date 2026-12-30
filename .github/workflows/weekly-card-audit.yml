@@ -31,12 +31,15 @@ jobs:
             cat /tmp/card-audit-report.md >> "$GITHUB_STEP_SUMMARY"
           fi
 
+      - name: Record structured catalog changes
+        run: node scripts/update-radar.mjs
+
       - name: Commit updated pricing hash baseline
         run: |
-          if [ -n "$(git status --porcelain scripts/.card-pricing-hashes.json)" ]; then
+          if [ -n "$(git status --porcelain scripts/.card-pricing-hashes.json scripts/radar-snapshot.json src/data/radar.json)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add scripts/.card-pricing-hashes.json
+            git add scripts/.card-pricing-hashes.json scripts/radar-snapshot.json src/data/radar.json
             git commit -m "chore(cards): update pricing hash baseline [skip ci]"
             git push
           else

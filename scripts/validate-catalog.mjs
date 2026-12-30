@@ -6,32 +6,8 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
-import { register } from "node:module";
-
+import "./catalog-loader.mjs";
 const root = process.cwd();
-const loaderCode = `
-import fs from "node:fs";
-import path from "node:path";
-import { pathToFileURL, fileURLToPath } from "node:url";
-const root = ${JSON.stringify(root)};
-export async function resolve(specifier, context, nextResolve) {
-  let candidate = null;
-  if (specifier.startsWith("@/")) {
-    candidate = path.join(root, "src", specifier.slice(2));
-  } else if (specifier.startsWith(".") && context.parentURL) {
-    candidate = path.resolve(path.dirname(fileURLToPath(context.parentURL)), specifier);
-  }
-  if (candidate) {
-    for (const c of [candidate, candidate + ".ts", candidate + ".tsx", path.join(candidate, "index.ts")]) {
-      if (fs.existsSync(c) && fs.statSync(c).isFile()) {
-        return { url: pathToFileURL(c).href, shortCircuit: true };
-      }
-    }
-  }
-  return nextResolve(specifier, context);
-}
-`;
-register("data:text/javascript," + encodeURIComponent(loaderCode));
 
 const { CRYPTO_CARDS, POPULAR_COMPARE_PAIRS } = await import(
   "../src/data/cards.ts"
@@ -57,7 +33,7 @@ for (const card of CRYPTO_CARDS) {
   }
   slugMap.set(card.slug, card);
 
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(card.verifiedAt)) {
+  if (card.verifiedAt !== undefined && !/^\d{4}-\d{2}-\d{2}$/.test(card.verifiedAt)) {
     errors.push(`Invalid verifiedAt date on ${card.slug}: ${card.verifiedAt}`);
   }
 

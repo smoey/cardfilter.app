@@ -15,9 +15,9 @@ export async function GET(req: NextRequest) {
   let subline =
     "True FX & Conversion Fees · Net Cashback Calculator · AI Billing Matrix";
   let pills: string[] = [
-    `${CRYPTO_CARDS.length} Audited Cards`,
+    `${CRYPTO_CARDS.length} Cards`,
     "EN / 中文 Global",
-    "2026 Verified",
+    "CardFilter",
   ];
 
   if (type === "card" && slug) {
@@ -35,7 +35,7 @@ export async function GET(req: NextRequest) {
         `Cashback ${card.rewards.baseCashbackPct}%–${card.rewards.maxCashbackPct}%`,
         `Conv+FX ${fx}%`,
         `Annual ${annual}`,
-        `Verified ${card.verifiedAt}`,
+        card.verifiedAt ? `Reviewed ${card.verifiedAt}` : "Review pending",
       ];
     }
   } else if (type === "guide" && slug) {
@@ -46,7 +46,7 @@ export async function GET(req: NextRequest) {
       subline = guide.tldr.en.slice(0, 150);
       pills = [
         "CardFilter Research Desk",
-        `${guide.relatedCards.length} Audited Cards Referenced`,
+        `${guide.relatedCards.length} Cards Referenced`,
       ];
     }
   }

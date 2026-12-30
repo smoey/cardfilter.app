@@ -1,10 +1,10 @@
+import { calculatorSeed } from "@/lib/catalog-server";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { ArrowLeft } from "lucide-react";
 import { CRYPTO_CARDS } from "@/data/cards";
 import { TOOLS_CATALOG, type ToolSlug } from "@/data/tools";
-import { toCalculatorItems } from "@/lib/card-catalog";
 import { isValidLocale, localePath } from "@/lib/i18n";
 import { buildBreadcrumbSchema, buildPageMetadata, buildToolSchema } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
@@ -125,7 +125,7 @@ export default async function ToolDetailPage({
       break;
     case "net-cashback":
       content = (
-        <CalculatorClient cards={toCalculatorItems(CRYPTO_CARDS)} locale={locale} />
+        <CalculatorClient seed={calculatorSeed(locale)} locale={locale} />
       );
       break;
     case "deposit-calc":

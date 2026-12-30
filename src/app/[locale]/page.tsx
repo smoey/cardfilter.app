@@ -1,10 +1,11 @@
+import { wallSeed } from "@/lib/catalog-server";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowRight, ArrowUpRight, Calculator, Clock, GitCompare } from "lucide-react";
 import { CRYPTO_CARDS, POPULAR_COMPARE_PAIRS, getCardBySlug } from "@/data/cards";
 import { CARD_ARTWORK_BY_SLUG } from "@/data/card-artworks";
 import { GUIDE_ARTICLES, GUIDE_CATEGORIES } from "@/data/guides";
-import { getCatalogStats, toCardWallItems } from "@/lib/card-catalog";
+import { getCatalogStats } from "@/lib/card-catalog";
 import { isValidLocale, UI_COPY, localePath } from "@/lib/i18n";
 import { CardWallClient } from "@/components/CardWallClient";
 import { HeroDeck } from "@/components/HeroDeck";
@@ -47,6 +48,9 @@ export default async function HomePage({
             </p>
 
             <div className="flex flex-wrap items-center mt-5 gap-2">
+              <Link href={localePath(locale,"/match")} className="inline-flex h-11 items-center gap-2 rounded-xl bg-emerald-300 px-4 text-sm font-bold text-zinc-950 hover:bg-emerald-200 active:scale-[.98]">
+                {locale==="zh"?"智能选卡":"Find my card"} <ArrowRight size={16}/>
+              </Link>
               <Link
                 href={`${localePath(locale, "/calculator")}`}
                 className="inline-flex h-11 items-center gap-1.5 rounded-xl bg-zinc-950 dark:bg-zinc-100 px-3.5 text-sm font-semibold text-white dark:text-zinc-950 hover:bg-zinc-800 dark:hover:bg-zinc-200 transition-[background-color,transform] duration-150 active:scale-[0.97]"
@@ -109,10 +113,19 @@ export default async function HomePage({
         </div>
       </section>
 
+      <nav aria-label={locale==="zh"?"更多选卡工具":"Discover"} className="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+        {[
+          ["/radar","Card radar","卡片动态"],["/merchants","Merchant checker","商户兼容性"],
+          ["/countries","Regions","地区选卡"],["/rankings","Rankings","排行榜"],["/trust","Data sources","数据说明"]
+        ].map(([url,en,zh])=><Link key={url} prefetch={false} href={localePath(locale,url)} className="flex min-h-11 shrink-0 flex-1 items-center justify-center gap-2 rounded-2xl surface-card-interactive px-4 text-xs font-semibold sm:text-sm">
+          {url==="/radar" && <span className="size-2 rounded-full bg-emerald-400"/>}
+          {locale==="zh"?zh:en} <ArrowUpRight size={14}/>
+        </Link>)}
+      </nav>
       {/* Interactive Card Wall */}
       <section className="min-w-0">
         <CardWallClient
-          cards={toCardWallItems(CRYPTO_CARDS, locale)}
+          seed={wallSeed(locale)}
           locale={locale}
         />
       </section>

@@ -1,6 +1,7 @@
 "use client";
 
-import { useDeferredValue, useMemo, useState } from "react";
+import { useEffect, useDeferredValue, useMemo, useState } from "react";
+import { track } from "@/lib/events";
 import Link from "next/link";
 import {
   AlertCircle,
@@ -11,7 +12,7 @@ import {
   TrendingUp,
 } from "lucide-react";
 import type { CardCategory, Locale } from "@/types/card";
-import type { CalculatorCardItem } from "@/lib/card-catalog";
+import { useCatalog, CatalogStatus, type CatalogSeed } from "./CatalogLoader";
 import { rankCardsByNetReturn } from "@/lib/calculator";
 import { UI_COPY, localePath } from "@/lib/i18n";
 import { getAffiliateLink } from "@/config/affiliates";
@@ -20,10 +21,10 @@ import { Switch } from "@/components/liquid-glass/controls/Switch";
 import { CalculatorCard, CardPreview } from "./CalculatorCard";
 import type { CardVisualData } from "./CardVisual";
 
-const PAGE_SIZE = 30;
+import { RESULTS_PAGE_SIZE as PAGE_SIZE, DEFAULT_SPEND } from "@/lib/calculator";
 
 interface CalculatorClientProps {
-  cards: CalculatorCardItem[];
+  seed: CatalogSeed;
   locale: Locale;
 }
 
@@ -83,15 +84,26 @@ function formatStake(usd: number): string {
   return `$${usd}`;
 }
 
-export function CalculatorClient({ cards, locale }: CalculatorClientProps) {
+export function CalculatorClient({ seed, locale }: CalculatorClientProps) {
+  const [used,setUsed]=useState(false);
+  const [desktop, setDesktop] = useState<boolean>();
+  useEffect(() => {
+    const media = matchMedia("(min-width: 48rem)");
+    const sync = () => setDesktop(media.matches);
+    sync();
+    media.addEventListener("change", sync);
+    return () => media.removeEventListener("change", sync);
+  }, []);
+  const catalog = useCatalog(seed.url);
+  const cards = catalog.cards ?? seed.initial;
   const t = UI_COPY[locale].calculator;
   const cardT = UI_COPY[locale].card;
   const zh = locale === "zh";
 
   const [preview, setPreview] = useState<CardVisualData | null>(null);
   const [preset, setPreset] = useState<PresetId>("everyday");
-  const [monthlyUsdSpend, setMonthlyUsdSpend] = useState(1200);
-  const [monthlyNonUsdSpend, setMonthlyNonUsdSpend] = useState(500);
+  const [monthlyUsdSpend, setMonthlyUsdSpend] = useState(DEFAULT_SPEND.monthlyUsdSpend);
+  const [monthlyNonUsdSpend, setMonthlyNonUsdSpend] = useState(DEFAULT_SPEND.monthlyNonUsdSpend);
   const [needPhysical, setNeedPhysical] = useState(false);
   const [months, setMonths] = useState<12 | 24>(12);
   const [category, setCategory] = useState<CardCategory | "all">("all");
@@ -163,8 +175,8 @@ export function CalculatorClient({ cards, locale }: CalculatorClientProps) {
         />
       )}
 
-      {/* Controls Panel */}
-      <div className="rounded-2xl surface-card p-4 sm:p-5 space-y-5">
+      <CatalogStatus locale={locale} state={catalog} />
+      <div onChangeCapture={()=>{if(!used){track("calculator_used");setUsed(true)}}} onClickCapture={()=>{if(!used){track("calculator_used");setUsed(true)}}} inert={!catalog.cards} aria-busy={catalog.loading} className="rounded-2xl surface-card p-4 sm:p-5 space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-1.5 overflow-x-auto no-scrollbar">
             {PRESETS.map((p) => {
@@ -363,8 +375,8 @@ export function CalculatorClient({ cards, locale }: CalculatorClientProps) {
 
           <p className="text-[11px] text-zinc-500 dark:text-zinc-400 tabular-nums">
             {zh
-              ? `已自动剔除已停发、内测候补及费率待核验卡片 · 共 ${ranked.length} 张可测算活跃卡（当前展示前 ${visibleRows.length} 张）`
-              : `Auto-excludes discontinued, waitlist & unverified-fee cards · ${ranked.length} eligible active cards (showing top ${visibleRows.length})`}
+              ? `已自动剔除已停发、内测候补及费率待核验卡片 · 共 ${catalog.cards ? ranked.length : seed.count} 张可测算活跃卡（当前展示前 ${visibleRows.length} 张）`
+              : `Auto-excludes discontinued, waitlist & unverified-fee cards · ${catalog.cards ? ranked.length : seed.count} eligible active cards (showing top ${visibleRows.length})`}
           </p>
         </div>
       </div>
@@ -383,7 +395,7 @@ export function CalculatorClient({ cards, locale }: CalculatorClientProps) {
       ) : (
         <>
           {/* Mobile Card List */}
-          <div className="space-y-3 md:hidden">
+          {desktop !== true && <div className="space-y-3 md:hidden">
             {visibleRows.map((row, idx) => {
               const isPositive = row.netAnnualUsd >= 0;
               const affiliate = getAffiliateLink(row.card.slug, row.card);
@@ -524,10 +536,10 @@ export function CalculatorClient({ cards, locale }: CalculatorClientProps) {
                 </article>
               );
             })}
-          </div>
+          </div>}
 
           {/* Desktop Results Table (lightweight DOM without per-row WebGL GlassButtons) */}
-          <div className="hidden md:block overflow-hidden rounded-2xl surface-card">
+          {desktop !== false && <div className="hidden md:block overflow-hidden rounded-2xl surface-card">
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
@@ -671,7 +683,7 @@ export function CalculatorClient({ cards, locale }: CalculatorClientProps) {
                 </tbody>
               </table>
             </div>
-          </div>
+          </div>}
 
           {remainingCount > 0 && (
             <div className="flex justify-center pt-1">

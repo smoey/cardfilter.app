@@ -91,7 +91,7 @@ export default function OpenGraphImage() {
           <span>·</span>
           <span>EN / 中文 Global</span>
           <span>·</span>
-          <span>2026 Verified Data</span>
+          <span>2026 Catalog</span>
         </div>
       </div>
     ),

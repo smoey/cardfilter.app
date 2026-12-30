@@ -6,6 +6,9 @@ import type {
   UnverifiedField,
 } from "@/types/card";
 
+export const DEFAULT_SPEND = { monthlyUsdSpend: 1200, monthlyNonUsdSpend: 500, needPhysical: false };
+export const RESULTS_PAGE_SIZE = 30;
+
 export interface CalculatorInput {
   monthlyUsdSpend: number;
   monthlyNonUsdSpend: number;

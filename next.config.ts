@@ -22,6 +22,7 @@ const nextConfig: NextConfig = {
   },
   async headers() {
     return [
+      { source: "/catalog/:file.json.gz", headers: [{ key: "Content-Encoding", value: "gzip" }] },
       {
         source: "/(.*)",
         headers: securityHeaders,

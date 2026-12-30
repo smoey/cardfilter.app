@@ -57,7 +57,7 @@ export interface CryptoCard {
   cardType: CardType;
   custody: CustodyType;
   status: CardStatus;
-  verifiedAt: string;
+  verifiedAt?: string;
   /** Last automated URL/hash monitor timestamp (YYYY-MM-DD) */
   lastCheckedAt?: string;
   /** Official fee/pricing schedule URL for automated diff monitoring */
@@ -106,13 +106,13 @@ export interface CryptoCard {
     cnKycNote: LocalizedText;
     regionsCount: number;
     regionSummary: LocalizedText;
-    usSupported: boolean;
-    euSupported: boolean;
-    apacSupported: boolean;
+    usSupported: boolean | null;
+    euSupported: boolean | null;
+    apacSupported: boolean | null;
   };
   wallets: {
-    applePay: boolean;
-    googlePay: boolean;
+    applePay: boolean | null;
+    googlePay: boolean | null;
     alipayWechat: MerchantSupport;
   };
   aiSaasMatrix: {

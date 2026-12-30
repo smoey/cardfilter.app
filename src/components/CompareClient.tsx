@@ -24,6 +24,9 @@ import { CnEligibilityBadge, MerchantStatusBadge } from "./StatusPill";
 import { SearchableCardPicker } from "./SearchableCardPicker";
 import styles from "./CompareClient.module.css";
 
+import { ReportImage } from "./ReportImage";
+import { track } from "@/lib/events";
+
 const DEFAULT_COMPARE_SLUGS = ["etherfi-cash", "redotpay", "kast-card"];
 
 let catalogPromise: Promise<CompareCardItem[]> | null = null;
@@ -100,12 +103,12 @@ function comparisonGroups(
   });
   const wallet = (
     label: string,
-    get: (c: CompareCardItem) => boolean,
+    get: (c: CompareCardItem) => boolean | null,
   ): Metric => ({
     label,
     value: get,
     render: (c) =>
-      get(c) ? (
+      get(c) == null ? (zh ? "待核验" : "Unknown") : get(c) ? (
         <span className={styles.green}>
           <Check size={16} className="inline" aria-hidden />
           <span className="sr-only">{zh ? "支持" : "Supported"}</span>
@@ -313,6 +316,7 @@ export function CompareClient({
   }, [selectedSlugs, cardMap, initialCards]);
 
   const updateSelected = (next: string[]) => {
+    track("compare_created");
     setSelectedSlugs(next);
     if (syncUrl && typeof window !== "undefined" && next.length >= 2) {
       const target = localePath(locale, `/compare?cards=${next.join(",")}`);
@@ -364,6 +368,7 @@ export function CompareClient({
     )}`;
     try {
       await navigator.clipboard.writeText(shareUrl);
+      track("report_shared");
       setCopied(true);
       toast.success(
         zh ? "已复制对比分享链接" : "Comparison share link copied",
@@ -455,6 +460,12 @@ export function CompareClient({
               {zh ? "添加对比卡" : "Add Card"}
             </button>
           )}
+        </div>
+        <div className="mt-2 flex flex-wrap items-center gap-2 border-t border-zinc-400/15 pt-3">
+          <ReportImage locale={locale} title={zh?"卡片对比":"Card comparison"}
+            subtitle={zh?"基础返现与年费 · 不含其他成本":"Base rewards and annual fees · Other costs excluded"}
+            lines={cards.map(c=>({name:c.name,metric:c.unverifiedFields?.includes("cashback")?"—":c.rewards.baseCashbackPct+"%",
+              note:c.unverifiedFields?.includes("annualFee")?"—":"$"+c.fees.annualFeeUsd+(zh?" 年费":" annual fee")}))}/>
           <button
             type="button"
             onClick={handleCopyShare}

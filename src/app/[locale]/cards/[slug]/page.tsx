@@ -1,3 +1,4 @@
+import { PaymentFeedback } from "@/components/PaymentFeedback";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -142,7 +143,7 @@ export default async function CardDetailPage({
               </h2>
               <p className="text-xs text-rose-800/90 dark:text-rose-200/80 leading-relaxed">
                 {locale === "zh"
-                  ? "本页面保留作历史费率归档。建议优先选择下方当前活跃、实测可用的替代卡片："
+                  ? "本页面保留作历史费率归档。建议优先选择下方当前活跃的替代卡片："
                   : "This page is preserved for historical fee reference. Consider these active, audited alternatives instead:"}
               </p>
             </div>
@@ -185,7 +186,7 @@ export default async function CardDetailPage({
               </span>
               <span className="inline-flex items-center gap-1 tabular-nums">
                 <ShieldCheck className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
-                {cardT.verified} {card.verifiedAt}
+                {card.verifiedAt ? cardT.verified+" "+card.verifiedAt : (locale==="zh"?"日期待核验":"Review date unknown")}
               </span>
             </div>
           </div>
@@ -195,7 +196,7 @@ export default async function CardDetailPage({
               {card.status === "active" ? (
                 <span className="inline-flex items-center gap-1.5 rounded-md bg-emerald-500/10 px-2 py-0.5 text-[11px] font-semibold text-emerald-700 dark:text-emerald-400">
                   <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
-                  {locale === "zh" ? "实测核验" : "Audited"}
+                  {locale === "zh" ? "活跃" : "Active"}
                 </span>
               ) : (
                 <CardStatusBadge status={card.status} locale={locale} />
@@ -268,6 +269,13 @@ export default async function CardDetailPage({
         </div>
       </section>
 
+      <div className="flex flex-wrap items-center gap-3 rounded-xl surface-card p-4 text-xs">
+        <Link className="font-semibold underline" href={localePath(locale,"/trust")}>{locale==="zh"?"数据说明":"Data methodology"}</Link>
+        {card.pricingUrl && <a target="_blank" rel="noreferrer" className="underline" href={card.pricingUrl}>{locale==="zh"?"费率参考":"Pricing reference"} ↗</a>}
+        {card.termsUrl && <a target="_blank" rel="noreferrer" className="underline" href={card.termsUrl}>{locale==="zh"?"条款参考":"Terms reference"} ↗</a>}
+        {!card.pricingUrl && !card.termsUrl && <span>{locale==="zh"?"暂无直接条款来源":"No direct terms reference"}</span>}
+        {(!card.verifiedAt || Date.now()-Date.parse(card.verifiedAt)>90*86400000) && <span className="text-amber-700 dark:text-amber-300">{locale==="zh"?"请重新核实最新条款":"Recheck current terms"}</span>}
+      </div>
       {/* Fees & Rewards Grid */}
       <div className="grid gap-4 md:grid-cols-2">
         <section className="rounded-2xl border border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 p-4 sm:p-6 space-y-3.5">
@@ -498,6 +506,7 @@ export default async function CardDetailPage({
         </div>
       </section>
 
+      <PaymentFeedback slug={card.slug} locale={locale}/>
       {/* Crowd-sourced Fee / KYC Correction & New Card Submission Strip */}
       <section className="rounded-2xl border border-zinc-200/80 dark:border-zinc-800 bg-zinc-50/70 dark:bg-zinc-900/50 p-4 sm:p-5 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="space-y-1">
@@ -508,8 +517,8 @@ export default async function CardDetailPage({
           </h2>
           <p className="text-xs text-zinc-600 dark:text-zinc-400">
             {locale === "zh"
-              ? `当前核验日期 ${card.verifiedAt} · 一键提交变动反馈，帮助维护全站实测数据。`
-              : `Last verified ${card.verifiedAt} · Submit a quick report to keep CardFilter accurate.`}
+              ? `提交变动信息，帮助维护数据准确性。`
+              : `Submit a quick report to keep CardFilter accurate.`}
           </p>
         </div>
         <div className="flex flex-wrap items-center gap-2 shrink-0">

@@ -1,11 +1,10 @@
+import { wallSeed } from "@/lib/catalog-server";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { ArrowLeft, Lightbulb } from "lucide-react";
-import { CRYPTO_CARDS } from "@/data/cards";
 import { SCENARIOS, getScenarioBySlug } from "@/data/scenarios";
 import { isValidLocale, localePath } from "@/lib/i18n";
-import { toCardWallItems } from "@/lib/card-catalog";
 import { buildBreadcrumbSchema, buildPageMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
 import { CardWallClient } from "@/components/CardWallClient";
@@ -90,7 +89,7 @@ export default async function ScenarioPage({
       </section>
 
       <CardWallClient
-        cards={toCardWallItems(CRYPTO_CARDS, locale)}
+        seed={wallSeed(locale, scenario.slug)}
         locale={locale}
         initialScenario={scenario.slug}
       />

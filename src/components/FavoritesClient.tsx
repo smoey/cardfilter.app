@@ -1,5 +1,8 @@
 "use client";
 
+import { WalletBackup } from "./WalletBackup";
+import { WalletEntry, useWallet } from "./Wallet";
+import { track } from "@/lib/events";
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -13,7 +16,7 @@ import {
   Trash2,
 } from "lucide-react";
 import type { Locale } from "@/types/card";
-import type { FavoriteCardItem } from "@/lib/card-catalog";
+import { useCatalog, CatalogStatus } from "./CatalogLoader";
 import { UI_COPY, localePath } from "@/lib/i18n";
 import { comparePath } from "@/lib/compare-path";
 import { getAffiliateLink } from "@/config/affiliates";
@@ -24,61 +27,62 @@ import { FavoriteButton } from "./FavoriteButton";
 import { toast } from "@/components/liquid-glass/glass-toast";
 
 interface FavoritesClientProps {
-  allCards: FavoriteCardItem[];
+  url: string;
+  parts: string[];
   locale: Locale;
 }
 
-export function FavoritesClient({ allCards, locale }: FavoritesClientProps) {
+export function FavoritesClient({ url, parts, locale }: FavoritesClientProps) {
   const router = useRouter();
   const searchParams = useSearchParams();
   const t = UI_COPY[locale];
   const {
     favorites,
-    hydrated,
+    hydrated: localReady,
     addManyFavorites,
     clearFavorites,
   } = useFavorites();
   const [copied, setCopied] = useState(false);
 
-  const cardBySlug = useMemo(
-    () => new Map(allCards.map((c) => [c.slug, c])),
-    [allCards]
+  const shared = useMemo(() => {
+    const values = searchParams.get("saved")?.split(",") ?? [];
+    return [...new Set(values.map((s) => s.trim()).filter(Boolean))];
+  }, [searchParams]);
+  const slugs = localReady ? [...favorites, ...shared] : [];
+  const catalog = useCatalog(url, { parts, slugs });
+  const hydrated = localReady && (!slugs.length || !!catalog.cards);
+  const bySlug = useMemo(
+    () => new Map(catalog.cards?.map((c) => [c.slug, c])),
+    [catalog.cards],
   );
-
-  const sharedSlugs = useMemo(() => {
-    const raw = searchParams.get("saved");
-    if (!raw) return [];
-    return raw
-      .split(",")
-      .map((s) => s.trim())
-      .filter((s) => cardBySlug.has(s));
-  }, [searchParams, cardBySlug]);
-
+  const sharedSlugs = shared.filter((s) => bySlug.has(s));
   const savedCards = useMemo(
     () =>
-      favorites
-        .map((slug) => cardBySlug.get(slug))
-        .filter((c): c is FavoriteCardItem => Boolean(c)),
-    [favorites, cardBySlug]
+      favorites.map((slug) => bySlug.get(slug)).filter((c) => c !== undefined),
+    [favorites, bySlug],
   );
 
+  const wallet = useWallet(savedCards);
   const handleCompareSaved = () => {
+    track("compare_created");
     const slugs = savedCards.slice(0, 4).map((c) => c.slug);
     router.push(localePath(locale, comparePath(slugs)));
   };
 
   const handleShareList = async () => {
     if (savedCards.length === 0) return;
-    const url = `${window.location.origin}${localePath(locale, `/favorites?saved=${savedCards
-      .map((c) => c.slug)
-      .join(",")}`)}`;
+    const url = `${window.location.origin}${localePath(
+      locale,
+      `/favorites?saved=${savedCards.map((c) => c.slug).join(",")}`,
+    )}`;
     try {
       await navigator.clipboard.writeText(url);
+      track("report_shared");
       setCopied(true);
       toast.success(
         locale === "zh"
           ? "已复制收藏夹分享链接，可在其他设备打开导入"
-          : "Share link copied — open on any device to import"
+          : "Share link copied — open on any device to import",
       );
       setTimeout(() => setCopied(false), 2000);
     } catch {
@@ -92,14 +96,14 @@ export function FavoritesClient({ allCards, locale }: FavoritesClientProps) {
     toast.success(
       locale === "zh"
         ? `已导入 ${sharedSlugs.length} 张共享收藏卡片`
-        : `Imported ${sharedSlugs.length} shared cards`
+        : `Imported ${sharedSlugs.length} shared cards`,
     );
     router.replace(`${localePath(locale, "/favorites")}`);
   };
 
   return (
     <div className="space-y-5 min-w-0">
-      {/* Shared link import banner */}
+      <CatalogStatus locale={locale} state={catalog} />
       {hydrated && sharedSlugs.length > 0 && (
         <div className="rounded-2xl border border-emerald-500/30 bg-emerald-500/8 p-4 flex flex-wrap items-center justify-between gap-3">
           <p className="text-xs sm:text-sm font-medium text-emerald-900 dark:text-emerald-200">
@@ -121,18 +125,22 @@ export function FavoritesClient({ allCards, locale }: FavoritesClientProps) {
       <div className="rounded-2xl surface-card p-3.5 sm:p-4 flex flex-wrap items-center justify-between gap-3">
         <div className="space-y-0.5">
           <p className="text-xs font-semibold text-zinc-900 dark:text-zinc-100 tabular-nums">
-            {hydrated
+            {catalog.failed
               ? locale === "zh"
-                ? `已收藏 ${savedCards.length} 张卡片`
-                : `${savedCards.length} saved card${savedCards.length === 1 ? "" : "s"}`
-              : locale === "zh"
-                ? "正在读取本地收藏..."
-                : "Loading local favorites..."}
+                ? "请重试加载"
+                : "Please retry loading"
+              : hydrated
+                ? locale === "zh"
+                  ? `已收藏 ${savedCards.length} 张卡片`
+                  : `${savedCards.length} saved card${savedCards.length === 1 ? "" : "s"}`
+                : locale === "zh"
+                  ? "正在读取本地收藏..."
+                  : "Loading local favorites..."}
           </p>
           <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
             {locale === "zh"
-              ? "无需登录注册，收藏记录保存在当前浏览器本地，支持生成链接跨设备同步。"
-              : "No account required. Saved locally in this browser — use Share Link to sync across devices."}
+              ? "收藏记录保存在本机，可用分享链接在其他设备导入卡片列表。"
+              : "Saved locally. Use a share link to import your card list on another device."}
           </p>
         </div>
 
@@ -175,9 +183,18 @@ export function FavoritesClient({ allCards, locale }: FavoritesClientProps) {
             <button
               type="button"
               onClick={() => {
+                if (
+                  !confirm(
+                    locale === "zh"
+                      ? "清空本机收藏和卡包记录？"
+                      : "Clear all local favorites and wallet entries?",
+                  )
+                )
+                  return;
+                wallet.reset();
                 clearFavorites();
                 toast.info(
-                  locale === "zh" ? "已清空收藏夹" : "Cleared all favorites"
+                  locale === "zh" ? "已清空收藏夹" : "Cleared all favorites",
                 );
               }}
               className="inline-flex h-8 items-center gap-1 rounded-lg border border-zinc-200 dark:border-zinc-800 px-2.5 text-xs font-medium text-zinc-500 hover:text-rose-600 dark:hover:text-rose-400 hover:border-rose-500/30 transition-colors"
@@ -189,7 +206,31 @@ export function FavoritesClient({ allCards, locale }: FavoritesClientProps) {
         )}
       </div>
 
-      {/* Saved Cards Grid */}
+      <WalletBackup
+        locale={locale}
+        wallet={wallet}
+        slugs={favorites}
+        restore={addManyFavorites}
+      />
+      {wallet.failed && (
+        <p role="alert">
+          {locale === "zh" ? "卡包存储不可用" : "Wallet storage unavailable"}
+        </p>
+      )}
+      {hydrated && savedCards.length > 0 && (
+        <div className="rounded-2xl bg-emerald-500/10 p-4 text-sm">
+          <strong>
+            {locale === "zh" ? "已持有" : "Owned"} · {wallet.owned.length}　
+            {locale === "zh" ? "预计年固定费用" : "Estimated yearly fixed fees"}{" "}
+            ${wallet.fees.toFixed(2)}
+          </strong>
+          <p className="mt-1 text-xs">
+            {locale === "zh"
+              ? "卡包记录只保存在本机。分享链接仅包含收藏卡名标识。日历提醒需要导入日历。"
+              : "Wallet details stay on this device. Links share saved card IDs only. Import calendar files to enable reminders."}
+          </p>
+        </div>
+      )}
       {hydrated && savedCards.length > 0 && (
         <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
           {savedCards.map((card) => {
@@ -236,6 +277,7 @@ export function FavoritesClient({ allCards, locale }: FavoritesClientProps) {
                   </p>
                 </div>
 
+                <WalletEntry wallet={wallet} card={card} locale={locale} />
                 <div className="mt-3 grid grid-cols-2 gap-2 rounded-xl bg-zinc-50 dark:bg-zinc-900/70 p-2.5 ring-1 ring-zinc-900/[0.05] dark:ring-white/[0.06]">
                   <div>
                     <p className="text-[10px] text-zinc-500 dark:text-zinc-400">
@@ -304,7 +346,9 @@ export function FavoritesClient({ allCards, locale }: FavoritesClientProps) {
               className="inline-flex h-9 items-center gap-1.5 rounded-lg bg-zinc-950 dark:bg-zinc-100 px-4 text-xs font-semibold text-white dark:text-zinc-950 hover:bg-zinc-800 dark:hover:bg-zinc-200 transition-colors"
             >
               <ArrowLeft className="h-3.5 w-3.5" />
-              <span>{locale === "zh" ? "去卡墙挑选卡片" : "Browse Card Wall"}</span>
+              <span>
+                {locale === "zh" ? "去卡墙挑选卡片" : "Browse Card Wall"}
+              </span>
             </Link>
           </div>
         </div>

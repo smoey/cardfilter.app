@@ -204,7 +204,7 @@ export default async function GuideDetailPage({
       {relatedCards.length > 0 && (
         <section className="rounded-2xl border border-zinc-200/80 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 p-4 sm:p-6 space-y-3.5">
           <h2 className="text-base font-bold text-zinc-950 dark:text-zinc-50">
-            {locale === "zh" ? "本文提及的实测卡片" : "Referenced Cards Audited on CardFilter"}
+            {locale === "zh" ? "本文提及的卡片" : "Referenced Cards"}
           </h2>
           <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-3">
             {relatedCards.map((card) => (

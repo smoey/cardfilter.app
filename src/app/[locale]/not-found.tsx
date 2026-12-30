@@ -23,7 +23,7 @@ export default function LocaleNotFound() {
         <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
           {zh
             ? "该链接可能已失效、拼写有误，或卡片已迁移至新地址。你可以返回卡墙检索全部 630+ 卡片。"
-            : "The link may be outdated or mistyped. Head back to the Card Wall to browse all 630+ audited cards."}
+            : "The link may be outdated or mistyped. Head back to the Card Wall to browse all 630+ listed cards."}
         </p>
       </div>
 

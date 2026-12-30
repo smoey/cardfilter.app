@@ -41,6 +41,8 @@ export function Footer({ locale }: FooterProps) {
                   {t.nav.explore}
                 </Link>
               </li>
+              {[["match","Find my card","智能选卡"],["radar","Radar","卡片动态"],["countries","Regions","地区"],["merchants","Merchants","商户"],["rankings","Rankings","排行榜"],["trust","Methodology","数据说明"]].map(([path,en,zh])=>
+                <li key={path}><Link prefetch={false} href={localePath(locale,"/"+path)}>{locale==="zh"?zh:en}</Link></li>)}
               <li>
                 <Link
                   href={`${localePath(locale, "/tools")}`}

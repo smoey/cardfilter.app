@@ -47,12 +47,12 @@ export async function generateMetadata({
   const title =
     locale === "en"
       ? `${cardA.name} vs ${cardB.name} (2026): Fees, Cashback & AI Billing`
-      : `${cardA.name} 对比 ${cardB.name}（2026 实测）：费率、返现与 AI 订阅`;
+      : `${cardA.name} 对比 ${cardB.name}（2026）：费率、返现与 AI 订阅`;
 
   const description =
     locale === "en"
       ? `Side-by-side audit of ${cardA.name} vs ${cardB.name}: conversion spreads, FX fees, monthly cashback caps, custody model, and ChatGPT/Claude support.`
-      : `深度对比 ${cardA.name} 与 ${cardB.name} 的真实兑换点差、非美换汇费、返现封顶、自托管安全及 ChatGPT/Claude 扣费实测。`;
+      : `深度对比 ${cardA.name} 与 ${cardB.name} 的真实兑换点差、非美换汇费、返现封顶、自托管安全及 ChatGPT/Claude 扣费资料。`;
 
   return buildPageMetadata({
     locale,
@@ -116,7 +116,7 @@ export default async function ComparePairPage({
         <p className="max-w-3xl text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
           {locale === "en"
             ? `${cardA.name} (${cardA.rewards.baseCashbackPct}% base cashback, ${feeA.toFixed(1)}% combined conv+FX) versus ${cardB.name} (${cardB.rewards.baseCashbackPct}% base cashback, ${feeB.toFixed(1)}% combined conv+FX). Compare real-world terms below.`
-            : `${cardA.name}（基础返现 ${cardA.rewards.baseCashbackPct}%，综合兑换+换汇 ${feeA.toFixed(1)}%）与 ${cardB.name}（基础返现 ${cardB.rewards.baseCashbackPct}%，综合兑换+换汇 ${feeB.toFixed(1)}%）核心条款与实测对比。`}
+            : `${cardA.name}（基础返现 ${cardA.rewards.baseCashbackPct}%，综合兑换+换汇 ${feeA.toFixed(1)}%）与 ${cardB.name}（基础返现 ${cardB.rewards.baseCashbackPct}%，综合兑换+换汇 ${feeB.toFixed(1)}%）核心条款与资料对比。`}
         </p>
       </section>
 

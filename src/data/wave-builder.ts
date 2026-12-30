@@ -76,7 +76,7 @@ export interface WaveCardSeed {
 }
 
 export function buildWaveCard(s: WaveCardSeed): CryptoCard {
-  const aiStatus = s.ai ?? (s.status === "discontinued" ? "blocked" : "verified");
+  const aiStatus = s.ai ?? "untested";
   return {
     slug: s.slug,
     name: s.name,
@@ -89,7 +89,7 @@ export function buildWaveCard(s: WaveCardSeed): CryptoCard {
     cardType: s.cardType,
     custody: s.custody,
     status: s.status ?? "active",
-    verifiedAt: s.verifiedAt ?? "2026-12-23",
+    verifiedAt: s.verifiedAt,
     pricingUrl: s.pricingUrl,
     unverifiedFields: s.unverifiedFields,
     replacementSlugs: s.replacementSlugs,
@@ -127,13 +127,13 @@ export function buildWaveCard(s: WaveCardSeed): CryptoCard {
       cnKycNote: { en: s.cnNoteEn, zh: s.cnNoteZh },
       regionsCount: s.regions,
       regionSummary: { en: s.regionEn, zh: s.regionZh },
-      usSupported: s.us ?? false,
-      euSupported: s.eu ?? true,
-      apacSupported: s.apac ?? false,
+      usSupported: s.us ?? null,
+      euSupported: s.eu ?? null,
+      apacSupported: s.apac ?? null,
     },
     wallets: {
-      applePay: s.applePay ?? true,
-      googlePay: s.googlePay ?? true,
+      applePay: s.applePay ?? null,
+      googlePay: s.googlePay ?? null,
       alipayWechat: s.alipayWechat ?? "untested",
     },
     aiSaasMatrix: {

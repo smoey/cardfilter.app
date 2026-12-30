@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
+import { track } from "@/lib/events";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import {
@@ -37,7 +38,8 @@ import { CardStatusBadge, CnEligibilityBadge } from "./StatusPill";
 import { FavoriteButton } from "./FavoriteButton";
 import { toast } from "@/components/liquid-glass/glass-toast";
 
-const PAGE_SIZE = 24;
+import { WALL_PAGE_SIZE as PAGE_SIZE, byVolume } from "@/lib/card-catalog";
+import { useCatalog, CatalogStatus, type CatalogSeed } from "./CatalogLoader";
 
 const VALID_CATEGORIES = new Set<CardCategory>([
   "crypto",
@@ -61,7 +63,7 @@ const VALID_CUSTODIES = new Set<CustodyType>([
 const VALID_SCENARIOS = new Set<ScenarioSlug>(SCENARIOS.map((s) => s.slug));
 
 interface CardWallClientProps {
-  cards: CardWallItem[];
+  seed: CatalogSeed;
   locale: Locale;
   initialScenario?: ScenarioSlug | "all";
 }
@@ -80,10 +82,12 @@ const CATEGORY_TABS: {
 ];
 
 export function CardWallClient({
-  cards,
+  seed,
   locale,
   initialScenario = "all",
 }: CardWallClientProps) {
+  const catalog = useCatalog(seed.url);
+  const cards = catalog.cards ?? seed.initial;
   const router = useRouter();
   const t = UI_COPY[locale];
 
@@ -269,15 +273,7 @@ export function CardWallClient({
         if (feeA !== feeB) return feeA - feeB;
         return a.maintenanceTier - b.maintenanceTier;
       }
-      const volDiff = (b.monthlyVolumeUsd ?? 0) - (a.monthlyVolumeUsd ?? 0);
-      if (volDiff !== 0) return volDiff;
-      if (a.maintenanceTier !== b.maintenanceTier) {
-        return a.maintenanceTier - b.maintenanceTier;
-      }
-      const aUnvCount = a.unverifiedFields?.length ?? 0;
-      const bUnvCount = b.unverifiedFields?.length ?? 0;
-      if (aUnvCount !== bUnvCount) return aUnvCount - bUnvCount;
-      return a.name.localeCompare(b.name, "en");
+      return byVolume(a, b);
     });
   }, [
     indexedCards,
@@ -364,6 +360,7 @@ export function CardWallClient({
   };
 
   const handleGoCompare = () => {
+    track("compare_created");
     router.push(localePath(locale, comparePath(selectedSlugs)));
   };
 
@@ -378,13 +375,18 @@ export function CardWallClient({
     aiVerifiedOnly ||
     savedOnly;
 
+  useEffect(()=>{
+    if(!catalog.cards || !query.trim())return;
+    const timer=setTimeout(()=>{track("search"); if(!filteredCards.length)track("search_no_result")},600);
+    return ()=>clearTimeout(timer);
+  },[catalog.cards,query,filteredCards.length]);
   const selectClass =
     "h-9 w-full min-w-0 appearance-none rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 pl-2.5 pr-7 text-xs font-medium text-zinc-900 dark:text-zinc-100 focus:border-zinc-400 dark:focus:border-zinc-600 focus:outline-none truncate";
 
   return (
     <div className="space-y-4 min-w-0">
-      {/* Compact, zero-bloat Fintech Filter Bar */}
-      <div className="rounded-2xl surface-card p-3 sm:p-4 space-y-3 min-w-0">
+      <CatalogStatus locale={locale} state={catalog} />
+      <div onChange={e=>{if(e.target instanceof HTMLSelectElement)track("filter_used")}} onClick={e=>{if(e.target instanceof Element && e.target.closest("button"))track("filter_used")}} inert={!catalog.cards} aria-busy={catalog.loading} className="rounded-2xl surface-card p-3 sm:p-4 space-y-3 min-w-0">
         {/* Category selector rail (Crypto / Neobank / HK Bank / Brokerage) */}
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-100 dark:border-zinc-800/80 pb-2.5">
           <div
@@ -414,7 +416,7 @@ export function CardWallClient({
                         : "text-zinc-400 dark:text-zinc-500"
                     }`}
                   >
-                    {categoryCounts[tab.value]}
+                    {catalog.cards ? categoryCounts[tab.value] : "…"}
                   </span>
                 </button>
               );
@@ -537,7 +539,7 @@ export function CardWallClient({
               {
                 active: aiVerifiedOnly,
                 onClick: () => setAiVerifiedOnly((v) => !v),
-                label: locale === "zh" ? "AI 订阅实测" : "ChatGPT/Claude",
+                label: locale === "zh" ? "AI 订阅支持" : "ChatGPT/Claude",
               },
               {
                 active: cnOnly,
@@ -629,7 +631,7 @@ export function CardWallClient({
             <span className="text-[11px] font-medium text-zinc-500 dark:text-zinc-400 tabular-nums">
               {t.filters.showing}{" "}
               <strong className="text-zinc-950 dark:text-zinc-100">
-                {filteredCards.length}
+                {catalog.cards ? filteredCards.length : seed.count}
               </strong>{" "}
               {t.filters.cardsUnit}
             </span>
@@ -690,7 +692,7 @@ export function CardWallClient({
                 <div className="flex items-center gap-2 shrink-0">
                   <span className="inline-flex items-center gap-1 text-[11px] text-zinc-400 dark:text-zinc-500 tabular-nums">
                     <CheckCircle2 className="h-3 w-3 text-emerald-500" />
-                    {card.verifiedAt}
+                    {card.verifiedAt ?? (locale === "zh" ? "待核验" : "Not reviewed")}
                   </span>
                   <FavoriteButton
                     slug={card.slug}

@@ -1,8 +1,7 @@
+import { catalogs } from "@/lib/catalog-server";
 import { Suspense } from "react";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
-import { CRYPTO_CARDS } from "@/data/cards";
-import { toFavoriteItems } from "@/lib/card-catalog";
 import { isValidLocale, localePath } from "@/lib/i18n";
 import { buildBreadcrumbSchema, buildPageMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
@@ -24,8 +23,8 @@ export async function generateMetadata({
     path: "/favorites",
     title:
       locale === "zh"
-        ? "我的收藏夹（免登录本地收藏）"
-        : "Saved Cards & Favorites (No Login Required)",
+        ? "我的卡包（免登录本地收藏）"
+        : "My Wallet & Favorites (No Login Required)",
     description:
       locale === "zh"
         ? "免登录本地保存你关注的加密卡与 U 卡，支持一键横向对比与分享链接跨设备同步。"
@@ -55,7 +54,7 @@ export default async function FavoritesPage({
 
       <div className="space-y-1">
         <h1 className="text-xl sm:text-2xl font-extrabold tracking-tight text-zinc-950 dark:text-zinc-50">
-          {locale === "zh" ? "我的收藏夹" : "Saved Cards"}
+          {locale === "zh" ? "我的卡包" : "My Wallet"}
         </h1>
         <p className="text-xs sm:text-sm text-zinc-500 dark:text-zinc-400">
           {locale === "zh"
@@ -72,7 +71,7 @@ export default async function FavoritesPage({
         }
       >
         <FavoritesClient
-          allCards={toFavoriteItems(CRYPTO_CARDS, locale)}
+          url={catalogs[locale].url} parts={catalogs[locale].parts}
           locale={locale}
         />
       </Suspense>

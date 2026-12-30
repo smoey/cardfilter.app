@@ -18,8 +18,8 @@ export function GET() {
     "",
     `## About ${SITE_CONFIG.brandName}`,
     `- Bilingual global platform: English (${base}/) and Simplified Chinese (${base}/zh)`,
-    `- Live audited catalog: ${CRYPTO_CARDS.length} total cards (${activeCount} active) across crypto cards, stablecoin U-cards, neobanks, HK banks & brokerages`,
-    `- Last verified: ${SITE_CONFIG.dataUpdatedLabel.en}`,
+    `- Catalog: ${CRYPTO_CARDS.length} total cards (${activeCount} active) across crypto cards, stablecoin U-cards, neobanks, HK banks & brokerages`,
+    `- Edition: ${SITE_CONFIG.dataUpdatedLabel.en}`,
     `- Full structured dataset: ${base}/llms-full.txt`,
     "",
     "## Core Interactive Tools",
@@ -39,7 +39,7 @@ export function GET() {
         `- [${s.title.en}](${base}/scenarios/${s.slug}): ${s.description.en}`
     ),
     "",
-    "## Featured Audited Cards (Top 20 by Volume)",
+    "## Featured Cards (Top 20 by Volume)",
     ...CRYPTO_CARDS.slice(0, 20).map(
       (c) =>
         `- [${c.name}](${base}/cards/${c.slug}): ${c.network} ${c.custody} | Base Cashback ${c.rewards.baseCashbackPct}% (up to ${c.rewards.maxCashbackPct}%) | Conv ${c.fees.cryptoConversionPct}% + Non-USD FX ${c.fees.fxNonUsdPct}% | ChatGPT: ${c.aiSaasMatrix.chatgpt}`

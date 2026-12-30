@@ -1,3 +1,4 @@
+import { topics } from "@/lib/explore";
 import type { MetadataRoute } from "next";
 import { SITE_CONFIG } from "@/config/site";
 import { CRYPTO_CARDS, POPULAR_COMPARE_PAIRS, SCENARIOS } from "@/data/cards";
@@ -14,7 +15,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     path: string,
     priority: number,
     changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"],
-    lastModified: Date = now
+    lastModified: Date | null = now
   ) => {
     const clean = path === "/" ? "" : path;
     const enUrl = `${base}${clean || "/"}`;
@@ -22,7 +23,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     for (const locale of SITE_CONFIG.locales) {
       entries.push({
         url: locale === "zh" ? zhUrl : enUrl,
-        lastModified,
+        lastModified: lastModified ?? undefined,
         changeFrequency,
         priority,
         alternates: {
@@ -41,6 +42,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
   addLocalized("/guides", 0.95, "weekly");
   addLocalized("/calculator", 0.9, "weekly");
   addLocalized("/compare", 0.9, "weekly");
+
+  for (const path of ["/match","/trust","/radar"]) addLocalized(path,0.85,"weekly");
+  for (const [section,items] of Object.entries(topics)) {
+    addLocalized("/"+section,0.85,"weekly");
+    for (const topic of Object.keys(items)) addLocalized("/"+section+"/"+topic,0.8,"weekly");
+  }
 
   for (const tool of TOOLS_CATALOG) {
     if (tool.slug) {
@@ -67,7 +74,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
             ? 0.9
             : 0.8;
     const freq = card.status === "discontinued" ? "monthly" : "weekly";
-    addLocalized(`/cards/${card.slug}`, priority, freq, new Date(card.verifiedAt));
+    addLocalized(`/cards/${card.slug}`, priority, freq, card.verifiedAt ? new Date(card.verifiedAt) : null);
   }
 
   for (const scenario of SCENARIOS) {

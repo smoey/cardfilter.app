@@ -28,6 +28,7 @@ jobs:
     env:
       NEXT_TELEMETRY_DISABLED: '1'
       CARDFILTER_STANDALONE: '1'
+      NEXT_PUBLIC_USAGE_COUNTS: ${{ vars.CARDFILTER_USAGE_COUNTS == 'true' && '1' || '0' }}
       NEXT_PUBLIC_SITE_URL: ${{ vars.NEXT_PUBLIC_SITE_URL || 'https://cardfilter.app' }}
     steps:
       - uses: actions/checkout@v4
@@ -43,6 +44,7 @@ jobs:
       - run: npm run cards:validate
       - run: npm run build
       - run: bash scripts/package-standalone.sh
+      - run: node scripts/check-page-budgets.mjs
       - name: Test the packaged application with PM2
         run: |
           set -euo pipefail
@@ -57,6 +59,7 @@ jobs:
           for path in / /zh /cards/bitget-wallet-card.webp /zh/cards/etherfi-cash /compare-index.json "/api/og?type=card&slug=etherfi-cash"; do
             curl -fsS --max-time 10 "http://127.0.0.1:3100$path" -o /dev/null
           done
+          node scripts/check-catalog.mjs "$HOME/cardfilter-standalone/current"
           node scripts/check-compare-cache.mjs "$HOME/cardfilter-standalone/current"
       - uses: actions/upload-artifact@v4
         with:
