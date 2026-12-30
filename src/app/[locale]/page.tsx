@@ -113,14 +113,24 @@ export default async function HomePage({
         </div>
       </section>
 
-      <nav aria-label={locale==="zh"?"更多选卡工具":"Discover"} className="flex gap-2 overflow-x-auto no-scrollbar pb-1">
+      <nav aria-label={locale === "zh" ? "更多选卡工具" : "Discover"} className="flex flex-wrap gap-2 pb-1">
         {[
           ["/radar","Card radar","卡片动态"],["/merchants","Merchant checker","商户兼容性"],
           ["/countries","Regions","地区选卡"],["/rankings","Rankings","排行榜"],["/trust","Data sources","数据说明"]
-        ].map(([url,en,zh])=><Link key={url} prefetch={false} href={localePath(locale,url)} className="flex min-h-11 shrink-0 flex-1 items-center justify-center gap-2 rounded-2xl surface-card-interactive px-4 text-xs font-semibold sm:text-sm">
-          {url==="/radar" && <span className="size-2 rounded-full bg-emerald-400"/>}
-          {locale==="zh"?zh:en} <ArrowUpRight size={14}/>
-        </Link>)}
+        ].map(([url, en, zh], index) => (
+          <Link
+            key={url}
+            prefetch={false}
+            href={localePath(locale, url)}
+            className={`surface-card-interactive flex min-h-11 min-w-max grow items-center justify-center gap-1 whitespace-nowrap rounded-2xl px-2 text-xs font-semibold sm:basis-0 sm:gap-2 sm:text-sm ${
+              locale === "zh" ? (index < 2 ? "basis-2/5" : "basis-1/4") : "basis-auto"
+            }`}
+          >
+            {url === "/radar" && <span className="size-2 shrink-0 rounded-full bg-emerald-400" />}
+            {locale === "zh" ? zh : en}
+            <ArrowUpRight size={14} className="shrink-0" />
+          </Link>
+        ))}
       </nav>
       {/* Interactive Card Wall */}
       <section className="min-w-0">
