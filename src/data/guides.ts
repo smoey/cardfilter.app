@@ -1775,6 +1775,158 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
       },
     ],
   },
+  {
+    slug: "who-touches-the-money-crypto-cards-december-2026-metaplanet-panews-wield",
+    category: "market-news",
+    publishedAt: "2026-12-30",
+    updatedAt: "2026-12-30",
+    readMinutes: 9,
+    title: {
+      en: "Who Touches the Money Decides the Risk: Metaplanet's Japan Card Splits Issuer, Rewards and Exchange, a PANews Legal Analysis Maps the 'Second Clearing' Trap for U-Card Platforms, and Wield's Wirex Card Tests Self-Custody Spending",
+      zh: "谁碰钱，谁担风险：Metaplanet 日本卡把发卡、奖励与交易所拆开，PANews 法律分析拆解 U 卡平台的「二清」陷阱，Wield 的 Wirex 卡闭测自托管消费",
+    },
+    description: {
+      en: "Checked on 30 December 2026: Metaplanet opened pre-registration on 29 December for a planned Nudge-issued Visa credit card for Japan residents aged 18 and over, funding Bitcoin rewards in yen while an unnamed registered crypto exchange will distribute the Bitcoin, with repayment by bank debit, Seven Bank ATM, bank transfer or the yen stablecoin JPYC; the reward rate, annual fee, caps, excluded transactions and formal application date are all unannounced. The same day, PANews published a lawyer's analysis arguing that for crypto U-card and VCC platforms the decisive legal question in China is not the Visa or Mastercard clearing downstream but whether the platform itself pools user funds upstream — the so-called second-clearing problem. And Wirex-powered Wield Card remains in closed beta spending from a self-custodial portfolio, with regions, fees and a public launch date undisclosed. Three different answers to one question: who actually holds and moves your money?",
+      zh: "2026 年 12 月 30 日核查：Metaplanet 12 月 29 日为计划中的 Nudge 发行 Visa 信用卡开放预注册，面向 18 岁以上日本居民，奖励由 Metaplanet 以日元出资、由一家尚未点名的注册加密资产交易所发放比特币，还款可用银行自动扣款、Seven Bank ATM、银行转账或日元稳定币 JPYC；奖励率、年费、上限、排除类目与正式申请日期均未公布。同日，PANews 发表律师分析指出，对加密 U 卡与 VCC 平台而言，中国法律下决定性的问题不在下游 Visa 或 Mastercard 清算，而在平台自己是否在上游归集用户资金——即所谓「二清」问题。而 Wirex 支撑的 Wield Card 仍在闭测、从自托管组合消费，地区、费率与公开上线日期均未披露。三种答案，回答同一个问题：到底谁持有并移动你的钱？",
+    },
+    tldr: {
+      en: "December's card news keeps returning to fund-flow architecture. Metaplanet's planned Japan card deliberately separates roles: Nudge issues the credit card, Metaplanet funds rewards in yen, a registered exchange (unnamed) delivers Bitcoin, and JPYC is only a repayment rail — neither Metaplanet nor Nudge will buy, sell or hold crypto for customers, and pre-registration guarantees neither a card nor a rate. A PANews legal analysis published 29 December makes the mirror-image point for U-card platforms serving mainland users: downstream clearing by Visa/Mastercard and settlement by a licensed issuer do not cure an upstream model where the platform itself receives USDT, converts it, pools dollars and instructs the issuer by API — that pooling is where a payment-settlement charge would focus, and overseas licences plus licensed partners do not by themselves authorise serving mainland residents. Wield Card, powered by Wirex and in closed beta, tests the third architecture: spend from a self-custodial portfolio without first loading a card balance, but with no published regions, fees or launch date. For holders, the due-diligence question for 2027 is not the cashback headline; it is tracing every hop your money makes and asking which licensed entity, if any, stands at each hop.",
+      zh: "12 月的卡新闻不断回到资金流架构。Metaplanet 计划中的日本卡刻意拆分角色：Nudge 发行信用卡，Metaplanet 以日元出资奖励，一家注册交易所（未点名）发放比特币，JPYC 只是还款通道——Metaplanet 与 Nudge 都不会为客户买卖或持有加密资产，预注册也不保证发卡或奖励率。PANews 12 月 29 日发表的法律分析对服务大陆用户的 U 卡平台提出镜像观点：下游 Visa/Mastercard 清算与持牌发卡方结算，治不好上游模式——平台自己接收 USDT、兑换、归集美元、再用 API 指令发卡方充值——这种归集正是支付结算类指控会聚焦之处，海外牌照加持牌伙伴本身也不构成向大陆居民提供服务的授权。Wirex 支撑、闭测中的 Wield Card 测试第三种架构：不先给卡充值、直接从自托管组合消费，但地区、费率与上线日期均未公布。对持卡人而言，2027 年的尽调问题不是返现头条，而是追踪你的钱走的每一跳，并问每一跳站着哪家持牌机构——如果有的话。",
+    },
+    relatedCards: [
+      "wirex-one",
+      "metamask-card",
+      "redotpay",
+    ],
+    sections: [
+      {
+        heading: {
+          en: "Metaplanet Card: a credit card first, Bitcoin only at the edges",
+          zh: "Metaplanet 卡：先是信用卡，比特币只在边缘",
+        },
+        paragraphs: {
+          en: [
+            "On 29 December 2026 Metaplanet, the Tokyo-listed Bitcoin treasury company (3350), announced agreements to invest in Japanese card issuer Nudge through its wholly owned subsidiary Metaplanet Ventures, a memorandum of understanding on a capital and business alliance, and pre-registration for the planned METAPLANET Card. As reported consistently from the company's notices on 30 December, Nudge will issue the card under the planned Visa brand, applications will run through a dedicated smartphone app after credit review, and eligibility is framed for residents of Japan aged 18 and over. This is a credit card in the ordinary Japanese sense — spend now, repay monthly — not a prepaid U-card loaded with stablecoins, and that distinction drives everything else in the design.",
+            "The crypto parts are deliberately pushed to the edges. Metaplanet will fund the rewards in Japanese yen; a registered crypto asset exchange service provider in Japan, not yet named, will distribute Bitcoin to cardholders, who are expected to need an account with that exchange and to pass its screening. Neither Metaplanet nor Nudge is registered as a crypto exchange in Japan, and the announcement states neither will buy, sell or hold crypto for customers. Repayment can be by monthly automatic bank withdrawal, bank transfer, Seven Bank ATMs, or on-demand repayment in JPYC, the yen-pegged stablecoin — a rail Nudge has accepted since October 2025, before launching a Web3 wallet-linked stablecoin-rewards card in November 2025. In other words, yen in, yen-funded rewards, Bitcoin delivered by the licensed exchange, stablecoin accepted only to settle the bill.",
+          ],
+          zh: [
+            "2026 年 12 月 29 日，东京上市的比特币财库公司 Metaplanet（3350）宣布通过全资子公司 Metaplanet Ventures 投资日本发卡机构 Nudge 的协议、资本与业务联盟备忘录，并为计划中的 METAPLANET Card 开放预注册。据 12 月 30 日对公司公告的一致转述，Nudge 将以计划中的 Visa 品牌发行该卡，申请经专用手机 App、在信用审查后进行，资格面向 18 岁以上日本居民。这是普通日本意义上的信用卡——先消费、月还款——不是用稳定币充值的预付 U 卡，这一区别决定了设计的一切其他部分。",
+            "加密部分被刻意推到边缘。Metaplanet 以日元出资奖励；一家尚未点名的日本注册加密资产交易所将向持卡人发放比特币，持卡人预计需在该交易所开户并通过其审查。Metaplanet 与 Nudge 都不是日本注册加密交易所，公告称两者都不会为客户买卖或持有加密资产。还款可用每月银行自动扣款、银行转账、Seven Bank ATM，或用日元锚定稳定币 JPYC 随时还款——Nudge 自 2025 年 10 月起接受这一通道，其后于 2025 年 11 月推出与 Web3 钱包挂钩的稳定币奖励卡。换言之：日元进、日元出资奖励、比特币由持牌交易所发放、稳定币只用于结清账单。",
+          ],
+        },
+      },
+      {
+        heading: {
+          en: "What Metaplanet has not announced is the product",
+          zh: "Metaplanet 没公布的，才是产品本身",
+        },
+        paragraphs: {
+          en: [
+            "Every number a cardholder would price is still missing. As of 30 December 2026 the reward rate, any cap, excluded transaction categories, the annual fee, credit limits, the partner exchange's identity and the formal application start date are all unannounced; pre-registration does not guarantee issuance or any particular rate, and the sign-up page reportedly warns the rate could later be cut or rewards ended. Context cuts both ways: reporting on the announcement notes Metaplanet floated roughly 1.6% Bitcoin rewards for a shareholder-only card starting in summer in a March post, and that the December notice drops the rate, the date and the shareholder restriction altogether — so quoting 1.6% today would be quoting a superseded idea, not a term. Nudge's existing HashPort card reportedly returns 0.3% in JPYC, which shows how far a sustainable rate can sit from a teaser.",
+            "Eligibility is equally concrete: Japan residents aged 18 and over, credit approval by Nudge, and likely an account at the unnamed exchange. Nothing in the announcement opens the card to mainland China residents or to non-residents, and there is no virtual-card or stablecoin top-up route to evaluate — fees, FX and limits for overseas spending are unconfirmed until Nudge publishes card terms. The investment itself is undisclosed in size, the card partnership rests on an MOU rather than a launched programme, and Metaplanet expects only a minor impact on results for the fiscal year ending 31 December 2026. Treat this as a well-structured announcement, not a card you can compare yet: the architecture is the news, the economics do not exist in public.",
+          ],
+          zh: [
+            "持卡人会用来定价的每个数字都还缺席。截至 2026 年 12 月 30 日，奖励率、上限、排除交易类目、年费、信用额度、合作交易所身份与正式申请开始日期均未公布；预注册不保证发卡或任何特定奖励率，注册页据报还提示奖励率日后可能下调或奖励终止。背景信息双向切割：对公告的报道指出，Metaplanet 曾在 3 月的帖子中提出面向股东、夏季开始、约 1.6% 比特币奖励的想法，而 12 月公告把奖励率、日期与股东限制全部拿掉——今天引用 1.6% 是在引用一个已被取代的想法，不是条款。Nudge 现有的 HashPort 卡据报返 0.3% JPYC，显示可持续费率与预告数字可以差多远。",
+            "资格同样具体：18 岁以上日本居民、Nudge 信用批准、很可能还需在未点名交易所开户。公告没有任何内容向中国大陆居民或非居民开放该卡，也没有虚拟卡或稳定币充值通道可评估——境外消费的费率、汇兑与限额在 Nudge 公布卡条款前属未确认。投资规模未披露，卡合作建立在备忘录而非已上线项目之上，Metaplanet 预计对截至 2026 年 12 月 31 日财年业绩影响轻微。把这看作结构良好的公告、不是一张可比较的卡：架构是新闻，经济条款尚不存在于公开领域。",
+          ],
+        },
+      },
+      {
+        heading: {
+          en: "The PANews analysis: downstream licences do not cure upstream pooling",
+          zh: "PANews 分析：下游牌照治不好上游归集",
+        },
+        paragraphs: {
+          en: [
+            "The same day, 29 December 2026, PANews published a legal analysis by lawyer Shao Shiwei's team on U-card and VCC virtual-credit-card platforms facing a payment-settlement illegal-business charge in China. It is a defence-oriented analysis, not a court ruling and not legal advice, and it names no specific case — but its fund-flow anatomy is the clearest public map of where risk sits. For overseas spending, the typical chain runs: user sends USDT to the platform's on-chain address; the platform converts it to dollars through an exchange or OTC channel into its own overseas corporate bank account; the platform instructs the issuer by API to credit a card; then Visa or Mastercard clearing and issuer settlement handle the purchase, and the merchant simply sees a card payment. For domestic spending through a foreign card bound to a wallet, the second conversion is done by the licensed acquirer — again, the merchant sees an ordinary payment.",
+            "The analysis argues the exposure is upstream. Clearing is done by Visa or Mastercard and settlement by the issuing institution; neither is the platform. The question is what the platform does before that: if it receives user USDT, converts it, manages balances and controls issuer top-ups by API, it has inserted itself between user and issuer and actually controls the flow of funds without a payment licence — the second-clearing pattern. It distinguishes three architectures: the platform pooling funds in its own bank account and allocating them (the strongest basis for a charge); the platform never touching money, with a licensed virtual-asset provider converting and fiat landing directly in the issuer's system while the platform only provides interface and support (a technology-service argument); and the common grey middle, where the platform receives USDT on-chain because issuers cannot, but fiat moves quickly to the issuer, so how much control, for how long, becomes the factual dispute. Bank records, back-office data and issuer agreements, not marketing pages, would decide which architecture a given platform really runs.",
+          ],
+          zh: [
+            "同日，2026 年 12 月 29 日，PANews 发表邵诗巍律师团队关于加密 U 卡与 VCC 虚拟信用卡平台面临支付结算类非法经营罪指控的法律分析。这是面向辩护的分析，不是法院裁决、也不是法律意见，且未点名具体案件——但其资金流解剖是风险落点最清晰的公开地图。对境外消费，典型链条是：用户把 USDT 发到平台链上地址；平台经交易所或场外渠道换成美元、进入自己境外对公银行账户；平台用 API 指令发卡机构给某张卡充值；然后 Visa 或 Mastercard 清算与发卡机构结算处理消费，商家只看到一笔卡支付。对绑定钱包的外卡境内消费，第二次兑换由持牌收单机构完成——商家同样只看到普通付款。",
+            "分析认为风险在上游。清算由 Visa 或 Mastercard 完成、结算由发卡机构完成，两者都不是平台。问题是平台在此之前做了什么：如果它接收用户 USDT、兑换、管理余额、用 API 控制发卡方充值，它就把自己插进用户与发卡方之间、实际控制资金流向却没有支付牌照——即「二清」模式。分析区分三种架构：平台在自己银行账户归集资金并分配（指控基础最强）；平台从不碰钱，由持牌虚拟资产服务商兑换、法币直接进入发卡机构体系，平台只提供界面与客服（技术服务主张）；以及常见的灰色中间型——平台因发卡机构无法链上收款而接收 USDT，但法币很快转入发卡机构，于是控制多少、控制多久成为事实争议。银行流水、后台数据与发卡合作协议——不是营销页——将决定某平台实际运行的是哪种架构。",
+          ],
+        },
+      },
+      {
+        heading: {
+          en: "Overseas licences, amounts and why holders should care about platform architecture",
+          zh: "海外牌照、涉案金额，以及持卡人为何该关心平台架构",
+        },
+        paragraphs: {
+          en: [
+            "Two further points in the analysis matter beyond courtrooms. First, compliance effort is treated as evidence about intent, not as a permit: an overseas licence such as a US MSB, formal issuer agreements, KYC/AML processes and training may show a founder invested in compliance and misjudged the boundary, which the analysis distinguishes from operating with no licences at all — but it also states the complete compliant path it observes at large licensed issuers is overseas licences plus not serving mainland China users, citing the 2021 ten-ministry notice that overseas virtual-currency exchanges providing services to mainland residents over the internet is illegal financial activity. Many platforms, it says, did the first half and ignored the second. Second, even the amount in dispute is contestable: declined or reversed authorisations, hotel pre-authorisation holds versus settled sums, performance deposits mixed into issuer transfers, flows from before a pooling feature launched, sampling methods, and USDT-versus-dollar conversion rates can each move the total — a reminder that platform order tables are not settled money.",
+            "For cardholders the practical translation is not legal strategy; it is counterparty selection. A platform that pools your USDT, converts it in its own accounts and only then credits a card is a custodian of your funds at the exact hop where it may have no licence covering you, and its shutdown, freeze or investigation risk is your balance risk. A structure where a licensed provider converts and the issuer holds the balance, or where you spend from self-custody, removes some hops but adds others — issuer terms, regional eligibility and conversion pricing still decide. What never helps is disguising residence or documents to pass KYC or regional checks: if a programme does not support your residence, it is not available to you, and using borrowed identities or fabricated address proof converts a product limitation into personal legal exposure. Ask instead, in writing, who receives your crypto, who converts it, whose bank account the dollars sit in, who the issuer of record is, and what happens to balances if the platform stops.",
+          ],
+          zh: [
+            "分析中另外两点的影响超出法庭。第一，合规投入被视为关于主观故意的证据、不是许可证：美国 MSB 等海外牌照、正式发卡合作协议、KYC/AML 流程与培训，可能显示创始人投入了合规、误判了边界，分析将其与完全无牌运营区分——但它也指出，其在大持牌发卡方观察到的完整合规路径是海外牌照加不向中国大陆用户提供服务，并引用 2021 年十部委通知：境外虚拟货币交易所通过互联网向境内居民提供服务属于非法金融活动。许多平台做了前半段、忽略了后半段。第二，连涉案金额都可争议：被拒或冲正的授权、酒店预授权冻结额与实际结算额、混入发卡方转账的履约保证金、归集功能上线前的流水、抽样方法、USDT 与美元的折算汇率，每一项都能移动总额——提醒人们平台订单表不是已结算的钱。",
+            "对持卡人而言，实际转化不是法律策略，而是对手方选择。一个归集你的 USDT、在自己账户兑换、然后才给卡充值的平台，恰好在它可能没有覆盖你的牌照的那一跳成为你资金的托管者，它的停服、冻结或调查风险就是你的余额风险。由持牌服务商兑换、发卡方持有余额的结构，或从自托管消费，移除了一些跳、也增加了另一些——发卡条款、地区资格与兑换定价仍然决定一切。永远无益的是伪装居住地或证件通过 KYC 或地区审查：项目不支持你的居住地，就是对你不可用，借用身份或伪造住址证明会把产品限制变成个人法律风险。应该改为书面询问：谁接收你的加密资产、谁兑换、美元坐在谁的银行账户、备案发卡方是谁、平台停运时余额怎么办。",
+          ],
+        },
+      },
+      {
+        heading: {
+          en: "Wield Card: the third architecture, still behind a beta gate",
+          zh: "Wield Card：第三种架构，仍在闭测门后",
+        },
+        paragraphs: {
+          en: [
+            "Wirex-powered Wield Card, covered in trade reporting from 21 December 2026 and still in closed beta with selected testers as of this 30 December check, tests the opposite answer to pooling: spend directly from a self-custodial Wield Money portfolio (formerly Folks Mobile) without first transferring assets into a separate card balance. The programme is reported as Visa-approved, with eligible users spending digital assets at Visa merchants, Wirex providing the payment stack on stablecoin rails through a single integration plus an additional yield source on idle stablecoin balances alongside Wield's own DeFi offering. Wirex's own posts put the waitlist above 30,000 and describe spending portfolio yield while retaining custody of assets; planned phases expand regions gradually before a public launch, with membership plans, referrals, real-world-asset access, lending and an AI assistant mentioned as roadmap items, not live terms.",
+            "What is missing is again the price list. Reporting consistently notes Wield did not disclose launch regions, card fees or a public release date; a card tracker summarising its terms says citizens and residents of the US, Canada and Georgia are excluded, with updates also excluding the UK, and that Apple Pay and Google Pay are planned — treat that exclusion list as tracker-reported until Wield publishes eligibility, and mainland China eligibility as unconfirmed and not listed. Yield figures in launch posts are marketing for a DeFi product, not a card term, and carry smart-contract and market risk separate from card spending. Self-custody removes the pooled-balance hop, but it does not remove the issuer, the conversion at authorisation, or regional licensing: someone still issues the Visa credential, converts at a rate, and decides which residents may hold it. Until regions, fees, FX markup, limits and the issuer of record are published, Wield belongs on a watchlist, not in a wallet.",
+          ],
+          zh: [
+            "Wirex 支撑的 Wield Card 自 2026 年 12 月 21 日起见于行业报道，截至本次 12 月 30 日核查仍与选定测试者闭测，它测试与归集相反的答案：直接从自托管 Wield Money 组合（原 Folks Mobile）消费，不先把资产转入单独的卡余额。该项目据报已获 Visa 批准，合资格用户可在 Visa 商家消费数字资产，Wirex 通过单次集成在稳定币轨道上提供支付栈，并在 Wield 自有 DeFi 产品之外为闲置稳定币余额提供额外收益来源。Wirex 自己的帖子称候补名单超过 30,000 人，并描述在保留资产托管的同时消费组合收益；计划阶段在公开上线前逐步扩大地区，会员计划、推荐、真实世界资产入口、借贷与 AI 助手被提及为路线图项目，不是现行条款。",
+            "缺席的同样是价签。报道一致指出 Wield 未披露上线地区、卡费率或公开日期；一家总结其条款的卡追踪站称美国、加拿大与格鲁吉亚公民和居民被排除，更新还排除英国，Apple Pay 与 Google Pay 在计划中——在 Wield 公布资格前把该排除名单视为追踪站转述，中国大陆资格属未确认且未列明。上线帖中的收益数字是 DeFi 产品的营销、不是卡条款，带有与卡消费分开的智能合约与市场风险。自托管移除了归集余额那一跳，但没有移除发卡方、授权时兑换或地区牌照：仍有人发行 Visa 凭证、按某个汇率兑换、决定哪些居民可持有。在地区、费率、汇兑加价、限额与备案发卡方公布前，Wield 属于观察名单，不属于钱包。",
+          ],
+        },
+        bullets: {
+          en: [
+            "Metaplanet Card (announced 29 Dec 2026, checked 30 Dec): planned Nudge-issued Visa credit card, pre-registration open for Japan residents 18+, credit review via app; Metaplanet funds rewards in yen, an unnamed registered Japanese exchange will distribute Bitcoin, neither Metaplanet nor Nudge will hold crypto for customers; repayment by bank debit/transfer, Seven Bank ATM or JPYC. Reward rate, cap, annual fee, exclusions, exchange identity and application date unannounced — the March 1.6% idea is superseded, do not quote it as a term.",
+            "PANews legal analysis (29 Dec 2026, Shao Shiwei team): defence-oriented, no named case, not legal advice. Core distinction is upstream architecture — platform pooling USDT, converting in its own accounts and instructing the issuer by API ('second clearing') versus never touching funds versus brief on-chain receipt; downstream Visa/Mastercard clearing and licensed issuer settlement do not cure upstream pooling, and overseas licences do not by themselves authorise serving mainland residents.",
+            "Wield Card (Wirex-powered, closed beta at 30 Dec check): Visa-approved programme reported, spend from self-custodial portfolio without pre-loading a card balance, waitlist reported above 30,000; launch regions, card fees, FX, limits, issuer of record and public date undisclosed; tracker-reported exclusions include US/Canada/Georgia and possibly UK; mainland China eligibility unconfirmed, not listed.",
+            "Holder checklist for any 2027 card: who receives your crypto, who converts it and at what rate, whose bank account holds the fiat, who is issuer of record, which residents are eligible in dated terms, full fee schedule, and the wind-down path for balances. Prepaid/debit crypto cards are not deposits and are generally not deposit-insured; programmes can freeze or terminate, fees and eligibility change, and rewards paid in volatile tokens are not cash.",
+          ],
+          zh: [
+            "Metaplanet 卡（2026 年 12 月 29 日宣布，12 月 30 日核查）：计划中的 Nudge 发行 Visa 信用卡，面向 18 岁以上日本居民开放预注册、经 App 信用审查；Metaplanet 以日元出资奖励，一家未点名的日本注册交易所将发放比特币，Metaplanet 与 Nudge 都不会为客户持有加密资产；还款可用银行扣款/转账、Seven Bank ATM 或 JPYC。奖励率、上限、年费、排除类目、交易所身份与申请日期未公布——3 月的 1.6% 想法已被取代，不要引作条款。",
+            "PANews 法律分析（2026 年 12 月 29 日，邵诗巍团队）：面向辩护、未点名案件、不是法律意见。核心区分在上游架构——平台归集 USDT、在自己账户兑换、用 API 指令发卡方（「二清」）对比从不碰资金对比短暂链上接收；下游 Visa/Mastercard 清算与持牌发卡方结算治不好上游归集，海外牌照本身不构成向大陆居民提供服务的授权。",
+            "Wield Card（Wirex 支撑，12 月 30 日核查时闭测）：据报 Visa 已批准项目，从自托管组合消费、无需预充卡余额，候补名单据报超过 30,000；上线地区、卡费率、汇兑、限额、备案发卡方与公开日期未披露；追踪站转述的排除含美国/加拿大/格鲁吉亚、可能含英国；中国大陆资格未确认、未列明。",
+            "任何 2027 年卡的持卡人清单：谁接收你的加密资产、谁按什么汇率兑换、法币在谁的银行账户、备案发卡方是谁、带日期条款中哪些居民合资格、完整费率表、余额收尾路径。预付/借记加密卡不是存款、通常不受存款保险；项目可能冻结或终止，费率与资格会变，以波动代币支付的奖励不是现金。",
+          ],
+        },
+      },
+    ],
+    faqs: [
+      {
+        q: {
+          en: "Can mainland China residents get the Metaplanet Card or the Wield Card?",
+          zh: "中国大陆居民能办 Metaplanet 卡或 Wield 卡吗？",
+        },
+        a: {
+          en: "Not on anything published as of 30 December 2026. Metaplanet's planned card is framed for residents of Japan aged 18 and over, with Nudge credit approval and likely an account at the unnamed partner exchange; no non-resident route is announced. Wield Card is in closed beta with launch regions undisclosed and mainland China not listed, so eligibility is unconfirmed. Do not use borrowed identities, fabricated address proof or other people's documents to pass KYC or regional checks for either product.",
+          zh: "按截至 2026 年 12 月 30 日公布的任何内容，不能。Metaplanet 计划中的卡面向 18 岁以上日本居民，需 Nudge 信用批准、很可能还需在未点名合作交易所开户；未宣布非居民通道。Wield Card 在闭测、上线地区未披露且中国大陆未列明，资格属未确认。不要用借用身份、伪造住址证明或他人证件为任一产品通过 KYC 或地区审查。",
+        },
+      },
+      {
+        q: {
+          en: "Does a licensed issuer and Visa clearing make a U-card platform compliant?",
+          zh: "有持牌发卡方和 Visa 清算，U 卡平台就合规了吗？",
+        },
+        a: {
+          en: "Not by itself, according to the PANews analysis of 29 December 2026. It argues clearing by Visa/Mastercard and settlement by a licensed issuer are downstream steps the platform does not perform; the exposure is upstream, if the platform itself receives USDT, converts it in its own accounts, pools balances and instructs the issuer by API without a payment licence covering that activity. It also notes overseas licences and licensed partners do not by themselves authorise serving mainland residents. That is a lawyer's defence-oriented analysis, not a ruling or legal advice — but for holders it is a useful map of which hop to question.",
+          zh: "仅凭这些不能，按 PANews 2026 年 12 月 29 日的分析。它认为 Visa/Mastercard 清算与持牌发卡方结算是平台不执行的下游步骤；风险在上游——如果平台自己接收 USDT、在自己账户兑换、归集余额、用 API 指令发卡方，却没有覆盖该活动的支付牌照。它还指出海外牌照与持牌伙伴本身不构成向大陆居民提供服务的授权。这是律师面向辩护的分析，不是裁决或法律意见——但对持卡人而言，它是该质疑哪一跳的有用地图。",
+        },
+      },
+      {
+        q: {
+          en: "Is spending from self-custody, like Wield, automatically safer than a prepaid U-card?",
+          zh: "像 Wield 那样从自托管消费，自动比预付 U 卡更安全吗？",
+        },
+        a: {
+          en: "It removes one specific risk — a pooled platform balance you must recover if the platform stops — but not the others. A Visa credential still has an issuer of record, conversion still happens at authorisation at some rate, regional eligibility still applies, and any yield on idle balances is a separate DeFi risk, not a card guarantee. For Wield specifically, regions, fees, FX, limits and issuer were undisclosed at our 30 December 2026 check and the card is in closed beta, so there is no published term sheet to call safer yet. Compare dated official terms hop by hop, and keep balances sized so a frozen programme is an inconvenience, not a loss event.",
+          zh: "它移除一个特定风险——平台停运时你必须追回的归集平台余额——但不移除其他风险。Visa 凭证仍有备案发卡方，兑换仍在授权时按某个汇率发生，地区资格仍适用，闲置余额的任何收益是分开的 DeFi 风险、不是卡的保证。具体到 Wield，地区、费率、汇兑、限额与发卡方在我们 2026 年 12 月 30 日核查时未披露且卡在闭测，因此尚无已公布条款可称更安全。逐跳比较带日期的官方条款，并把余额保持在项目冻结只是麻烦、不是损失事件的规模。",
+        },
+      },
+    ],
+  },
 ];
 
 export function getGuideBySlug(slug: string): GuideArticle | undefined {
