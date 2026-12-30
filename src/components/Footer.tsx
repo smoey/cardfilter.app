@@ -86,6 +86,7 @@ export function Footer({ locale }: FooterProps) {
               {SCENARIOS.map((s) => (
                 <li key={s.slug}>
                   <Link
+                    prefetch={false}
                     href={`${localePath(locale, `/scenarios/${s.slug}`)}`}
                     className="hover:text-zinc-950 dark:hover:text-white"
                   >

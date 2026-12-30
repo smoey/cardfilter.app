@@ -111,7 +111,7 @@ export default async function GuideDetailPage({
             <span className="inline-flex items-center gap-1 tabular-nums">
               <Calendar className="h-3.5 w-3.5" />
               {locale === "zh" ? "更新于 " : "Updated "}
-              {article.updatedAt}
+              <time dateTime={article.updatedAt}>{article.updatedAt}</time>
             </span>
             <span className="inline-flex items-center gap-1 tabular-nums">
               <Clock className="h-3.5 w-3.5" />
@@ -129,7 +129,7 @@ export default async function GuideDetailPage({
         </p>
 
         {/* AEO / GEO Direct Answer Summary Box */}
-        <div className="rounded-xl border border-zinc-200/80 dark:border-zinc-800 bg-white/80 dark:bg-zinc-900/70 p-4">
+        <div className="aeo-tldr rounded-xl border border-zinc-200/80 dark:border-zinc-800 bg-white/80 dark:bg-zinc-900/70 p-4">
           <p className="text-[11px] font-bold uppercase tracking-wider text-emerald-700 dark:text-emerald-400">
             {locale === "zh" ? "核心结论（TL;DR）" : "Key Answer (TL;DR)"}
           </p>

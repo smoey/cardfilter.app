@@ -17,12 +17,48 @@ const nextConfig: NextConfig = {
   // Validate legacy comparison URLs without bundling card details in middleware.
   env: { CARD_SLUGS: CRYPTO_CARDS.map(({ slug }) => slug).join(",") },
   poweredByHeader: false,
+  compress: true,
   images: {
     unoptimized: true,
   },
+  experimental: {
+    optimizePackageImports: [
+      "lucide-react",
+      "motion",
+      "@dnd-kit/core",
+      "@dnd-kit/sortable",
+    ],
+  },
   async headers() {
     return [
-      { source: "/catalog/:file.json.gz", headers: [{ key: "Content-Encoding", value: "gzip" }] },
+      {
+        source: "/catalog/:file.json.gz",
+        headers: [{ key: "Content-Encoding", value: "gzip" }],
+      },
+      {
+        source: "/cards/:path*",
+        headers: [
+          {
+            key: "Cache-Control",
+            value: "public, max-age=31536000, immutable",
+          },
+        ],
+      },
+      ...[
+        "/icon.svg",
+        "/apple-icon",
+        "/opengraph-image",
+        "/manifest.webmanifest",
+      ].map((source) => ({
+        source,
+        headers: [
+          {
+            key: "Cache-Control",
+            value:
+              "public, max-age=86400, s-maxage=604800, stale-while-revalidate=86400",
+          },
+        ],
+      })),
       {
         source: "/(.*)",
         headers: securityHeaders,

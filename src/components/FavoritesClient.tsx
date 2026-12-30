@@ -42,7 +42,7 @@ import { AnimatedCopyButton } from "./AnimatedCopyButton";
 import { CardVisual } from "./CardVisual";
 import { CnEligibilityBadge } from "./StatusPill";
 import { FavoriteButton } from "./FavoriteButton";
-import { toast } from "@/components/liquid-glass/glass-toast";
+import { toast } from "@/lib/toast";
 
 interface FavoritesClientProps {
   url: string;

@@ -270,6 +270,9 @@ export function CardVisual({
         <img
           src={artworkUrl}
           alt={`${name} — ${issuer} ${network} card`}
+          width={640}
+          height={404}
+          sizes="(max-width: 640px) 92vw, (max-width: 1024px) 46vw, 340px"
           loading={priority ? "eager" : "lazy"}
           fetchPriority={priority ? "high" : undefined}
           decoding="async"

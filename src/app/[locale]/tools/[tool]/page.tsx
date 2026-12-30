@@ -1,4 +1,5 @@
 import { calculatorSeed } from "@/lib/catalog-server";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
@@ -8,15 +9,36 @@ import { TOOLS_CATALOG, type ToolSlug } from "@/data/tools";
 import { isValidLocale, localePath } from "@/lib/i18n";
 import { buildBreadcrumbSchema, buildPageMetadata, buildToolSchema } from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
-import { CalculatorClient } from "@/components/CalculatorClient";
-import { SpendFrictionTool } from "@/components/tools/SpendFrictionTool";
-import { DepositCalcTool } from "@/components/tools/DepositCalcTool";
-import { BreakevenTool, type BreakevenCardPreset } from "@/components/tools/BreakevenTool";
-import { BinLookupTool } from "@/components/tools/BinLookupTool";
-import { NoKycCardsTool, type LowKycCardItem } from "@/components/tools/NoKycCardsTool";
-import { PoaGuideTool } from "@/components/tools/PoaGuideTool";
-import { OverseasSimTool } from "@/components/tools/OverseasSimTool";
-import { SmsVerifyTool } from "@/components/tools/SmsVerifyTool";
+import type { BreakevenCardPreset } from "@/components/tools/BreakevenTool";
+import type { LowKycCardItem } from "@/components/tools/NoKycCardsTool";
+
+const CalculatorClient = dynamic(() =>
+  import("@/components/CalculatorClient").then((m) => m.CalculatorClient)
+);
+const SpendFrictionTool = dynamic(() =>
+  import("@/components/tools/SpendFrictionTool").then((m) => m.SpendFrictionTool)
+);
+const DepositCalcTool = dynamic(() =>
+  import("@/components/tools/DepositCalcTool").then((m) => m.DepositCalcTool)
+);
+const BreakevenTool = dynamic(() =>
+  import("@/components/tools/BreakevenTool").then((m) => m.BreakevenTool)
+);
+const BinLookupTool = dynamic(() =>
+  import("@/components/tools/BinLookupTool").then((m) => m.BinLookupTool)
+);
+const NoKycCardsTool = dynamic(() =>
+  import("@/components/tools/NoKycCardsTool").then((m) => m.NoKycCardsTool)
+);
+const PoaGuideTool = dynamic(() =>
+  import("@/components/tools/PoaGuideTool").then((m) => m.PoaGuideTool)
+);
+const OverseasSimTool = dynamic(() =>
+  import("@/components/tools/OverseasSimTool").then((m) => m.OverseasSimTool)
+);
+const SmsVerifyTool = dynamic(() =>
+  import("@/components/tools/SmsVerifyTool").then((m) => m.SmsVerifyTool)
+);
 
 export const dynamicParams = false;
 
@@ -48,6 +70,7 @@ export async function generateMetadata({
     path: `/tools/${tool}`,
     title: meta.title[locale],
     description: meta.description[locale],
+    ogImage: `/api/og?type=tool&slug=${encodeURIComponent(tool)}`,
   });
 }
 

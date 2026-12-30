@@ -1,14 +1,21 @@
 "use client";
 
+import { useEffect, useState } from "react";
+import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
 import { track } from "@/lib/events";
-import { useEffect } from "react";
-import { setGlassTempo } from "@/components/liquid-glass/engine";
-import { GlassToaster } from "@/components/liquid-glass/glass-toast";
+import { TOAST_MOUNT_EVENT } from "@/lib/toast";
 import type { Locale } from "@/types/card";
+
+const LazyGlassToaster = dynamic(
+  () => import("./GlassToasterLazy").then((mod) => mod.GlassToasterLazy),
+  { ssr: false }
+);
 
 export function GlassRuntime({ locale }: { locale: Locale }) {
   const path = usePathname();
+  const [toasterReady, setToasterReady] = useState(false);
+
   useEffect(() => {
     if (path.includes("/cards/")) track("card_view");
     const onClick = (e: MouseEvent) => {
@@ -21,21 +28,13 @@ export function GlassRuntime({ locale }: { locale: Locale }) {
     document.addEventListener("click", onClick);
     return () => document.removeEventListener("click", onClick);
   }, [path]);
-  useEffect(() => {
-    setGlassTempo("quick");
-  }, []);
 
-  return (
-    <GlassToaster
-      side="top"
-      className="max-md:mt-14"
-      align="end"
-      title={locale === "zh" ? "通知" : "Updates"}
-      labels={
-        locale === "zh"
-          ? { less: "收起", clear: "清空" }
-          : { less: "Show less", clear: "Clear" }
-      }
-    />
-  );
+  useEffect(() => {
+    if (toasterReady) return;
+    const onMountNeeded = () => setToasterReady(true);
+    window.addEventListener(TOAST_MOUNT_EVENT, onMountNeeded, { once: true });
+    return () => window.removeEventListener(TOAST_MOUNT_EVENT, onMountNeeded);
+  }, [toasterReady]);
+
+  return toasterReady ? <LazyGlassToaster locale={locale} /> : null;
 }

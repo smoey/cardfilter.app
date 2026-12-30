@@ -7,6 +7,13 @@ import { CARD_ARTWORK_BY_SLUG } from "@/data/card-artworks";
 import { GUIDE_ARTICLES, GUIDE_CATEGORIES } from "@/data/guides";
 import { getCatalogStats } from "@/lib/card-catalog";
 import { isValidLocale, UI_COPY, localePath } from "@/lib/i18n";
+import {
+  buildDatasetSchema,
+  buildFaqSchema,
+  buildHomeFaqs,
+  buildItemListSchema,
+} from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
 import { CardWallClient } from "@/components/CardWallClient";
 import { HeroDeck } from "@/components/HeroDeck";
 import { ToolsGrid } from "@/components/ToolsGrid";
@@ -21,13 +28,40 @@ export default async function HomePage({
 
   const t = UI_COPY[locale];
   const stats = getCatalogStats(CRYPTO_CARDS);
+  const seed = wallSeed(locale);
   const totalVolumeM = Math.round(
     CRYPTO_CARDS.reduce((acc, c) => acc + (c.monthlyVolumeUsd ?? 0), 0) /
       1_000_000
   );
+  const lastUpdated =
+    GUIDE_ARTICLES.reduce(
+      (max, g) => (g.updatedAt > max ? g.updatedAt : max),
+      "2026-12-01"
+    );
+  const homeFaqs = buildHomeFaqs(locale, stats);
+  const datasetSchema = buildDatasetSchema(locale, {
+    totalCards: stats.totalCards,
+    activeCards: stats.activeCards,
+    totalIssuers: stats.totalIssuers,
+    lastUpdated,
+  });
+  const topCardsSchema = buildItemListSchema({
+    name:
+      locale === "zh"
+        ? "CardFilter 热门活跃加密卡与 U 卡"
+        : "Top Audited Crypto & Global Cards on CardFilter",
+    description: t.hero.subtitle,
+    url: localePath(locale, "/"),
+    items: seed.initial.slice(0, 10).map((c) => ({
+      name: c.name,
+      url: localePath(locale, `/cards/${c.slug}`),
+    })),
+  });
+  const faqSchema = buildFaqSchema(homeFaqs);
 
   return (
     <div className="mx-auto max-w-6xl px-3.5 py-4 sm:px-6 sm:py-6 space-y-6 sm:space-y-8 min-w-0">
+      <JsonLd data={[datasetSchema, topCardsSchema, faqSchema]} />
       <section className="lg-backdrop-hero overflow-hidden rounded-3xl px-5 pb-5 pt-6 sm:px-8 sm:pt-8">
         <div className="grid items-center gap-4 md:grid-cols-[1.1fr_1fr]">
           <div className="relative z-10">
@@ -135,7 +169,7 @@ export default async function HomePage({
       {/* Interactive Card Wall */}
       <section className="min-w-0">
         <CardWallClient
-          seed={wallSeed(locale)}
+          seed={seed}
           locale={locale}
         />
       </section>
@@ -169,6 +203,7 @@ export default async function HomePage({
             return (
               <Link
                 key={article.slug}
+                prefetch={false}
                 href={`${localePath(locale, `/guides/${article.slug}`)}`}
                 className="group flex min-w-0 flex-col justify-between rounded-xl surface-card-interactive p-4 active:scale-[0.985]"
               >
@@ -190,7 +225,9 @@ export default async function HomePage({
                   </p>
                 </div>
                 <div className="mt-3 flex items-center justify-between border-t border-zinc-100 dark:border-zinc-800/80 pt-2.5 text-[11px] font-medium text-zinc-500 dark:text-zinc-400">
-                  <span className="tabular-nums">{article.updatedAt}</span>
+                  <time dateTime={article.updatedAt} className="tabular-nums">
+                    {article.updatedAt}
+                  </time>
                   <span className="inline-flex items-center gap-1 text-zinc-800 dark:text-zinc-200 group-hover:text-emerald-600 dark:group-hover:text-emerald-400">
                     {locale === "en" ? "Read" : "阅读"}
                     <ArrowRight className="h-3 w-3" />
@@ -225,6 +262,7 @@ export default async function HomePage({
             return (
               <Link
                 key={`${slugA}-vs-${slugB}`}
+                prefetch={false}
                 href={`${localePath(locale, `/compare/${slugA}-vs-${slugB}`)}`}
                 className="flex min-h-[42px] items-center justify-between rounded-xl surface-card-interactive px-3.5 py-2.5 text-xs font-semibold text-zinc-800 dark:text-zinc-200 active:scale-[0.985]"
               >
@@ -239,6 +277,38 @@ export default async function HomePage({
               </Link>
             );
           })}
+        </div>
+      </section>
+
+      {/* AEO Quick Answers / FAQ */}
+      <section className="rounded-2xl surface-card p-4 sm:p-6 space-y-3">
+        <div className="flex items-center justify-between gap-3">
+          <h2 className="text-base sm:text-lg font-bold tracking-tight text-zinc-950 dark:text-zinc-50">
+            {locale === "zh" ? "常见问题与数据口径" : "Methodology & Frequently Asked Questions"}
+          </h2>
+          <Link
+            prefetch={false}
+            href={localePath(locale, "/trust")}
+            className="shrink-0 inline-flex items-center gap-1 text-xs font-medium text-emerald-700 dark:text-emerald-400 hover:underline"
+          >
+            <span>{locale === "zh" ? "完整数据说明" : "Full methodology"}</span>
+            <ArrowUpRight className="h-3.5 w-3.5" />
+          </Link>
+        </div>
+        <div className="grid gap-3 md:grid-cols-2">
+          {homeFaqs.map((item) => (
+            <div
+              key={item.q}
+              className="rounded-xl border border-zinc-200/70 dark:border-zinc-800/80 bg-zinc-50/60 dark:bg-zinc-900/50 p-3.5 space-y-1.5"
+            >
+              <h3 className="text-xs sm:text-sm font-bold text-zinc-950 dark:text-zinc-50">
+                {item.q}
+              </h3>
+              <p className="text-xs leading-relaxed text-zinc-600 dark:text-zinc-300">
+                {item.a}
+              </p>
+            </div>
+          ))}
         </div>
       </section>
     </div>

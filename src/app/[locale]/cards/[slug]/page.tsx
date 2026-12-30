@@ -186,7 +186,16 @@ export default async function CardDetailPage({
               </span>
               <span className="inline-flex items-center gap-1 tabular-nums">
                 <ShieldCheck className="h-3.5 w-3.5 text-emerald-600 dark:text-emerald-400" />
-                {card.verifiedAt ? cardT.verified+" "+card.verifiedAt : (locale==="zh"?"日期待核验":"Review date unknown")}
+                {card.verifiedAt ? (
+                  <>
+                    {cardT.verified}{" "}
+                    <time dateTime={card.verifiedAt}>{card.verifiedAt}</time>
+                  </>
+                ) : locale === "zh" ? (
+                  "日期待核验"
+                ) : (
+                  "Review date unknown"
+                )}
               </span>
             </div>
           </div>

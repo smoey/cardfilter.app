@@ -6,9 +6,15 @@ import {
   POPULAR_COMPARE_PAIRS,
   getCardBySlug,
 } from "@/data/cards";
-import { toCompareCardItem } from "@/lib/card-catalog";
+import { isFieldUnverified, toCompareCardItem } from "@/lib/card-catalog";
 import { isValidLocale, localePath } from "@/lib/i18n";
-import { buildBreadcrumbSchema, buildPageMetadata } from "@/lib/seo";
+import {
+  buildBreadcrumbSchema,
+  buildComparePairSummary,
+  buildFaqSchema,
+  buildItemListSchema,
+  buildPageMetadata,
+} from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
 import { CompareClient } from "@/components/CompareClient";
 
@@ -59,6 +65,7 @@ export async function generateMetadata({
     path: `/compare/${pair}`,
     title,
     description,
+    ogImage: `/api/og?type=compare&slug=${encodeURIComponent(pair)}`,
   });
 }
 
@@ -77,8 +84,28 @@ export default async function ComparePairPage({
   const cardB = getCardBySlug(parsed[1]);
   if (!cardA || !cardB) notFound();
 
-  const feeA = cardA.fees.cryptoConversionPct + cardA.fees.fxNonUsdPct;
-  const feeB = cardB.fees.cryptoConversionPct + cardB.fees.fxNonUsdPct;
+  const feeA = isFieldUnverified(cardA, "fx")
+    ? locale === "zh"
+      ? "待核验"
+      : "TBD"
+    : `${(cardA.fees.cryptoConversionPct + cardA.fees.fxNonUsdPct).toFixed(1)}%`;
+  const feeB = isFieldUnverified(cardB, "fx")
+    ? locale === "zh"
+      ? "待核验"
+      : "TBD"
+    : `${(cardB.fees.cryptoConversionPct + cardB.fees.fxNonUsdPct).toFixed(1)}%`;
+  const cbA = isFieldUnverified(cardA, "cashback")
+    ? locale === "zh"
+      ? "待核验"
+      : "TBD"
+    : `${cardA.rewards.baseCashbackPct}%`;
+  const cbB = isFieldUnverified(cardB, "cashback")
+    ? locale === "zh"
+      ? "待核验"
+      : "TBD"
+    : `${cardB.rewards.baseCashbackPct}%`;
+
+  const { verdict, faqs } = buildComparePairSummary(cardA, cardB, locale);
   const breadcrumb = buildBreadcrumbSchema([
     { name: locale === "zh" ? "首页" : "Home", url: localePath(locale, "/") },
     {
@@ -90,10 +117,19 @@ export default async function ComparePairPage({
       url: localePath(locale, `/compare/${pair}`),
     },
   ]);
+  const itemList = buildItemListSchema({
+    name: `${cardA.name} vs ${cardB.name}`,
+    url: localePath(locale, `/compare/${pair}`),
+    items: [
+      { name: cardA.name, url: localePath(locale, `/cards/${cardA.slug}`) },
+      { name: cardB.name, url: localePath(locale, `/cards/${cardB.slug}`) },
+    ],
+  });
+  const faqSchema = buildFaqSchema(faqs);
 
   return (
     <div className="mx-auto max-w-6xl px-3.5 py-4 sm:px-6 sm:py-6 space-y-6 sm:space-y-8 min-w-0">
-      <JsonLd data={breadcrumb} />
+      <JsonLd data={[breadcrumb, itemList, faqSchema]} />
       <section className="rounded-2xl lg-backdrop-hero p-4 sm:p-6 space-y-3">
         <div>
           <Link
@@ -115,15 +151,42 @@ export default async function ComparePairPage({
 
         <p className="max-w-3xl text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
           {locale === "en"
-            ? `${cardA.name} (${cardA.rewards.baseCashbackPct}% base cashback, ${feeA.toFixed(1)}% combined conv+FX) versus ${cardB.name} (${cardB.rewards.baseCashbackPct}% base cashback, ${feeB.toFixed(1)}% combined conv+FX). Compare real-world terms below.`
-            : `${cardA.name}（基础返现 ${cardA.rewards.baseCashbackPct}%，综合兑换+换汇 ${feeA.toFixed(1)}%）与 ${cardB.name}（基础返现 ${cardB.rewards.baseCashbackPct}%，综合兑换+换汇 ${feeB.toFixed(1)}%）核心条款与资料对比。`}
+            ? `${cardA.name} (${cbA} base cashback, ${feeA} combined conv+FX) versus ${cardB.name} (${cbB} base cashback, ${feeB} combined conv+FX). Compare real-world terms below.`
+            : `${cardA.name}（基础返现 ${cbA}，综合兑换+换汇 ${feeA}）与 ${cardB.name}（基础返现 ${cbB}，综合兑换+换汇 ${feeB}）核心条款与资料对比。`}
         </p>
+
+        <div className="aeo-tldr max-w-3xl rounded-xl border border-emerald-500/20 bg-emerald-500/[0.06] px-3.5 py-2.5 text-xs sm:text-sm leading-relaxed text-zinc-800 dark:text-zinc-200">
+          <span className="font-bold text-emerald-700 dark:text-emerald-400 mr-1.5">
+            {locale === "zh" ? "核心对比结论：" : "Quick Verdict:"}
+          </span>
+          {verdict}
+        </div>
       </section>
 
       <CompareClient
         initialCards={[toCompareCardItem(cardA), toCompareCardItem(cardB)]}
         locale={locale}
       />
+
+      <section className="rounded-2xl surface-card p-4 sm:p-6 space-y-3">
+        <h2 className="text-base font-bold text-zinc-950 dark:text-zinc-50">
+          {locale === "zh"
+            ? `${cardA.name} vs ${cardB.name} 常见问题`
+            : `${cardA.name} vs ${cardB.name} FAQ`}
+        </h2>
+        <div className="divide-y divide-zinc-100 dark:divide-zinc-800">
+          {faqs.map((item) => (
+            <div key={item.q} className="py-3 first:pt-0 last:pb-0">
+              <h3 className="text-sm font-bold text-zinc-900 dark:text-zinc-50">
+                {item.q}
+              </h3>
+              <p className="mt-1 text-xs sm:text-sm leading-relaxed text-zinc-600 dark:text-zinc-300">
+                {item.a}
+              </p>
+            </div>
+          ))}
+        </div>
+      </section>
     </div>
   );
 }

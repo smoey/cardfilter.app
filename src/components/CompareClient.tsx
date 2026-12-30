@@ -36,7 +36,7 @@ import { UI_COPY, localePath } from "@/lib/i18n";
 import { comparePath } from "@/lib/compare-path";
 import { EASE_OUT_EXPO } from "@/lib/motion";
 import { getAffiliateLink } from "@/config/affiliates";
-import { toast } from "@/components/liquid-glass/glass-toast";
+import { toast } from "@/lib/toast";
 import { AnimatedCopyButton } from "./AnimatedCopyButton";
 import { CardVisual, type CardVisualData } from "./CardVisual";
 import { CalculatorCard, CardPreview } from "./CalculatorCard";

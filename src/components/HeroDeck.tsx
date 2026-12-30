@@ -33,7 +33,20 @@ export function HeroDeck({ cards, locale }: { cards: Preview[]; locale: Locale }
         <div className={styles.orbit} aria-hidden="true" />
         {cards.map((card, i) => {
           const position = (i - index + cards.length) % cards.length;
-          const face = <Image src={card.artwork} alt="" width={640} height={404} priority={position === 0} draggable={false} />;
+          const isPrimary = position === 0;
+          const face = (
+            <Image
+              src={card.artwork}
+              alt={isPrimary ? `${card.name} — ${card.network} card` : ""}
+              width={640}
+              height={404}
+              sizes="(max-width: 768px) 85vw, 440px"
+              priority={isPrimary}
+              fetchPriority={isPrimary ? "high" : "low"}
+              loading={isPrimary ? undefined : "lazy"}
+              draggable={false}
+            />
+          );
           return (
             <div key={card.slug} className={styles.card} data-position={position}>
               {position === 0 ? (

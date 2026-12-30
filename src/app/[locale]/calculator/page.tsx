@@ -2,7 +2,11 @@ import { calculatorSeed } from "@/lib/catalog-server";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { isValidLocale, UI_COPY, localePath } from "@/lib/i18n";
-import { buildBreadcrumbSchema, buildPageMetadata } from "@/lib/seo";
+import {
+  buildBreadcrumbSchema,
+  buildPageMetadata,
+  buildToolSchema,
+} from "@/lib/seo";
 import { JsonLd } from "@/components/JsonLd";
 import { CalculatorClient } from "@/components/CalculatorClient";
 
@@ -38,10 +42,16 @@ export default async function CalculatorPage({
       url: localePath(locale, "/calculator"),
     },
   ]);
+  const appSchema = buildToolSchema({
+    name: t.title,
+    description: t.subtitle,
+    url: localePath(locale, "/calculator"),
+    locale,
+  });
 
   return (
     <div className="mx-auto max-w-6xl px-3.5 py-4 sm:px-6 sm:py-6 space-y-6 sm:space-y-8 min-w-0">
-      <JsonLd data={breadcrumb} />
+      <JsonLd data={[breadcrumb, appSchema]} />
       <section className="rounded-2xl lg-backdrop-hero p-4 sm:p-6 space-y-2">
         <div className="inline-flex items-center gap-2 text-[11px] font-medium text-zinc-500 dark:text-zinc-400">
           <span className="inline-flex h-1.5 w-1.5 rounded-full bg-emerald-500" />

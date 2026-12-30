@@ -3,12 +3,17 @@ import type { NextRequest } from "next/server";
 import { SITE_CONFIG } from "@/config/site";
 import { getCardBySlug, CRYPTO_CARDS } from "@/data/cards";
 import { getGuideBySlug } from "@/data/guides";
+import { getScenarioBySlug } from "@/data/scenarios";
+import { TOOLS_CATALOG } from "@/data/tools";
+import { isFieldUnverified } from "@/lib/card-catalog";
+import { sections, topics, type Section } from "@/lib/explore";
 import { BrandMark } from "@/components/BrandMark";
 
 export async function GET(req: NextRequest) {
   const { searchParams } = req.nextUrl;
   const type = searchParams.get("type") ?? "default";
   const slug = searchParams.get("slug") ?? "";
+  const sectionParam = searchParams.get("section") ?? "";
 
   let eyebrow = SITE_CONFIG.domain;
   let heading = `Compare ${CRYPTO_CARDS.length}+ Global Cards`;
@@ -16,13 +21,16 @@ export async function GET(req: NextRequest) {
     "True FX & Conversion Fees · Net Cashback Calculator · AI Billing Matrix";
   let pills: string[] = [
     `${CRYPTO_CARDS.length} Cards`,
-    "EN / 中文 Global",
+    "EN / ZH Global",
     "CardFilter",
   ];
 
   if (type === "card" && slug) {
     const card = getCardBySlug(slug);
     if (card) {
+      const fxUnv = isFieldUnverified(card, "fx");
+      const cbUnv = isFieldUnverified(card, "cashback");
+      const annUnv = isFieldUnverified(card, "annualFee");
       const fx = (
         card.fees.cryptoConversionPct + card.fees.fxNonUsdPct
       ).toFixed(1);
@@ -32,9 +40,11 @@ export async function GET(req: NextRequest) {
       heading = card.name;
       subline = card.summary.en.slice(0, 140);
       pills = [
-        `Cashback ${card.rewards.baseCashbackPct}%–${card.rewards.maxCashbackPct}%`,
-        `Conv+FX ${fx}%`,
-        `Annual ${annual}`,
+        cbUnv
+          ? "Cashback TBD"
+          : `Cashback ${card.rewards.baseCashbackPct}%–${card.rewards.maxCashbackPct}%`,
+        fxUnv ? "Conv+FX TBD" : `Conv+FX ${fx}%`,
+        annUnv ? "Annual TBD" : `Annual ${annual}`,
         card.verifiedAt ? `Reviewed ${card.verifiedAt}` : "Review pending",
       ];
     }
@@ -48,6 +58,71 @@ export async function GET(req: NextRequest) {
         "CardFilter Research Desk",
         `${guide.relatedCards.length} Cards Referenced`,
       ];
+    }
+  } else if (type === "compare" && slug) {
+    const [aSlug, bSlug] = slug.split("-vs-");
+    const cardA = aSlug ? getCardBySlug(aSlug) : undefined;
+    const cardB = bSlug ? getCardBySlug(bSlug) : undefined;
+    if (cardA && cardB) {
+      const feeA = isFieldUnverified(cardA, "fx")
+        ? "TBD"
+        : `${(cardA.fees.cryptoConversionPct + cardA.fees.fxNonUsdPct).toFixed(1)}%`;
+      const feeB = isFieldUnverified(cardB, "fx")
+        ? "TBD"
+        : `${(cardB.fees.cryptoConversionPct + cardB.fees.fxNonUsdPct).toFixed(1)}%`;
+      const cbA = isFieldUnverified(cardA, "cashback")
+        ? "TBD"
+        : `${cardA.rewards.baseCashbackPct}%`;
+      const cbB = isFieldUnverified(cardB, "cashback")
+        ? "TBD"
+        : `${cardB.rewards.baseCashbackPct}%`;
+      eyebrow = "Head-to-Head Comparison · 2026 Audit";
+      heading = `${cardA.name} vs ${cardB.name}`;
+      subline = `Side-by-side fees, cashback caps, custody model & AI subscription compatibility.`;
+      pills = [
+        `${cardA.name}: ${cbA} / ${feeA} FX`,
+        `${cardB.name}: ${cbB} / ${feeB} FX`,
+      ];
+    }
+  } else if (type === "scenario" && slug) {
+    const scenario = getScenarioBySlug(slug);
+    if (scenario) {
+      const count = CRYPTO_CARDS.filter(
+        (c) => c.status === "active" && c.scenarios.includes(scenario.slug)
+      ).length;
+      eyebrow = `Use-Case Ranking · ${count} Active Cards`;
+      heading = scenario.title.en.slice(0, 86);
+      subline = scenario.description.en.slice(0, 145);
+      pills = [scenario.shortLabel.en, `${count} Active Picks`, "CardFilter"];
+    }
+  } else if (type === "explore" && sectionParam in sections) {
+    const section = sectionParam as Section;
+    const topicLabel =
+      slug && Object.hasOwn(topics[section], slug)
+        ? topics[section][slug][0]
+        : null;
+    eyebrow = `${sections[section][0]} · ${SITE_CONFIG.domain}`;
+    heading = topicLabel
+      ? `${topicLabel} — ${sections[section][0]}`
+      : sections[section][0];
+    subline =
+      section === "merchants"
+        ? "Recorded merchant billing compatibility across active crypto & global cards."
+        : section === "countries"
+          ? "Regional availability & KYC eligibility across 630+ tracked global cards."
+          : "Transparent first-year net reward & lowest total fee rankings ($1,700/mo benchmark).";
+    pills = [
+      `${CRYPTO_CARDS.filter((c) => c.status === "active").length} Active Cards`,
+      "Audited Catalog",
+      "CardFilter",
+    ];
+  } else if (type === "tool" && slug) {
+    const tool = TOOLS_CATALOG.find((t) => t.slug === slug);
+    if (tool) {
+      eyebrow = "Free Interactive Finance Tool";
+      heading = tool.title.en;
+      subline = tool.description.en.slice(0, 150);
+      pills = ["Instant Calculation", "No Login Required", "CardFilter"];
     }
   }
 

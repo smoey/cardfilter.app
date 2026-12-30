@@ -18,18 +18,21 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { locale } = await params;
   if (!isValidLocale(locale)) return {};
-  return buildPageMetadata({
-    locale,
-    path: "/favorites",
-    title:
-      locale === "zh"
-        ? "我的卡包（免登录本地收藏）"
-        : "My Wallet & Favorites (No Login Required)",
-    description:
-      locale === "zh"
-        ? "免登录本地保存你关注的加密卡与 U 卡，支持一键横向对比与分享链接跨设备同步。"
-        : "Bookmark crypto cards locally in your browser without logging in. Compare saved cards side-by-side or sync via share link.",
-  });
+  return {
+    ...buildPageMetadata({
+      locale,
+      path: "/favorites",
+      title:
+        locale === "zh"
+          ? "我的卡包（免登录本地收藏）"
+          : "My Wallet & Favorites (No Login Required)",
+      description:
+        locale === "zh"
+          ? "免登录本地保存你关注的加密卡与 U 卡，支持一键横向对比与分享链接跨设备同步。"
+          : "Bookmark crypto cards locally in your browser without logging in. Compare saved cards side-by-side or sync via share link.",
+    }),
+    robots: { index: false, follow: true },
+  };
 }
 
 export default async function FavoritesPage({

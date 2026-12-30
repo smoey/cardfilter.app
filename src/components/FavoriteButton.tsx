@@ -6,7 +6,7 @@ import { track } from "@/lib/events";
 import type { Locale } from "@/types/card";
 import { useFavorites } from "@/hooks/useFavorites";
 import { IconBookmark } from "@/components/icons/CardFilterIcons";
-import { toast } from "@/components/liquid-glass/glass-toast";
+import { toast } from "@/lib/toast";
 import { EASE_OUT_EXPO, SPRING_POP } from "@/lib/motion";
 
 interface FavoriteButtonProps {

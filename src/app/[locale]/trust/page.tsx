@@ -1,8 +1,14 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { CRYPTO_CARDS as cards } from "@/data/cards";
+import { getCatalogStats } from "@/lib/card-catalog";
 import { isValidLocale, localePath } from "@/lib/i18n";
-import { buildPageMetadata } from "@/lib/seo";
+import {
+  buildBreadcrumbSchema,
+  buildDatasetSchema,
+  buildPageMetadata,
+} from "@/lib/seo";
+import { JsonLd } from "@/components/JsonLd";
 
 type Props = { params: Promise<{ locale: string }> };
 export async function generateMetadata({ params }: Props) {
@@ -22,6 +28,21 @@ export default async function Page({ params }: Props) {
   const { locale } = await params;
   if (!isValidLocale(locale)) notFound();
   const t = (en: string, zh: string) => (locale === "zh" ? zh : en);
+  const stats = getCatalogStats(cards);
+  const latestCardDate = cards.reduce(
+    (max, c) => (c.verifiedAt && c.verifiedAt > max ? c.verifiedAt : max),
+    "2026-12-01"
+  );
+  const breadcrumb = buildBreadcrumbSchema([
+    { name: t("Home", "首页"), url: localePath(locale, "/") },
+    { name: t("Data & methodology", "数据核验方法"), url: localePath(locale, "/trust") },
+  ]);
+  const dataset = buildDatasetSchema(locale, {
+    totalCards: stats.totalCards,
+    activeCards: stats.activeCards,
+    totalIssuers: stats.totalIssuers,
+    lastUpdated: latestCardDate,
+  });
   const sections = [
     [
       t("Issuer links", "发卡方资料"),
@@ -61,6 +82,7 @@ export default async function Page({ params }: Props) {
   ];
   return (
     <div className="mx-auto max-w-4xl space-y-5 px-4 py-8">
+      <JsonLd data={[breadcrumb, dataset]} />
       <h1 className="text-3xl font-bold tracking-tight">
         {t("Data & methodology", "数据核验方法")}
       </h1>

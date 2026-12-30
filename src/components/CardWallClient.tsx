@@ -38,7 +38,7 @@ import { useFavorites } from "@/hooks/useFavorites";
 import { CardVisual } from "./CardVisual";
 import { CardStatusBadge, CnEligibilityBadge } from "./StatusPill";
 import { FavoriteButton } from "./FavoriteButton";
-import { toast } from "@/components/liquid-glass/glass-toast";
+import { toast } from "@/lib/toast";
 
 import { WALL_PAGE_SIZE as PAGE_SIZE, byVolume } from "@/lib/card-catalog";
 import { useCatalog, CatalogStatus, type CatalogSeed } from "./CatalogLoader";
@@ -674,7 +674,7 @@ export function CardWallClient({
         </div>
       ) : (
       <div className="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3">
-        {visibleCards.map((card) => {
+        {visibleCards.map((card, idx) => {
           const isSelected = selectedSlugs.includes(card.slug);
           const affiliate = getAffiliateLink(card.slug, card);
           const combinedFx = card.fees.cryptoConversionPct + card.fees.fxNonUsdPct;
@@ -683,6 +683,8 @@ export function CardWallClient({
             <article
               key={card.slug}
               className={`group flex min-w-0 flex-col rounded-2xl p-3.5 sm:p-4 surface-card-interactive ${
+                idx >= 6 ? "cv-auto " : ""
+              }${
                 isSelected
                   ? "ring-2 ring-emerald-500/70 dark:ring-emerald-400/70"
                   : ""
@@ -690,6 +692,7 @@ export function CardWallClient({
             >
               {/* Visual Card Artwork (concentric 12px radius inside 16px card) */}
               <Link
+                prefetch={false}
                 href={`${localePath(locale, `/cards/${card.slug}`)}`}
                 className="block w-full min-w-0 transition-transform duration-200 ease-[cubic-bezier(0.2,0,0,1)] group-hover:-translate-y-0.5 active:scale-[0.985]"
               >
@@ -723,6 +726,7 @@ export function CardWallClient({
               <div className="mt-2.5 min-w-0">
                 <div className="flex items-baseline justify-between gap-2 min-w-0">
                   <Link
+                    prefetch={false}
                     href={`${localePath(locale, `/cards/${card.slug}`)}`}
                     className="truncate text-[15px] font-bold text-zinc-950 dark:text-zinc-50 hover:text-emerald-600 dark:hover:text-emerald-400 transition-colors"
                   >
@@ -858,6 +862,7 @@ export function CardWallClient({
                 </button>
 
                 <Link
+                  prefetch={false}
                   href={`${localePath(locale, `/cards/${card.slug}`)}`}
                   className="inline-flex h-8 items-center justify-center rounded-lg border border-zinc-200 dark:border-zinc-800 px-2.5 text-xs font-medium text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-[background-color,transform] duration-150 active:scale-[0.97] shrink-0"
                 >
