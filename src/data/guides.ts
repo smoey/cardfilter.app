@@ -1927,6 +1927,168 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
       },
     ],
   },
+  {
+    slug: "crypto-card-january-2027-effective-dates-tria-cashi-zen-kast",
+    category: "fee-audit",
+    publishedAt: "2026-12-31",
+    updatedAt: "2026-12-31",
+    readMinutes: 9,
+    title: {
+      en: "The January 2027 Effective-Date Calendar: Tria's New Cashback Terms Start 1 January but Claims Wait Until May and June, Cashi's Free Card Upgrade Ends 31 January, ZEN Moves Its Crypto Margin Into a Visible Fee on 15 February, and KAST Points Are Already Gone",
+      zh: "2027 年 1 月生效日历：Tria 新返现条款 1 月 1 日生效、领取却要等到 5 月和 6 月，Cashi 免费换卡 1 月 31 日截止，ZEN 2 月 15 日把加密价差挪进可见费率，KAST 积分已经结束",
+    },
+    description: {
+      en: "Checked on 31 December 2026 against official pages: Tria's updated card rewards page (28 December 2026) takes effect for purchases on or after 1 January 2027 UTC, keeping Lite 1.5% on the first $1,000 a month, Pro 4.5% on the first $1,000 and Max 6% on the first $2,000, but cashback on September 2026 to February 2027 spending is only expected to be claimable on or before 30 June 2027, in a 30-day window, with an active card and membership. Cashi holders can upgrade to its new card free until 31 January 2027; old cards are deactivated for payments on 1 February and a new card then costs $5, while non-USD conversion is 1% and the new monthly limit can be set up to $20,000. ZEN.COM says that from 15 February 2027 the margin previously built into crypto top-up and transfer exchange rates becomes a separately shown payment fee, and its new individual pricing is effective 13 February 2027. KAST Points earning already ended on 30 November 2026, leaving USD cashback of 1.5% to 3% by tier. The lesson for 2027 is to price the effective date, the claim date and the expiry date, not just the headline rate.",
+      zh: "2026 年 12 月 31 日对照官方页面核查：Tria 更新后的卡奖励页（2026 年 12 月 28 日）对 2027 年 1 月 1 日 UTC 起的消费生效，Lite 每月首 $1,000 返 1.5%、Pro 首 $1,000 返 4.5%、Max 首 $2,000 返 6% 不变，但 2026 年 9 月至 2027 年 2 月消费的返现预计最迟 2027 年 6 月 30 日才开放领取、窗口 30 天，且领取时须有有效卡与会员。Cashi 持卡人可在 2027 年 1 月 31 日前免费升级新卡；旧卡 2 月 1 日起停付，之后新卡 $5，非美元兑换费 1%，新卡月限额最高可设 $20,000。ZEN.COM 称 2027 年 2 月 15 日起，此前藏在加密充值与转账汇率里的价差将变成单独显示的支付费，其新个人费率表 2027 年 2 月 13 日生效。KAST 积分赚取已于 2026 年 11 月 30 日结束，只剩按档 1.5% 至 3% 的美元返现。2027 年的教训是：给生效日、领取日与到期日定价，不只给头条费率定价。",
+    },
+    tldr: {
+      en: "Four dated changes frame the first weeks of 2027. Tria: new cashback terms from 1 January 2027 UTC, rates unchanged at the top line (Lite 1.5%/$1,000, Pro 4.5%/$1,000, Max 6%/$2,000 a month, then 0.5% to 1% above the cap), but payout is deferred and conditional — June to August 2026 spending claimable on or before 31 May 2027, September 2026 to February 2027 on or before 30 June 2027, each in an expected 30-day window, unclaimed cashback lapses, and dates are expressly tentative and may move even for cashback already earned. Cashi: free upgrade to the new card until 31 January 2027, old card deactivated 1 February, $5 thereafter, balance untouched, refunds to balance, 1% non-USD conversion, up to five cards at $5 per extra card, monthly limit up to $20,000. ZEN.COM: new individual pricing effective 13 February 2027, and from 15 February the crypto margin moves out of the exchange rate into a separately shown payment fee — trackers reading the official price list put crypto top-up at 2.5% on Good and 2% on other plans from that date, versus 1% and 0.5% plus an undisclosed in-rate margin before; ZEN's own help page confirms the mechanism and date, so compare total cost, not the fee line alone. KAST: Points earning ended 30 November 2026 and its membership page no longer lists Points; USD cashback remains 1.5% on the first $2,000 (Standard, free), 2% on the first $10,000 (Premium, $1,000 a year) and 3% on the first $40,000 (Private, $10,000 a year) per multiple consistent readings of KAST pages. None of this confirms mainland China eligibility for any of the four — treat that as unconfirmed unless dated official terms for your residence say otherwise.",
+      zh: "四个带日期的变化框定 2027 年最初几周。Tria：新返现条款 2027 年 1 月 1 日 UTC 起生效，头条费率不变（Lite 1.5%/$1,000、Pro 4.5%/$1,000、Max 6%/$2,000 每月，超上限后 0.5% 至 1%），但发放被推迟且附条件——2026 年 6 至 8 月消费最迟 2027 年 5 月 31 日开放领取，2026 年 9 月至 2027 年 2 月最迟 2027 年 6 月 30 日，各为预计 30 天窗口，未领取返现作废，且日期明示为暂定、即使已赚返现也可变动。Cashi：2027 年 1 月 31 日前免费升级新卡，旧卡 2 月 1 日停付，之后 $5，余额不动，退款回余额，非美元兑换 1%，最多五张卡、额外每张 $5，月限额最高 $20,000。ZEN.COM：新个人费率表 2027 年 2 月 13 日生效，2 月 15 日起加密价差从汇率中移出、变成单独显示的支付费——读取官方价目表的追踪站称该日起加密充值 Good 档 2.5%、其他档 2%，此前为 1% 与 0.5% 加未披露的汇率内价差；ZEN 自己的帮助页确认机制与日期，因此比较总成本、不要只看费率行。KAST：积分赚取 2026 年 11 月 30 日结束，会员页已不再列积分；美元返现仍为首 $2,000 返 1.5%（Standard，免费）、首 $10,000 返 2%（Premium，$1,000/年）、首 $40,000 返 3%（Private，$10,000/年），据对 KAST 页面的多家一致读取。这四项都不确认中国大陆资格——除非针对你居住地的带日期官方条款另有说明，否则视为未确认。",
+    },
+    relatedCards: [
+      "tria-signature",
+      "cashi-card",
+      "kast-card",
+    ],
+    sections: [
+      {
+        heading: {
+          en: "Tria: the rate survives 1 January, the money does not arrive until mid-2027",
+          zh: "Tria：费率熬过 1 月 1 日，钱却要到 2027 年年中才来",
+        },
+        paragraphs: {
+          en: [
+            "Tria's card rewards page, last updated 28 December 2026 and effective from 1 January 2027 at 00:00 UTC, is the cleanest example of why an effective date is a price term. Purchases before that instant stay under the previous cashback terms (last updated 18 November 2026); purchases on or after it fall under the new page, for all users. The headline rates are unchanged: Lite earns 1.5% on eligible spend up to a $1,000 monthly base cap and 0.5% above it, Pro 4.5% up to $1,000 then 1%, Max 6% up to $2,000 then 1%, with trading badges and offers able to lift the total to at most 10%, and Tria Travel bookings other than flights earning the tier rate outside the monthly cap. All dates are UTC and the purchase date is the day you use the card, even if the merchant processes it later — a New Year's Eve purchase in a timezone ahead of UTC can therefore sit in a different terms regime from the one your receipt suggests.",
+            "The payout calendar is where the economics change. Cashback on 1 June to 31 August 2026 purchases is expected to be ready to claim on or before 31 May 2027; 1 September 2026 to 28 February 2027 on or before 30 June 2027; missed Season 2 cashback (February to May 2026, eligible users) also on or before 30 June 2027; and 1 March to 31 August 2027 spending on or before 30 December 2027. Each payout is expected to stay open 30 days, you must hold an active card and an active membership when you claim, unclaimed cashback lapses, and it is counted in US dollars and paid as card balance or USD stablecoins as shown in the app. Tria's 28 December roadmap adds three extra months of membership for existing active members and anyone joining or renewing on or before 31 January 2027, with dates and extensions to appear in the app between 28 December 2026 and 10 January 2027 — helpful, but it also means the claim condition is partly a retention condition. A 6% rate claimed four to ten months later, only if you are still a member and catch a 30-day window, is not the same product as 6% credited at settlement, and should not be compared as if it were.",
+          ],
+          zh: [
+            "Tria 的卡奖励页最后更新于 2026 年 12 月 28 日、自 2027 年 1 月 1 日 00:00 UTC 起生效，是「生效日就是价格条款」最干净的例子。此刻之前的消费留在旧返现条款下（最后更新 2026 年 11 月 18 日）；此刻起的消费适用新页，对所有用户。头条费率不变：Lite 合资格消费每月基础上限 $1,000 内返 1.5%、超出后 0.5%，Pro $1,000 内 4.5%、其后 1%，Max $2,000 内 6%、其后 1%，交易徽章与活动可把总费率最高抬到 10%，机票以外的 Tria Travel 预订按档位费率返现且不占月上限。所有日期为 UTC，消费日是你用卡那天、即使商家晚些处理——因此在 UTC 以东时区的除夕消费，可能落在与收据暗示不同的条款 regime 里。",
+            "发放日历才是经济性改变之处。2026 年 6 月 1 日至 8 月 31 日消费的返现预计最迟 2027 年 5 月 31 日开放领取；2026 年 9 月 1 日至 2027 年 2 月 28 日最迟 2027 年 6 月 30 日；错过的 Season 2 返现（2026 年 2 至 5 月，合资格用户）同样最迟 2027 年 6 月 30 日；2027 年 3 月 1 日至 8 月 31 日消费最迟 2027 年 12 月 30 日。每轮发放预计开放 30 天，领取时须持有有效卡与有效会员，未领取返现作废，返现以美元计、按 App 显示以卡余额或美元稳定币发放。Tria 12 月 28 日路线图还为现有活跃会员及 2027 年 1 月 31 日前加入或续费者加三个月会员，日期与延期将于 2026 年 12 月 28 日至 2027 年 1 月 10 日间出现在 App 中——有帮助，但也意味着领取条件部分是留存条件。四到十个月后、仅当你仍是会员并赶上 30 天窗口才领取的 6%，与结算时入账的 6% 不是同一产品，不应等同比较。",
+          ],
+        },
+      },
+      {
+        heading: {
+          en: "Tentative dates are a term, not a footnote",
+          zh: "暂定日期是条款，不是脚注",
+        },
+        paragraphs: {
+          en: [
+            "Read the small print as part of the offer. Tria's page states the expected claim dates are tentative and may change, that final dates will be shown on the platform, and that payout dates may change at any time, including for cashback already earned; rate and limit changes, by contrast, apply only to purchases on or after the change date. That asymmetry — your earning rate is fixed at purchase, their payment date is not — is the single most important sentence in the document for anyone valuing accrued rewards. It does not make the programme dishonest; it makes accrued-but-unclaimed cashback a receivable from a private company, with counterparty and policy risk, not a balance. Size it accordingly, set a reminder for each expected window rather than trusting notifications, and check the app in January for the reflected dates Tria promised by 10 January 2027.",
+            "Eligibility needs the same discipline. Tria's help centre lists identity documents by country, including Chinese documents, but a document table is not a statement that residents of mainland China can open or keep a card, and we found no dated official eligibility list confirming that on 31 December 2026; treat mainland eligibility as unconfirmed and verify in the app's own KYC flow and terms for your residence before funding anything. The same caution applies in reverse to membership pricing: the rewards page sets rates and caps but the membership fee you pay to earn them lives elsewhere, so the net return on Pro or Max cannot be computed from the rewards page alone. Never use borrowed identities, fabricated address proof or another person's documents to pass KYC or regional checks — a deferred reward is never worth converting a product limitation into personal legal exposure.",
+          ],
+          zh: [
+            "把小字当作报价的一部分读。Tria 页面称预计领取日期为暂定、可能变动，最终日期将在平台显示，且发放日期可随时变动、包括已赚返现；相比之下，费率与上限变更只适用于变更日及之后的消费。这种不对称——你的赚取费率在消费时锁定、他们的付款日不锁定——是整份文件对任何给已累积奖励估值的人最重要的一句。它不使项目不诚实；它使已累积未领取返现成为对一家私人公司的应收款，带对手方与政策风险，不是余额。据此控制规模，为每个预计窗口设提醒、不要只信通知，并在 1 月检查 App 中 Tria 承诺 2027 年 1 月 10 日前反映的日期。",
+            "资格需要同样的纪律。Tria 帮助中心按国家列身份文件、包括中国文件，但文件表不是中国大陆居民可开卡或保卡的声明，我们在 2026 年 12 月 31 日未找到确认此事的带日期官方资格名单；把大陆资格视为未确认，入金前在 App 自己的 KYC 流程与针对你居住地的条款中核实。同样的谨慎反向适用于会员定价：奖励页定费率与上限，但你为赚取它们支付的会员费在别处，因此 Pro 或 Max 的净回报无法仅从奖励页算出。永远不要用借用身份、伪造住址证明或他人证件通过 KYC 或地区审查——一笔延期奖励永远不值得把产品限制变成个人法律风险。",
+          ],
+        },
+      },
+      {
+        heading: {
+          en: "Cashi: a free upgrade with a hard stop on 1 February",
+          zh: "Cashi：免费升级，2 月 1 日硬停",
+        },
+        paragraphs: {
+          en: [
+            "Cashi's deadline is operational rather than financial, which makes it easier to miss. Its help centre (upgrade article updated 27 November 2026, fees article updated 9 December 2026, both read 31 December 2026) says existing cardholders can upgrade to the new Cashi card free until 31 January 2027 by tapping the upgrade message in the app and updating a few details; first-time customers get the new card straight away. The new card has a new number, expiry and CVV, the old details stop working as soon as the new card is ready, and the balance does not move. If you do not upgrade, on 1 February 2027 Cashi deactivates the old card for payments — only card payments stop — refunds from old-card purchases still land in your Cashi balance, and from 1 February a new card costs $5. Every saved subscription, wallet token and merchant credential therefore needs updating at upgrade, not at the deadline, and anyone travelling in late January should upgrade early enough to test the new details.",
+            "The fee sheet around that deadline is refreshingly short: no monthly or inactivity fee, no minimum balance to keep the card but $5 in cash balance to activate, 0% conversion on USD spending and 1% when paying in another currency, up to five cards with each extra card $5 and the $5 spending credit returned only on the first card, a self-set monthly spending limit on the new card up to $20,000, and a $50 dispute fee — asking the merchant for a refund is free, which is the right order of operations. Two gaps matter. First, the public help pages do not name the issuing partner, so the issuer of record and its jurisdiction remain unconfirmed from official public pages. Second, eligibility: Cashi's USD-account article (updated 23 December 2026) lists China among countries where that account does not work for residents, which is an account rule, not by itself a card-eligibility statement; we found no dated official card-eligibility list confirming mainland China residents on 31 December 2026, so treat card eligibility there as unconfirmed rather than inferring it either way.",
+          ],
+          zh: [
+            "Cashi 的截止日是运营性的而非财务性的，因此更容易错过。其帮助中心（升级文 2026 年 11 月 27 日更新、费率文 12 月 9 日更新，均于 12 月 31 日读取）称现有持卡人可在 2027 年 1 月 31 日前在 App 点升级提示、更新几项信息免费升级新卡；首次客户直接拿到新卡。新卡有新卡号、有效期与 CVV，新卡就绪后旧信息立即停用，余额不动。若不升级，2027 年 2 月 1 日 Cashi 停用旧卡支付——只停卡支付——旧卡消费退款仍进 Cashi 余额，2 月 1 日起新卡 $5。因此每个已保存订阅、钱包令牌与商家凭证都要在升级时更新、不是在截止日，1 月下旬出行的人应提前升级并测试新信息。",
+            "该截止日周围的费率表难得简短：无月费或不活跃费，保卡无最低余额但激活需现金余额 $5，美元消费兑换 0%、其他币种支付 1%，最多五张卡、额外每张 $5 且 $5 消费抵扣只返首卡，新卡自设月消费限额最高 $20,000，争议费 $50——向商家要退款免费，这是正确的操作顺序。两个缺口重要。第一，公开帮助页未点名发卡伙伴，因此备案发卡方及其司法辖区从官方公开页仍属未确认。第二，资格：Cashi 的美元账户文（2026 年 12 月 23 日更新）把中国列入该账户对居民不可用的国家，这是账户规则、本身不是卡资格声明；我们在 2026 年 12 月 31 日未找到确认中国大陆居民卡资格的带日期官方名单，因此把那里卡资格视为未确认、不要双向推断。",
+          ],
+        },
+      },
+      {
+        heading: {
+          en: "ZEN.COM: the margin moves into the open on 15 February — compare totals",
+          zh: "ZEN.COM：价差 2 月 15 日走到明处——比较总成本",
+        },
+        paragraphs: {
+          en: [
+            "ZEN.COM's change is the mirror image of Tria's: not a later payment, but a more visible price. Its EU help centre article on the 15 December 2026 terms and pricing email, read 31 December 2026, states that until now ZEN's margin on crypto top-ups and transfers was included in the exchange rate, and from 15 February 2027 it becomes part of the payment fee and is shown as a separate amount, so the exchange rate no longer includes the margin; before confirming, the app shows ZEN's payment fee and the crypto service provider's exchange rate with their fee next to the rate, and the exact fee depends on asset, network and account terms, with the new fees in the updated pricing. The new individual pricing document itself is effective 13 February 2027. Trackers reading that official price list report crypto top-up moving to 2.5% on the free Good plan and 2% on Better, Best and Zen from 15 February, versus 1% and 0.5% before plus the undisclosed in-rate margin, and crypto transfers out rising into a 1.5% to 4% range; treat those percentages as tracker-read from the official schedule until you see them in your own app, because ZEN prices by entity and plan.",
+            "The analytical point is that a fee line can rise while total cost falls, stays flat or rises — you cannot tell from the line alone, because the old comparator hid part of its price in the rate. The correct test from 15 February is a like-for-like quote: same asset, same amount, same minute, comparing fiat credited per unit of crypto across ZEN and alternatives, including provider fee and network. ZEN also adds, in the same update round, a single-use card for unfamiliar online shops (free on Better, Best and Zen, with plan-specific refresh counts), higher weekday fee-free exchange allowances on Good (€1,400 a month, from €1,000) and Better (€4,000, from €3,000) from 15 December 2026, and a €2.99 monthly inactive-account fee after 12 months without activity on no-fee plans such as Good, capped at the balance and waived at zero balance, with 30 days' warning. Entity matters for eligibility: the crypto features and pricing above are the Lithuanian e-money institution's (UAB ZEN.COM) world, the UK and Singapore entities operate separately, and nothing in the pages read confirms mainland China residence eligibility — unconfirmed, verify for your residence and entity before relying on any figure here.",
+          ],
+          zh: [
+            "ZEN.COM 的变化是 Tria 的镜像：不是更晚付款，而是更可见的价格。其欧盟帮助中心关于 2026 年 12 月 15 日条款与定价邮件的文章（12 月 31 日读取）称，此前 ZEN 在加密充值与转账上的价差包含在汇率里，2027 年 2 月 15 日起它成为支付费的一部分、单独显示，汇率不再包含价差；确认前，App 显示 ZEN 的支付费与加密服务商汇率及其费率旁的费用，确切费用取决于资产、网络与账户条款，新费用在更新定价中。新个人定价文件本身 2027 年 2 月 13 日生效。读取该官方价目表的追踪站称，2 月 15 日起加密充值免费 Good 档升至 2.5%、Better、Best 与 Zen 档 2%，此前为 1% 与 0.5% 加未披露的汇率内价差，加密转出升入 1.5% 至 4% 区间；把这些百分比视为追踪站从官方表读取，直到你在自己 App 看到，因为 ZEN 按实体与套餐定价。",
+            "分析要点是：费率行可以上升而总成本下降、持平或上升——仅从该行看不出，因为旧对照把部分价格藏在汇率里。2 月 15 日起正确的测试是同类报价：同一资产、同一金额、同一分钟，比较 ZEN 与替代方案每单位加密资产到账法币，含服务商费与网络费。ZEN 在同一轮更新中还增加面向不熟悉网店的一次性卡（Better、Best 与 Zen 免费，刷新次数按套餐）、2026 年 12 月 15 日起 Good（每月 €1,400，原 €1,000）与 Better（€4,000，原 €3,000）工作日免额外兑换费额度提高，以及 Good 等无费套餐 12 个月无活动后每月 €2.99 不活跃账户费、上限为余额、零余额免收、提前 30 天提醒。实体对资格重要：上述加密功能与定价是立陶宛电子货币机构（UAB ZEN.COM）的世界，英国与新加坡实体分开运营，所读页面没有任何内容确认中国大陆居住资格——未确认，依赖此处任何数字前按你的居住地与实体核实。",
+          ],
+        },
+      },
+      {
+        heading: {
+          en: "KAST after Points, and the 2027 calendar to actually keep",
+          zh: "积分之后的 KAST，以及真正该留的 2027 日历",
+        },
+        paragraphs: {
+          en: [
+            "KAST is the control case: the change already happened. Points earning ended on 30 November 2026, and by a 30 December 2026 reading its membership page lists USD cashback with no KAST Points — if any comparison table still adds a Points percentage on top of KAST cashback, it is quoting a dead term. What remains, on multiple consistent readings of KAST's own pages in late 2026, is tiered USD cashback on eligible spend: Standard free at 1.5% on the first $2,000 a month, Premium at $1,000 a year for 2% on the first $10,000, Private at $10,000 a year for 3% on the first $40,000, with spending above the cap earning no further cashback at that tier. The break-even arithmetic is unforgiving: Standard's ceiling is $30 a month, so a paid tier must be justified by spend far above the free cap, by non-cashback benefits you actually use, or not at all — and non-USD spending fees, reported in a 0.5% to 1.75% range, can consume a Standard holder's entire 1.5% before any conversion spread. Mainland China eligibility was not confirmed from dated official KAST terms in this check; unconfirmed.",
+            "Put together, the first quarter of 2027 asks holders to keep four kinds of date, not one rate: effective dates (Tria terms 1 January, ZEN pricing 13 February and margin display 15 February), action deadlines (Cashi free upgrade and Tria membership extension eligibility both 31 January), deactivation dates (Cashi old cards 1 February), and claim windows (Tria in May and June, each expected to last 30 days, dates tentative). Write them into a calendar with the source page and the date you checked it, re-read the official page a week before each one because programmes revise, and keep balances sized so that a frozen programme, a missed window or a moved payout date is an inconvenience rather than a loss. Prepaid and e-money card balances are not bank deposits and are generally not deposit-insured; issuers and platforms can freeze or terminate programmes, fees and eligibility change, rewards in tokens or points are not cash, and no headline rate here is a promise of return. The cheapest card in 2027 will often be the one whose dates you actually met.",
+          ],
+          zh: [
+            "KAST 是对照案例：变化已经发生。积分赚取 2026 年 11 月 30 日结束，到 2026 年 12 月 30 日读取时其会员页列美元返现、无 KAST 积分——若任何对比表仍在 KAST 返现之上加积分百分比，它在引用已死条款。剩下的是，据 2026 年末对 KAST 自有页面的多家一致读取，按合资格消费分档的美元返现：Standard 免费、每月首 $2,000 返 1.5%，Premium $1,000/年、首 $10,000 返 2%，Private $10,000/年、首 $40,000 返 3%，超上限消费在该档不再赚返现。盈亏平衡算术毫不留情：Standard 上限每月 $30，因此付费档必须由远超免费上限的消费、你真正使用的非返现权益来证明，否则不值得——而据报 0.5% 至 1.75% 区间的非美元消费费，在任何兑换价差之前就能吃掉 Standard 持卡人全部 1.5%。本次核查未从带日期官方 KAST 条款确认中国大陆资格；未确认。",
+            "合起来，2027 年第一季度要求持卡人记四种日期、不是一个费率：生效日（Tria 条款 1 月 1 日、ZEN 定价 2 月 13 日与价差显示 2 月 15 日）、行动截止（Cashi 免费升级与 Tria 会员延期资格均为 1 月 31 日）、停用日（Cashi 旧卡 2 月 1 日）、领取窗口（Tria 在 5 月与 6 月，各预计 30 天，日期暂定）。把它们连同来源页与你核查日期写进日历，每个日期前一周重读官方页，因为项目会修订，并把余额保持在项目冻结、错过窗口或发放日移动只是麻烦而非损失的规模。预付与电子货币卡余额不是银行存款、通常不受存款保险；发卡方与平台可能冻结或终止项目，费率与资格会变，代币或积分奖励不是现金，此处任何头条费率都不是收益承诺。2027 年最便宜的卡，往往是你真正赶上其日期的那张。",
+          ],
+        },
+        bullets: {
+          en: [
+            "Tria (official rewards page updated 28 Dec 2026, read 31 Dec): new terms for purchases from 1 Jan 2027 00:00 UTC; Lite 1.5% to $1,000/mo then 0.5%, Pro 4.5% to $1,000 then 1%, Max 6% to $2,000 then 1%, total cap 10% with badges/offers. Claim on or before 31 May 2027 (Jun–Aug 2026 spend) and 30 Jun 2027 (Sep 2026–Feb 2027 spend, plus missed Season 2), expected 30-day windows, active card + membership required, unclaimed lapses, dates tentative and may move even for earned cashback. Three extra membership months for active members and joiners/renewers by 31 Jan 2027.",
+            "Cashi (official help centre, read 31 Dec 2026): free upgrade to new card until 31 Jan 2027, old card deactivated for payments 1 Feb 2027, new card $5 after that; balance untouched, refunds to balance, new number/expiry/CVV so update subscriptions. No monthly/inactivity fee, $5 activation balance, USD conversion 0%, non-USD 1%, up to 5 cards ($5 per extra), monthly limit up to $20,000, dispute $50. Issuer of record not named on public help pages; mainland card eligibility unconfirmed.",
+            "ZEN.COM (official EU help centre, read 31 Dec 2026): from 15 Feb 2027 crypto top-up/transfer margin moves out of the exchange rate into a separately shown payment fee; new individual pricing effective 13 Feb 2027. Tracker-read from official schedule: top-up 2.5% Good / 2% other plans from 15 Feb, vs 1% / 0.5% plus undisclosed in-rate margin before — compare fiat credited, not the fee line. Also single-use card, higher weekday fee-free exchange (Good €1,400, Better €4,000 a month), €2.99/month inactive fee after 12 months on no-fee plans. Entity-specific (UAB ZEN.COM vs UK/Singapore); mainland eligibility unconfirmed.",
+            "KAST (membership page read 30 Dec 2026, tiers per consistent late-2026 readings of KAST pages): Points earning ended 30 Nov 2026, no Points on membership page; USD cashback Standard free 1.5% on first $2,000/mo, Premium $1,000/yr 2% on first $10,000, Private $10,000/yr 3% on first $40,000. Standard ceiling is $30/month before non-USD fees. Mainland eligibility unconfirmed. Risk reminder: prepaid/e-money balances are not deposits, programmes can freeze or end, fees and eligibility change, points/token rewards are not cash.",
+          ],
+          zh: [
+            "Tria（官方奖励页 2026 年 12 月 28 日更新，12 月 31 日读取）：2027 年 1 月 1 日 00:00 UTC 起消费适用新条款；Lite 每月 $1,000 内 1.5%、其后 0.5%，Pro $1,000 内 4.5%、其后 1%，Max $2,000 内 6%、其后 1%，含徽章/活动总上限 10%。最迟 2027 年 5 月 31 日领取（2026 年 6–8 月消费）与 6 月 30 日领取（2026 年 9 月–2027 年 2 月消费，及错过的 Season 2），预计 30 天窗口，需有效卡+会员，未领取作废，日期暂定且已赚返现也可移动。活跃会员及 2027 年 1 月 31 日前加入/续费者加三个月会员。",
+            "Cashi（官方帮助中心，2026 年 12 月 31 日读取）：2027 年 1 月 31 日前免费升级新卡，旧卡 2027 年 2 月 1 日停付，之后新卡 $5；余额不动，退款回余额，新卡号/有效期/CVV 需更新订阅。无月费/不活跃费，激活余额 $5，美元兑换 0%，非美元 1%，最多 5 张卡（额外每张 $5），月限额最高 $20,000，争议 $50。公开帮助页未点名备案发卡方；大陆卡资格未确认。",
+            "ZEN.COM（官方欧盟帮助中心，2026 年 12 月 31 日读取）：2027 年 2 月 15 日起加密充值/转账价差从汇率移出、变成单独显示的支付费；新个人定价 2027 年 2 月 13 日生效。追踪站从官方表读取：2 月 15 日起充值 Good 2.5%/其他档 2%，此前 1%/0.5% 加未披露汇率内价差——比较到账法币、不要只看费率行。另有一次性卡、工作日免额外兑换费额度提高（Good 每月 €1,400、Better €4,000）、无费套餐 12 个月后每月 €2.99 不活跃费。按实体区分（UAB ZEN.COM 对英国/新加坡）；大陆资格未确认。",
+            "KAST（会员页 2026 年 12 月 30 日读取，档位据 2026 年末对 KAST 页面的一致读取）：积分赚取 2026 年 11 月 30 日结束，会员页无积分；美元返现 Standard 免费每月首 $2,000 返 1.5%，Premium $1,000/年首 $10,000 返 2%，Private $10,000/年首 $40,000 返 3%。Standard 上限在非美元费前每月 $30。大陆资格未确认。风险提示：预付/电子货币余额不是存款，项目可能冻结或结束，费率与资格会变，积分/代币奖励不是现金。",
+          ],
+        },
+      },
+    ],
+    faqs: [
+      {
+        q: {
+          en: "If Tria still pays 6% on Max, why does the claim date matter?",
+          zh: "Tria Max 还返 6%，为什么领取日期重要？",
+        },
+        a: {
+          en: "Because under the terms effective 1 January 2027 the 6% applies only to the first $2,000 of eligible monthly spend (1% above), and cashback on September 2026 to February 2027 spending is only expected to be claimable on or before 30 June 2027, in an expected 30-day window, with an active card and membership, or it lapses — and Tria states payout dates are tentative and may change even for cashback already earned. That is a deferred, conditional receivable, not cashback at settlement, so value it with a delay and a chance of missing the window, and set your own reminder for May and June 2027.",
+          zh: "因为 2027 年 1 月 1 日生效条款下，6% 只适用于每月合资格消费首 $2,000（超出 1%），且 2026 年 9 月至 2027 年 2 月消费返现预计最迟 2027 年 6 月 30 日才开放领取、预计 30 天窗口、需有效卡与会员，否则作废——且 Tria 称发放日期暂定、已赚返现也可变动。那是延期、附条件的应收款，不是结算时返现，因此估值时计入延迟与错过窗口的可能，并为 2027 年 5 月与 6 月设自己的提醒。",
+        },
+      },
+      {
+        q: {
+          en: "What happens if I miss Cashi's 31 January 2027 upgrade deadline?",
+          zh: "错过 Cashi 2027 年 1 月 31 日升级截止会怎样？",
+        },
+        a: {
+          en: "On 1 February 2027 Cashi deactivates the old card for payments; your balance is not taken, deposits and sends are separate from card payments, and refunds from old-card purchases go to your Cashi balance. A new card from 1 February costs $5 instead of the free upgrade. Whenever you upgrade, the card number, expiry and CVV change and old details stop once the new card is ready, so update subscriptions and wallet tokens immediately and test a small payment before relying on it.",
+          zh: "2027 年 2 月 1 日 Cashi 停用旧卡支付；你的余额不会被拿走，入金与发送与卡支付分开，旧卡消费退款进 Cashi 余额。2 月 1 日起新卡 $5、而非免费升级。无论何时升级，卡号、有效期与 CVV 都会变且新卡就绪后旧信息停用，因此立即更新订阅与钱包令牌，并在依赖前测试一笔小额支付。",
+        },
+      },
+      {
+        q: {
+          en: "Does ZEN's higher visible crypto fee from 15 February 2027 mean ZEN got more expensive?",
+          zh: "ZEN 2027 年 2 月 15 日起可见加密费更高，意味着 ZEN 变贵了吗？",
+        },
+        a: {
+          en: "Not necessarily, and you cannot tell from the fee line alone. ZEN says its margin was previously included in the exchange rate and from 15 February 2027 becomes a separately shown payment fee, so the rate no longer includes the margin. Tracker readings of the official schedule put top-up at 2.5% on Good and 2% on other plans from that date versus 1% and 0.5% plus an undisclosed in-rate margin before. Compare like-for-like quotes — fiat credited per unit of crypto, same asset, amount and minute, including provider and network fees — before and after the change and against alternatives.",
+          zh: "不一定，且仅从费率行看不出。ZEN 称其价差此前包含在汇率里，2027 年 2 月 15 日起变成单独显示的支付费，汇率不再包含价差。追踪站对官方表的读取称该日起充值 Good 2.5%、其他档 2%，此前 1% 与 0.5% 加未披露汇率内价差。比较同类报价——每单位加密资产到账法币，同一资产、金额与分钟，含服务商与网络费——在变化前后及与替代方案之间。",
+        },
+      },
+      {
+        q: {
+          en: "Can mainland China residents open these four cards?",
+          zh: "中国大陆居民能开这四张卡吗？",
+        },
+        a: {
+          en: "None of the four was confirmed for mainland China residents from dated official terms in our 31 December 2026 check, so treat eligibility as unconfirmed for each: Tria's document table listing Chinese IDs is not a card-eligibility statement, Cashi's USD-account exclusion of China is an account rule rather than a card list, ZEN's crypto pricing is entity-specific (UAB ZEN.COM versus its UK and Singapore entities), and KAST's tiers do not by themselves confirm residence eligibility. Verify against the programme's current official terms for your actual residence before funding, and do not use borrowed identities, fabricated address proof or other people's documents to pass KYC or regional checks.",
+          zh: "四者均未在我们 2026 年 12 月 31 日核查中从带日期官方条款确认中国大陆居民资格，因此每张都视为未确认：Tria 列中国证件的文件表不是卡资格声明，Cashi 美元账户排除中国是账户规则而非卡名单，ZEN 加密定价按实体区分（UAB ZEN.COM 对其英国与新加坡实体），KAST 档位本身不确认居住资格。入金前对照项目针对你实际居住地的现行官方条款核实，不要用借用身份、伪造住址证明或他人证件通过 KYC 或地区审查。",
+        },
+      },
+    ],
+  },
 ];
 
 export function getGuideBySlug(slug: string): GuideArticle | undefined {
