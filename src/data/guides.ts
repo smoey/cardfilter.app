@@ -2089,6 +2089,166 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
       },
     ],
   },
+  {
+    slug: "crypto-card-january-2027-carf-coin98-shutdown-security-recovery",
+    category: "market-news",
+    publishedAt: "2027-01-01",
+    updatedAt: "2027-01-01",
+    readMinutes: 9,
+    title: {
+      en: "1 January 2027 Is a Data-Collection Date, Not Just New Year's Day: Singapore and Hong Kong CARF Starts, Coin98 Fusion Card Ends 27 January With Refunds Only Through DeCard, and YouHodler and CEX.IO Show Two Different Security Recoveries",
+      zh: "2027 年 1 月 1 日不只是元旦，还是数据采集日：新加坡与香港 CARF 启动，Coin98 Fusion Card 1 月 27 日停服、退款只走 DeCard，YouHodler 与 CEX.IO 呈现两种安全恢复",
+    },
+    description: {
+      en: "Checked on 1 January 2027: Singapore's CARF regulations (S 551/2026) and Hong Kong's CARF provisions both come into operation on 1 January 2027, so reporting crypto-asset service providers there must collect tax-residence self-certifications from new users at onboarding and from pre-existing users during 2027, with first returns covering 2027 due in 2028 and first exchanges planned for 2028. Coin98 announced on 30 December 2026 that its Fusion Card stops at 15:59 UTC on 27 January 2027, with remaining-balance refunds handled only by DeCard (DCS) and no refund deadline or processing time announced. YouHodler said withdrawals and transfers would resume in stages from 30 December 2026 and full trading by 1 January 2027 after its 19 December attack, while CEX.IO restored deposits by 09:24 UTC and withdrawals by 11:37 UTC on 30 December after a precautionary pause. MetaMask's US card closing on 31 December 2026 remains tracker-logged from a US-only banner, not an official dated announcement we could open.",
+      zh: "2027 年 1 月 1 日核查：新加坡 CARF 法规（S 551/2026）与香港 CARF 条款均于 2027 年 1 月 1 日生效，两地报告型加密资产服务商须在新用户开户时、存量用户于 2027 年内收集税务居民自我证明，覆盖 2027 年的首份申报 2028 年到期、首次交换计划在 2028 年。Coin98 2026 年 12 月 30 日宣布 Fusion Card 于 2027 年 1 月 27 日 15:59 UTC 停服，剩余余额退款只由 DeCard（DCS）处理，且未公布退款申请截止日或处理时长。YouHodler 称 12 月 19 日攻击后提现与转账自 2026 年 12 月 30 日分阶段恢复、全面交易 2027 年 1 月 1 日前恢复；CEX.IO 预防性暂停后于 12 月 30 日 09:24 UTC 前恢复入金、11:37 UTC 前恢复提现。MetaMask 美区卡 2026 年 12 月 31 日关闭仍是追踪站记录的美国专属横幅说法，我们未能打开官方带日期公告。",
+    },
+    tldr: {
+      en: "Three clocks start or expire around New Year. First, tax-data collection: from 1 January 2027, Singapore and Hong Kong reporting crypto providers must obtain tax-residence self-certifications from new users and, during 2027, from pre-existing users; 2027 activity is first reported in 2028. That does not by itself make every card purchase reportable — CARF covers exchange transactions, transfers and retail payments above $50,000, and excludes specified e-money products — but the funding leg through a Singapore or Hong Kong provider is exactly the kind of activity in scope. Second, a hard card deadline: Coin98 Fusion Card ends 15:59 UTC on 27 January 2027; spend down or claim a refund only through DeCard (DCS), because Coin98 announced no refund deadline or timeline. Third, recovery is a process, not a headline: YouHodler phased withdrawals from 30 December with trading due by 1 January, CEX.IO restored in stages within about 27 hours, and both cases say funds were unaffected in the companies' own statements — verify in your own account before trusting either. Prepaid balances are not deposits; keep them small enough that a shutdown, freeze or missed refund window is an inconvenience, not a loss.",
+      zh: "新年之交有三只时钟启动或到期。第一，税务数据采集：2027 年 1 月 1 日起，新加坡与香港报告型加密服务商须向新用户、并在 2027 年内向存量用户取得税务居民自我证明；2027 年活动 2028 年首次申报。这本身不使每笔刷卡都可报告——CARF 覆盖兑换交易、转账与超过 $50,000 的零售支付，并排除特定电子货币产品——但经新加坡或香港服务商的入金环节正是范围内活动。第二，硬性卡截止：Coin98 Fusion Card 2027 年 1 月 27 日 15:59 UTC 结束；花掉余额或只经 DeCard（DCS）申请退款，因为 Coin98 未公布退款截止日或时长。第三，恢复是过程、不是标题：YouHodler 提现 12 月 30 日起分阶段恢复、交易定于 1 月 1 日前恢复，CEX.IO 约 27 小时内分阶段恢复，两案均称资金未受影响、属公司自述——信任任何一方前先在自己账户核实。预付余额不是存款；把规模控制在停服、冻结或错过退款窗口只是麻烦而非损失的程度。",
+    },
+    relatedCards: [
+      "metamask-card",
+    ],
+    sections: [
+      {
+        heading: {
+          en: "CARF starts in Singapore and Hong Kong: collection first, exchange later",
+          zh: "新加坡与香港 CARF 启动：先采集，后交换",
+        },
+        paragraphs: {
+          en: [
+            "The most consequential 1 January 2027 change for card users in Asia is not a fee; it is a form. Singapore's Income Tax (International Tax Compliance Agreements) (Crypto-Asset Reporting Framework) Regulations 2026, numbered S 551/2026, come into operation on 1 January 2027, and Hong Kong's CARF provisions under its 2026 amendment ordinance — enacted 13 November 2026 — take effect the same day. In both places the duty sits with the provider, defined functionally as a business that effectuates crypto-asset exchange transactions for customers, whether as counterparty, intermediary or platform. New users must give a tax-residence self-certification at onboarding; pre-existing users — in Singapore, relationships existing on 31 December 2026 — must be brought into compliance during 2027, with Singapore's guide setting 31 December 2027 for obtaining and checking the certification and, from 1 January 2028, a bar on effectuating relevant transactions for an existing user who still has not provided one. Hong Kong similarly gives providers about twelve months for existing users. Expect the question inside apps you already use, not in a press release.",
+            "What gets reported is narrower than the headlines and broader than a trade blotter. Providers report, per reportable user and per type of relevant crypto-asset, aggregated amounts, units and transaction counts for crypto-to-fiat and crypto-to-crypto exchanges, transfers in and out — including transfers to wallets not known to belong to a provider or financial institution, whose addresses Singapore providers must retain for at least five years even though wallet addresses themselves are not reported — and retail payment transactions for goods or services above $50,000. Identity fields include name, address, tax-residence jurisdictions, tax identification numbers and, for individuals, date of birth. Central bank digital currencies and specified electronic money products are outside relevant crypto-assets, which matters for how a given stablecoin or e-money balance is classified by a specific provider; do not assume your token is in or out without that provider's classification. Singapore providers file 2027 returns by 31 May 2028 and IRAS intends to start exchanges with partner jurisdictions from September 2028; Hong Kong plans its first exchange in 2028. Collection in 2027, reporting in 2028, exchange after that — three different dates that marketing summaries routinely collapse into one.",
+          ],
+          zh: [
+            "对亚洲卡用户而言，2027 年 1 月 1 日最重要的变化不是费率，是一张表。新加坡《所得税（国际税务合规协议）（加密资产报告框架）法规 2026》编号 S 551/2026，于 2027 年 1 月 1 日生效；香港 2026 年修订条例下的 CARF 条款——2026 年 11 月 13 日颁布——同日生效。两地义务都在服务商一方，其定义是功能性的：作为交易对手、中介或平台为客户促成加密资产兑换交易的业务。新用户开户时须提供税务居民自我证明；存量用户——在新加坡指 2026 年 12 月 31 日已存在的关系——须在 2027 年内补齐，新加坡指引把取得并核查证明的期限设为 2027 年 12 月 31 日，并自 2028 年 1 月 1 日起禁止为仍未提供的存量用户促成相关交易。香港同样给服务商约十二个月处理存量用户。预计这个问题会出现在你已在用的 App 里，而不是新闻稿里。",
+            "报告范围比标题窄、比交易清单宽。服务商按每个可报告用户、每种相关加密资产，报告加密对法币与加密对加密兑换、转入转出的汇总金额、单位与交易笔数——包括转至不知属于服务商或金融机构的钱包，新加坡服务商须把这些地址保留至少五年，尽管钱包地址本身不报告——以及超过 $50,000 的商品或服务零售支付。身份字段含姓名、地址、税务居民辖区、税号，个人另含出生日期。央行数字货币与特定电子货币产品不在相关加密资产内，这关系到某稳定币或电子货币余额被具体服务商如何分类；不要在没有该服务商分类时假设你的代币在内或在外。新加坡服务商 2028 年 5 月 31 日前申报 2027 年数据，IRAS 拟自 2028 年 9 月起与伙伴辖区交换；香港计划 2028 年首次交换。2027 年采集、2028 年申报、其后交换——三个不同日期，营销摘要常把它们压成一个。",
+          ],
+        },
+      },
+      {
+        heading: {
+          en: "What CARF does and does not do to a crypto card",
+          zh: "CARF 对加密卡做什么、不做什么",
+        },
+        paragraphs: {
+          en: [
+            "A card has at least two legs, and CARF treats them differently. The funding leg — selling crypto for fiat on a Singapore or Hong Kong reporting provider, swapping into a stablecoin there, or transferring assets out to a card programme's wallet — is exchange or transfer activity of exactly the kind the framework aggregates. The spending leg — a $40 coffee on a Visa or Mastercard prepaid card — is not, on its own, a reportable retail payment transaction under the $50,000 threshold, and the card issuer may sit in an entirely different jurisdiction from the exchange that funded it. That distinction cuts both ways: CARF does not turn every tap into a tax report, and a card issued offshore does not erase a reportable funding transaction at a reporting provider. Anyone selling a card on the claim that spending through it makes the underlying activity invisible is describing a product that, from 1 January 2027 in Singapore and Hong Kong, does not match how the reporting perimeter is drawn.",
+            "Practical consequences are mundane, which is why they will catch people out. Self-certifications must be true: Hong Kong's law penalises knowingly or recklessly misleading self-certification, and Singapore's offence for failing to obtain one sits with the provider, which is precisely why providers will freeze the relationship rather than absorb the risk — from 2028 in Singapore, no valid certification from a pre-existing user means no relevant transactions until one arrives. Keep your tax-residence position consistent across the exchange, the card programme and your bank, because inconsistent answers are what due-diligence checks are designed to flag, and keep your own records of funding transactions, card top-ups and refunds so a 2028 report can be reconciled rather than reconstructed. None of this is tax advice for any individual; it is a description of a reporting system whose first data year started today. If your residence or filing position is unclear, that is a question for a qualified adviser in the relevant jurisdiction, not for a card comparison table — and never use a borrowed identity, fabricated address proof or another person's documents to answer a self-certification or a KYC check.",
+          ],
+          zh: [
+            "一张卡至少有两条腿，CARF 对它们的待遇不同。入金腿——在新加坡或香港报告型服务商卖加密换法币、在那里换成稳定币、或把资产转出到卡项目钱包——正是该框架汇总的兑换或转账活动。消费腿——用 Visa 或 Mastercard 预付卡买一杯 $40 咖啡——本身不是 $50,000 门槛下的可报告零售支付，且发卡方可能与为它入金的交易所处于完全不同的辖区。这一区分双向成立：CARF 不把每次拍卡变成税务报告，离岸发行的卡也不抹掉报告型服务商处的可报告入金交易。任何以「经它消费就能让底层活动隐形」卖卡的人，描述的产品与 2027 年 1 月 1 日起新加坡和香港的报告边界并不相符。",
+            "实际后果很平常，正因如此会让人措手不及。自我证明必须真实：香港法律处罚明知或罔顾后果的误导性自我证明，新加坡未取得证明的罪责在服务商一方，这正是服务商会冻结关系而非吸收风险的原因——2028 年起在新加坡，存量用户无有效证明即无相关交易，直到补齐为止。让你的税务居民立场在交易所、卡项目与银行之间一致，因为不一致答案正是尽职调查要标记的；保留自己的入金交易、卡充值与退款记录，使 2028 年报告可核对而非重建。以上不是针对任何个人的税务意见；它是对一个首个数据年今天开始的报告系统的描述。若你的居住或申报立场不清，那是相关辖区合格顾问的问题，不是卡对比表的问题——也永远不要用借用身份、伪造住址证明或他人证件回答自我证明或 KYC 审查。",
+          ],
+        },
+      },
+      {
+        heading: {
+          en: "Coin98 Fusion Card: a clean end date, an open refund question",
+          zh: "Coin98 Fusion Card：结束日干净，退款问题敞开",
+        },
+        paragraphs: {
+          en: [
+            "Coin98's announcement, made on X on 30 December 2026 and consistently reported since, is a model of the first half of a shutdown notice and a warning about the second. The Fusion Card — a Visa card topped up with crypto from the Coin98 Super Wallet, launched in November 2025 with Singapore's DCS Card Centre — remains usable until 15:59 UTC on 27 January 2027, 23:59 Singapore time, after which card transactions, payments to the card and new applications are no longer supported. Coin98 says the Super Wallet, users' digital assets and all other Coin98 services are unaffected, advises moving recurring charges to another payment method and using remaining balances before the deadline, and states that refunds are handled only by the DeCard (DCS) team through the DeCard app or official website, warning users never to send funds to or share card details with third parties and that neither Coin98 nor DCS will ask for a password, PIN, one-time code or seed phrase. Mainland China and the United States were always outside this card's supported markets, which were nine Asia-Pacific jurisdictions including Singapore, Malaysia, Thailand, the Philippines, Vietnam, Japan, South Korea, Taiwan and Australia, per tracker readings of its terms.",
+            "What the notice does not contain is the part that determines whether a leftover balance is money or a claim: no separate deadline for submitting a refund request, and no estimate of how long refunds take. Coverage of the card's terms has noted a clause under which, if DCS ends the programme, a holder with no other DCS card must ask for the balance back in writing within 30 days of being notified or risk losing the right to recover it; counted from 30 December that would land in late January, days after the card stops. Coin98 has not confirmed whether that clause applies here or which date starts any clock, so treat late January 2027 as the real deadline rather than assuming an open-ended window, and treat the clause itself as unconfirmed until DCS confirms it to you in writing. The operational order is the same either way: stop topping up money you cannot spend in four weeks, move subscriptions and saved-card credentials now while test payments still work, spend the balance down on planned purchases, and if a residue remains, open the refund through DeCard's own app or website — typed by you, not via a link in a message — and keep the case reference. A wallet balance you control and a card balance an issuer owes you are different assets; this shutdown is a clean illustration of the difference.",
+          ],
+          zh: [
+            "Coin98 于 2026 年 12 月 30 日在 X 发布的公告、此后被一致报道，是停服通知前半段的范本、后半段的警告。Fusion Card——一张用 Coin98 Super Wallet 加密资产充值的 Visa 卡，2025 年 11 月与新加坡 DCS Card Centre 推出——可用至 2027 年 1 月 27 日 15:59 UTC（新加坡时间 23:59），此后卡交易、向卡付款与新申请不再支持。Coin98 称 Super Wallet、用户数字资产与所有其他 Coin98 服务不受影响，建议把定期扣款迁到其他支付方式、截止前用掉剩余余额，并称退款只由 DeCard（DCS）团队经 DeCard App 或官网处理，警告用户永不向第三方汇款或分享卡信息，且 Coin98 与 DCS 都不会索要密码、PIN、一次性验证码或助记词。中国大陆与美国始终不在该卡支持市场内，其市场据追踪站对条款的读取为九个亚太辖区，包括新加坡、马来西亚、泰国、菲律宾、越南、日本、韩国、台湾与澳大利亚。",
+            "公告没有包含的部分，决定剩余余额是钱还是债权：没有单独的退款申请截止日，也没有退款时长估计。对该卡条款的报道提到一条：若 DCS 终止项目，无其他 DCS 卡的持卡人须在被通知后 30 天内书面要求返还余额，否则可能失去追回权利；从 12 月 30 日起算将落在 1 月下旬、卡停用后数日。Coin98 未确认该条是否适用于本次、任何时钟从哪天起算，因此把 2027 年 1 月下旬视为真正截止、不要假设窗口无限期，并把该条本身视为未确认、直到 DCS 书面确认给你。操作顺序无论如何相同：停止充值四周内花不掉的钱，现在趁测试支付还能工作迁走订阅与已保存卡凭证，把余额花在计划内消费上，若仍有剩余，经 DeCard 自己的 App 或官网——由你输入、不是消息里的链接——开启退款并保留案件编号。你控制的钱包余额与发卡方欠你的卡余额是不同资产；这次停服干净地说明了区别。",
+          ],
+        },
+      },
+      {
+        heading: {
+          en: "Two recoveries: YouHodler's phased return and CEX.IO's 27-hour pause",
+          zh: "两种恢复：YouHodler 分阶段回归与 CEX.IO 27 小时暂停",
+        },
+        paragraphs: {
+          en: [
+            "Security incidents in the last week of December produced two different recovery shapes, and the difference is instructive for anyone whose card is funded from a platform balance. YouHodler, offline since a 19 December 2026 attack, said in its 29 December update that Yield Account and Miner were back with loyalty levels protected and rewards recalculated through each period's scheduled end, that withdrawals and transfers would resume in stages with additional security measures starting 30 December, and that full trading access would be restored by 1 January 2027; its 31 December post says attackers reached the systems that run the app within minutes, that the company shut the platform down, confirmed on 26 December that customer funds were safe in its own assessment, and expects all trading back after 1 January, with some customers waiting longer as withdrawals reopen in stages. Earlier guidance still stands in that account: do not reuse old deposit addresses or saved QR codes, pause recurring transfers, expect new addresses in the app, and keep transaction IDs. Whether the card itself is fully restored is a separate question from whether trading is — trackers still listed the card under review at year-end, so cardholders should verify card status in the app rather than inferring it from a trading headline.",
+            "CEX.IO's incident was shorter and, on the company's account, different in kind. Its status page shows fiat and crypto transaction processing paused from 08:23 UTC on 29 December 2026 after unusual activity was detected; its 30 December blog post says this was a targeted attack on an internal system combining distributed denial of service with methods that likely involved AI tools, that deposits and withdrawals were paused as a precaution while trading remained available throughout, that queued requests were held rather than lost, and that processing resumed in stages — deposits by 09:24 UTC on 30 December, withdrawals and other services by 11:37 UTC — with no evidence so far that customer funds were affected and a post-incident review still under way. Users may need to sign in again, and some transactions may take longer while queues clear. Both companies' no-loss statements are their own; neither is an independent audit, and CEX.IO has not named the affected system or published a technical post-mortem as of this check. The holder's lesson is not to rank the two incidents but to notice what each recovery required of users: patience with staged access in one case, re-authentication and queue-checking in the other, and in both cases a funding balance that could not move on the user's schedule. Size platform and card balances so that a week of staged recovery is survivable without borrowing against it.",
+          ],
+          zh: [
+            "12 月最后一周的安全事件产生两种恢复形态，差异对任何卡由平台余额入金的人都有启示。自 2026 年 12 月 19 日攻击起离线的 YouHodler，在 12 月 29 日更新中称 Yield Account 与 Miner 已恢复、忠诚等级受保护、奖励按每期预定结束重算，提现与转账自 12 月 30 日起带额外安全措施分阶段恢复，全面交易 2027 年 1 月 1 日前恢复；其 12 月 31 日文章称攻击者在数分钟内到达运行 App 的系统，公司关停平台，12 月 26 日确认按其自身评估客户资金安全，并预计 1 月 1 日后全部交易恢复，提现分阶段重开时部分客户等待更久。该叙述中早期指引仍成立：不要复用旧充值地址或已保存二维码，暂停定期转账，预计 App 内发新地址，保留交易 ID。卡本身是否完全恢复与交易是否恢复是分开的问题——追踪站年末仍把该卡列为审查中，因此持卡人应在 App 核实卡状态、不要从交易标题推断。",
+            "CEX.IO 的事件更短，且按公司说法性质不同。其状态页显示 2026 年 12 月 29 日 08:23 UTC 起法币与加密交易处理因检测到异常活动暂停；其 12 月 30 日博客称这是针对内部系统的定向攻击，结合分布式拒绝服务与可能涉及 AI 工具的方法，入金与提现预防性暂停而交易全程可用，排队请求被保留而非丢失，处理分阶段恢复——12 月 30 日 09:24 UTC 前入金、11:37 UTC 前提现与其他服务——迄今无证据显示客户资金受影响，事后审查仍在进行。用户可能需重新登录，队列清理时部分交易可能更久。两家公司的无损失声明都是自述；都不是独立审计，截至本次核查 CEX.IO 未点名受影响系统、未发布技术复盘。持卡人的教训不是给两起事件排名，而是注意每种恢复对用户的要求：一例是耐心等待分阶段访问，另一例是重新认证与查队列，两例中入金余额都不能按用户的时间表移动。把平台与卡余额控制在为期一周的分阶段恢复无需借债也能承受的规模。",
+          ],
+        },
+      },
+      {
+        heading: {
+          en: "MetaMask US, and the January checklist that follows",
+          zh: "MetaMask 美区，以及随之而来的 1 月清单",
+        },
+        paragraphs: {
+          en: [
+            "One year-end date remains in a different evidential category, and it should stay there until MetaMask publishes otherwise. Multiple independent trackers logged a banner shown to US visitors on MetaMask's card page stating that the MetaMask Card is closing for US users on 31 December 2026 and that wallets and funds are not affected, with the linked notice page returning 404; MetaMask's official card page as read in late December confirms US sign-ups are temporarily closed, and its help centre documents the separate UK migration — pre-28 September 2026 UK virtual and Metal cards stopped on 29 December, replaced by an Immersve-issued virtual-only card on Base spending USDC, with re-verification using UK identity and address documents. No official dated US closure announcement, reason, replacement or treatment of leftover Credits balances had been published as of 1 January 2027 in the pages we could open, so the US date is tracker-logged, not independently confirmed by us. The prudent holder actions do not depend on resolving that: withdraw any Credits balance via the card home screen, move subscriptions and saved-card payments, and revoke the card's spending limits in the wallet, because a self-custody card's safety property — the wallet is unaffected — only helps if the delegations pointing at it are also cleaned up.",
+            "January therefore asks for four distinct habits. Answer data requests truthfully and consistently, because CARF self-certifications in Singapore and Hong Kong are now live documents with 2028 consequences, not onboarding decoration. Respect hard card deadlines over soft assurances, because Coin98's 27 January stop is dated to the minute while its refund window is not dated at all. Verify recovery in your own account — a withdrawal that lands, a card that authorises, a queue that clears — rather than from a company's all-clear, whether that is YouHodler's staged return or CEX.IO's 27-hour pause. And keep the evidential labels straight: official pages and dated announcements in one column, tracker-logged banners and unconfirmed clauses in another, with balances sized for the second column being wrong. Prepaid and e-money card balances are not bank deposits and are generally not deposit-insured; issuers and platforms can freeze, migrate or terminate programmes; fees, eligibility and reporting rules change; and no cashback rate or recovery statement in this article is a promise of return or safety. The cheapest card in January is the one whose dates, forms and refund routes you have already handled.",
+          ],
+          zh: [
+            "一个年末日期仍在不同的证据类别里，在 MetaMask 另行发布前应留在那里。多家独立追踪站记录了 MetaMask 卡页面向美国访客显示的横幅，称 MetaMask Card 2026 年 12 月 31 日对美国用户关闭、钱包与资金不受影响，所链通知页返回 404；12 月下旬读取的 MetaMask 官方卡页确认美国新申请暂时关闭，其帮助中心记录了分开的英国迁移——2026 年 9 月 28 日前发行的英国虚拟与 Metal 卡 12 月 29 日停用，由 Immersve 发行的仅虚拟卡替代、在 Base 上消费 USDC，需用英国身份与住址文件重新认证。截至 2027 年 1 月 1 日，我们能打开的页面中未发布官方带日期的美国关闭公告、原因、替代方案或剩余 Credits 余额处理，因此美国日期是追踪站记录、未经我们独立确认。谨慎的持卡人行动不依赖解决这一点：经卡主页提现任何 Credits 余额，迁走订阅与已保存卡支付，在钱包撤销卡的消费限额，因为自托管卡的安全属性——钱包不受影响——只有在指向它的授权也被清理时才有帮助。",
+            "因此 1 月要求四种不同习惯。真实一致地回答数据请求，因为新加坡与香港 CARF 自我证明现在是带 2028 年后果的活文件、不是开户装饰。尊重硬性卡截止胜过软性保证，因为 Coin98 的 1 月 27 日停服精确到分钟、其退款窗口却完全没有日期。在自己账户核实恢复——一笔到账的提现、一张能授权的卡、一条清理的队列——而不是靠公司全-clear，无论那是 YouHodler 分阶段回归还是 CEX.IO 27 小时暂停。并把证据标签分清：官方页面与带日期公告一栏，追踪站记录横幅与未确认条款另一栏，余额按第二栏可能出错来定规模。预付与电子货币卡余额不是银行存款、通常不受存款保险；发卡方与平台可能冻结、迁移或终止项目；费率、资格与报告规则会变；本文任何返现率或恢复声明都不是收益或安全承诺。1 月最便宜的卡，是其日期、表格与退款路径你已处理好的那张。",
+          ],
+        },
+        bullets: {
+          en: [
+            "CARF (checked 1 Jan 2027): Singapore regulations S 551/2026 and Hong Kong CARF provisions both operate from 1 Jan 2027. New users self-certify tax residence at onboarding; pre-existing users during 2027 (Singapore: obtain and check by 31 Dec 2027, no relevant transactions from 1 Jan 2028 without one). Aggregated reporting per user and asset type for exchanges, transfers (including to unknown wallets, addresses retained 5+ years in Singapore, not themselves reported) and retail payments above $50,000; CBDCs and specified e-money excluded. Singapore 2027 returns by 31 May 2028, exchanges intended from Sep 2028; Hong Kong first exchange planned 2028.",
+            "Coin98 Fusion Card (announced 30 Dec 2026): usable until 15:59 UTC 27 Jan 2027 (23:59 SGT), then transactions, card payments and new applications end; Super Wallet and on-chain assets unaffected. Refunds only via DeCard (DCS) app or official website; no refund deadline or processing time announced, and a reported 30-day written-claim clause in the terms is unconfirmed for this shutdown — treat late January as the deadline. Move subscriptions, stop topping up beyond four weeks of spend, spend down, keep refund case reference. Mainland China and US were never supported markets.",
+            "YouHodler (official updates 29 and 31 Dec 2026): Yield Account and Miner back, loyalty protected; withdrawals/transfers resume in stages from 30 Dec 2026, full trading due by/after 1 Jan 2027; company says customer funds safe in its own assessment, attackers reached app systems on 19 Dec. Do not reuse old deposit addresses, pause recurring transfers, verify card status separately in the app — trackers still listed the card under review at year-end.",
+            "CEX.IO (official status page and 30 Dec 2026 blog): processing paused 08:23 UTC 29 Dec after unusual activity; company calls it a targeted attack (DDoS plus likely AI-assisted methods), trading stayed up, queues held; deposits back by 09:24 UTC and withdrawals by 11:37 UTC on 30 Dec, no evidence so far of affected customer funds, post-incident review ongoing, re-sign-in may be required. MetaMask US card closing 31 Dec 2026 remains tracker-logged from a US-only banner (linked notice 404); official pages confirm US sign-ups closed and the UK Immersve migration, no dated US announcement opened as of 1 Jan 2027. Risk reminder: prepaid/e-money balances are not deposits, programmes can freeze or end, and company no-loss statements are not independent audits.",
+          ],
+          zh: [
+            "CARF（2027 年 1 月 1 日核查）：新加坡法规 S 551/2026 与香港 CARF 条款均自 2027 年 1 月 1 日运行。新用户开户时自我证明税务居民；存量用户于 2027 年内（新加坡：2027 年 12 月 31 日前取得并核查，2028 年 1 月 1 日起无证明即无相关交易）。按用户与资产类型汇总报告兑换、转账（含转至未知钱包，地址在新加坡保留 5 年以上、本身不报告）与超过 $50,000 的零售支付；央行数字货币与特定电子货币排除。新加坡 2027 年申报 2028 年 5 月 31 日前，拟自 2028 年 9 月交换；香港首次交换计划 2028 年。",
+            "Coin98 Fusion Card（2026 年 12 月 30 日宣布）：可用至 2027 年 1 月 27 日 15:59 UTC（23:59 SGT），此后交易、向卡付款与新申请结束；Super Wallet 与链上资产不受影响。退款只经 DeCard（DCS）App 或官网；未公布退款截止日或处理时长，报道的条款中 30 天书面索赔条对本次停服未确认——把 1 月下旬视为截止。迁走订阅，停止充值超过四周消费，花掉余额，保留退款案件编号。中国大陆与美国从未是支持市场。",
+            "YouHodler（官方 2026 年 12 月 29 日与 31 日更新）：Yield Account 与 Miner 恢复，忠诚受保护；提现/转账自 2026 年 12 月 30 日分阶段恢复，全面交易定于 2027 年 1 月 1 日前/后；公司称按其自身评估客户资金安全，攻击者 12 月 19 日到达 App 系统。不要复用旧充值地址，暂停定期转账，在 App 分开核实卡状态——追踪站年末仍把该卡列为审查中。",
+            "CEX.IO（官方状态页与 2026 年 12 月 30 日博客）：12 月 29 日 08:23 UTC 因异常活动暂停处理；公司称定向攻击（DDoS 加可能 AI 辅助方法），交易保持，队列保留；12 月 30 日 09:24 UTC 前入金恢复、11:37 UTC 前提现恢复，迄今无客户资金受影响证据，事后审查进行中，可能需重新登录。MetaMask 美区卡 2026 年 12 月 31 日关闭仍是追踪站记录的美国专属横幅（所链通知 404）；官方页面确认美国新申请关闭与英国 Immersve 迁移，截至 2027 年 1 月 1 日未打开带日期美国公告。风险提示：预付/电子货币余额不是存款，项目可能冻结或结束，公司无损失声明不是独立审计。",
+          ],
+        },
+      },
+    ],
+    faqs: [
+      {
+        q: {
+          en: "Does CARF mean my card purchases in Singapore or Hong Kong are now reported?",
+          zh: "CARF 意味着我在新加坡或香港的刷卡现在被报告吗？",
+        },
+        a: {
+          en: "Not each purchase. From 1 January 2027, reporting providers in Singapore and Hong Kong collect tax-residence self-certifications and will report aggregated exchanges, transfers and retail payment transactions above $50,000 per user and asset type, with 2027 data first filed in 2028. A small card purchase is not itself a reportable retail payment under that threshold, but funding activity at a reporting provider — selling crypto, swapping, transferring out to a card programme — is the kind of activity aggregated. Specified e-money products and CBDCs are excluded from relevant crypto-assets, so classification depends on the provider and product. This is general information about a reporting system, not tax advice.",
+          zh: "不是每笔消费。2027 年 1 月 1 日起，新加坡与香港报告型服务商收集税务居民自我证明，并将按用户与资产类型汇总报告兑换、转账与超过 $50,000 的零售支付，2027 年数据 2028 年首次申报。小额刷卡本身在该门槛下不是可报告零售支付，但在报告型服务商的入金活动——卖加密、兑换、转出到卡项目——是被汇总的活动类型。特定电子货币产品与央行数字货币排除在相关加密资产外，因此分类取决于服务商与产品。这是关于报告系统的一般信息，不是税务意见。",
+        },
+      },
+      {
+        q: {
+          en: "What should a Coin98 Fusion Card holder do before 27 January 2027?",
+          zh: "Coin98 Fusion Card 持卡人在 2027 年 1 月 27 日前应做什么？",
+        },
+        a: {
+          en: "Move recurring charges and saved-card credentials to another payment method now, stop topping up more than you can spend in four weeks, and spend the balance down before 15:59 UTC on 27 January 2027. If a balance remains, request a refund only through the DeCard (DCS) app or official website that you navigate to yourself, and keep the case reference. Coin98 announced no refund deadline or processing time, and a reported 30-day written-claim clause is unconfirmed for this shutdown, so do not assume an open-ended window — treat late January as the deadline and get DCS's position in writing.",
+          zh: "现在把定期扣款与已保存卡凭证迁到其他支付方式，停止充值超过四周能花掉的金额，并在 2027 年 1 月 27 日 15:59 UTC 前花掉余额。若仍有余额，只经你自己导航到的 DeCard（DCS）App 或官网申请退款，并保留案件编号。Coin98 未公布退款截止日或处理时长，报道的 30 天书面索赔条对本次停服未确认，因此不要假设窗口无限期——把 1 月下旬视为截止，并取得 DCS 的书面立场。",
+        },
+      },
+      {
+        q: {
+          en: "YouHodler and CEX.IO both say funds are safe. Is that verified?",
+          zh: "YouHodler 与 CEX.IO 都称资金安全。核实了吗？",
+        },
+        a: {
+          en: "Those are the companies' own statements, not independent audits. YouHodler said on 26 December 2026 that customer funds were safe in its assessment, restored Yield Account and Miner on 29 December, phased withdrawals from 30 December and targeted full trading by 1 January 2027. CEX.IO said its internal investigation found no evidence so far that customer funds were affected, restored deposits by 09:24 UTC and withdrawals by 11:37 UTC on 30 December, and continues a post-incident review without yet naming the affected system. Verify in your own account — a landed withdrawal, a cleared queue, a working card — and keep balances sized for staged recovery.",
+          zh: "那是公司自述，不是独立审计。YouHodler 2026 年 12 月 26 日称按其评估客户资金安全，12 月 29 日恢复 Yield Account 与 Miner，12 月 30 日起分阶段提现，目标 2027 年 1 月 1 日前全面交易。CEX.IO 称内部调查迄今未发现客户资金受影响证据，12 月 30 日 09:24 UTC 前恢复入金、11:37 UTC 前恢复提现，事后审查继续且尚未点名受影响系统。在自己账户核实——到账的提现、清理的队列、能用的卡——并把余额控制在能承受分阶段恢复的规模。",
+        },
+      },
+      {
+        q: {
+          en: "Did MetaMask Card definitely close for US users on 31 December 2026?",
+          zh: "MetaMask Card 确定于 2026 年 12 月 31 日对美国用户关闭了吗？",
+        },
+        a: {
+          en: "It is tracker-logged, not independently confirmed by us. Independent trackers recorded a US-only banner on MetaMask's card page stating the card closes for US users on 31 December 2026 with wallets and funds unaffected, and the linked notice returned 404. Official pages we could open as of 1 January 2027 confirm US sign-ups are temporarily closed and document the UK migration to Immersve, but contain no dated US closure announcement, reason, replacement or leftover-Credits treatment. US holders should still withdraw Credits, move subscriptions and revoke spending limits, and check the app for notices addressed to them.",
+          zh: "它是追踪站记录，未经我们独立确认。独立追踪站记录了 MetaMask 卡页面美国专属横幅，称该卡 2026 年 12 月 31 日对美国用户关闭、钱包与资金不受影响，所链通知返回 404。截至 2027 年 1 月 1 日我们能打开的官方页面确认美国新申请暂时关闭并记录英国迁移至 Immersve，但不含带日期美国关闭公告、原因、替代方案或剩余 Credits 处理。美国持卡人仍应提现 Credits、迁走订阅、撤销消费限额，并检查 App 中针对自己的通知。",
+        },
+      },
+    ],
+  },
 ];
 
 export function getGuideBySlug(slug: string): GuideArticle | undefined {
