@@ -2249,6 +2249,179 @@ export const GUIDE_ARTICLES: GuideArticle[] = [
       },
     ],
   },
+  {
+    slug: "sykka-virtual-card-launch-january-2027-fees-kausd-china-excluded",
+    category: "fee-audit",
+    publishedAt: "2027-01-02",
+    updatedAt: "2027-01-02",
+    readMinutes: 9,
+    title: {
+      en: "Sykka's New Virtual Card, Audited on Launch Week: 1.5% Back on the Free Tier, but Rewards Are KaUSD You Cannot Withdraw, Non-USD Spending Costs the Same 1.5%, and Chinese Nationals Are Explicitly Excluded From Identity Verification",
+      zh: "Sykka 新虚拟卡上线周审计：免费档 1.5% 返现，但奖励是不能提现的 KaUSD，非美元消费同样收 1.5%，且中国籍人士被明确排除在身份验证之外",
+    },
+    description: {
+      en: "Checked on 2 January 2027 against Sykka's own help centre and its 1 January 2027 launch release: Sykka, developed by Hong Kong-incorporated Photon Dance Technology Limited, launched a USD-denominated virtual Mastercard funded by USDT (Ethereum and TRON) or USDC (Ethereum), with cards issued in Hong Kong, no monthly, annual or card-management fee, free USD transactions, a 1.5% foreign-exchange fee on non-USD transactions, a $0.20 small-transaction fee at $10 or below and a $0.50 fee for declines caused by insufficient balance. Membership is Go free with 1.5% back on the first $2,000 of eligible monthly spending, Pro at $599 a year with 2% on the first $5,000, and Max at $1,599 a year with 3% on the first $10,000 — paid in KaUSD, an internal rewards unit that cannot be withdrawn, redeemed for cash or used to pay fees, pending 14 days after settlement and then claimable for 30 days before it expires. Sykka's help centre, updated 30 December 2026, lists China among countries whose nationals cannot complete identity verification and where registration is restricted. The issuing institution, published spending limits and the stablecoin conversion rate or spread were not named in the official pages we opened. In the United States, the OCC confirmed on 14 December 2026 that payment stablecoin issuers must comply with the GENIUS Act from 18 January 2027, with applications and waiver requests now being accepted.",
+      zh: "2027 年 1 月 2 日对照 Sykka 官方帮助中心与 2027 年 1 月 1 日上线新闻稿核查：由香港注册的 Photon Dance Technology Limited 开发的 Sykka 推出美元计价虚拟 Mastercard，以 USDT（以太坊与 TRON）或 USDC（以太坊）入金，卡在香港发行，无月费、年费或卡管理费，美元交易免费，非美元交易收 1.5% 外汇费，$10 及以下小额交易收 $0.20，因余额不足被拒收 $0.50。会员分三档：Go 免费、每月首 $2,000 合资格消费返 1.5%；Pro 年费 $599、首 $5,000 返 2%；Max 年费 $1,599、首 $10,000 返 3%——奖励以 KaUSD 支付，这是不能提现、不能兑现金、不能付费用的内部奖励单位，结算后待处理 14 天、之后 30 天内领取、逾期作废。Sykka 帮助中心 2026 年 12 月 30 日更新的页面把中国列入其国民无法完成身份验证、且注册受限的国家。我们打开的官方页面未点名发卡机构、未公布消费限额、未给出稳定币兑换汇率或价差。在美国，OCC 2026 年 12 月 14 日确认支付稳定币发行人须自 2027 年 1 月 18 日起遵守 GENIUS Act，申请与豁免请求现已接受。",
+    },
+    tldr: {
+      en: "A new card launched on 1 January 2027 is a useful test of how to read any launch. Sykka's free Go tier is genuinely simple on the surface — one free virtual card, USD spending free of Sykka transaction fees, 1.5% back on the first $2,000 a month — but three qualifiers decide its real value. First, eligibility: Sykka's own help centre says nationals of China, among ten listed countries and regions, cannot complete identity verification, and registration from China is restricted, so a mainland-ID holder cannot treat this as an available option. Second, the reward is not cash: KaUSD can only be spent toward eligible purchases inside Sykka, arrives after a 14-day pending period, must be claimed within 30 days, and can be clawed back after refunds. Third, the fee schedule quietly cancels the headline for many users: non-USD spending costs 1.5%, exactly the free tier's reward rate, and purchases of $10 or less carry a flat $0.20. The paid tiers need roughly $4,000 a month of eligible spending for Pro to beat free Go, and roughly $5,442 a month for Max to beat Go, assuming KaUSD is worth face value to you and every dollar is eligible USD spending claimed on time. Prepaid and custodial balances are not deposits; the launch release itself says Sykka is not a bank and assets are not covered by government-backed deposit insurance.",
+      zh: "一张 2027 年 1 月 1 日上线的新卡，是检验如何读任何上线公告的好样本。Sykka 免费 Go 档表面确实简单——一张免费虚拟卡，美元消费免 Sykka 交易费，每月首 $2,000 返 1.5%——但三个限定决定其真实价值。第一，资格：Sykka 官方帮助中心称，包括中国在内的十个所列国家和地区的国民无法完成身份验证，且来自中国的注册受限，因此大陆身份证持有者不能把它当作可用选项。第二，奖励不是现金：KaUSD 只能在 Sykka 内抵扣合资格消费，14 天待处理期后到达，须 30 天内领取，退款后可被追回。第三，费率表悄悄抵消许多用户的标题数字：非美元消费收 1.5%，恰等于免费档奖励率，$10 及以下消费另收固定 $0.20。付费档需要每月约 $4,000 合资格消费，Pro 才胜过免费 Go；Max 胜过 Go 需要每月约 $5,442，前提是 KaUSD 对你值面值、且每美元都是按时领取的合资格美元消费。预付与托管余额不是存款；上线新闻稿本身称 Sykka 不是银行、资产不受政府存款保险覆盖。",
+    },
+    relatedCards: [
+      "redotpay",
+      "kast-card",
+    ],
+    sections: [
+      {
+        heading: {
+          en: "What launched, and what kind of evidence a launch is",
+          zh: "上线了什么，以及上线公告是哪种证据",
+        },
+        paragraphs: {
+          en: [
+            "Sykka announced its virtual card on 1 January 2027 in a paid press release carried by CoinDesk, which states it was provided by Sykka and not written or endorsed by CoinDesk; that label matters, because a launch release is a company's own description, not independent verification. The product, as Sykka describes it and as its help centre corroborates in more detail, is a USD-denominated virtual Mastercard for online and cross-border purchases, funded from custodial USDT or USDC balances. Deposits are accepted in USDT on Ethereum and TRON and USDC on Ethereum, with a $1 minimum and no Sykka deposit fee, though the sending wallet or exchange may charge its own. Holders of both stablecoins choose a payment priority, and any KaUSD balance is spent first automatically. Cards are issued in Hong Kong, every card settles in USD with no HKD version, physical cards are listed as coming soon, Apple Pay is not currently supported, and the fee page mentions Google Pay without an additional Sykka fee. The app is downloadable in more than 130 countries and regions, but Sykka itself separates download availability from account registration, card issuance and card use, each subject to eligibility and geographic restrictions — the first place launch marketing and usable reality diverge.",
+            "Two structural facts deserve more weight than the cashback headline. The first is custody: Sykka says deposited stablecoins are held separately from company assets in pooled custody wallets, with individual balances on internal ledgers reconciled against on-chain holdings, and that it is not a bank and user assets are not covered by government-backed deposit insurance. Pooled custody with an internal ledger is a normal model for card programmes, but it means your balance is a claim on Sykka's records and solvency, not coins in a wallet you control and not an insured deposit; the balance you keep there should be spending money, not savings. The second is what the official pages do not name. As of 2 January 2027, the help-centre pages we opened do not identify the issuing institution behind the Hong Kong-issued Mastercard, do not publish single-transaction, daily or monthly limits — the FAQ says limits are set by the issuing system, visible only in the app under Card, Limits, and cannot be adjusted by the user — and do not state the rate or spread at which USDT or USDC is converted when a USD card payment settles, beyond saying the app displays applicable fees and exchange rates before confirmation. There is also a small internal inconsistency worth noticing: the FAQ says each account has a single card for now, while the membership page prices two free virtual cards for Pro, five for Max and maximums of three, five and ten cards. None of this makes the card illegitimate; it makes the launch-week questions precise. Who issues it, what are the limits, and what conversion rate do you actually get are unconfirmed until Sykka publishes them or your own small test transaction shows them.",
+          ],
+          zh: [
+            "Sykka 于 2027 年 1 月 1 日在一份由 CoinDesk 刊载的付费新闻稿中宣布其虚拟卡，CoinDesk 明示该稿由 Sykka 提供、非其撰写或背书；这个标签重要，因为上线新闻稿是公司自述，不是独立核实。该产品按 Sykka 描述、并经其帮助中心更详细印证，是一张美元计价虚拟 Mastercard，用于线上与跨境消费，由托管的 USDT 或 USDC 余额入金。充值接受以太坊与 TRON 上的 USDT、以太坊上的 USDC，最低 $1，Sykka 不收充值费，但发送钱包或交易所可能收费。两种稳定币都持有者选择支付优先级，任何 KaUSD 余额自动优先消费。卡在香港发行，每张卡以美元结算、无港元版，实体卡列为即将推出，目前不支持 Apple Pay，费率页提到 Google Pay 且 Sykka 不另收费。App 可在 130 多个国家和地区下载，但 Sykka 本身把下载可用性与账户注册、发卡、卡使用分开，各受资格与地理限制——这是上线营销与可用现实分叉的第一处。",
+            "两个结构事实比返现标题更值得权重。第一是托管：Sykka 称存入的稳定币与公司资产分开、存放在集合托管钱包中，个人余额记在内部账本并与链上持有对账，且它不是银行、用户资产不受政府存款保险覆盖。集合托管加内部账本是卡项目的正常模式，但意味着你的余额是对 Sykka 记录与偿付能力的债权，不是你控制的钱包里的币，也不是受保存款；放在那里的余额应是消费钱、不是储蓄。第二是官方页面没有点名的东西。截至 2027 年 1 月 2 日，我们打开的帮助中心页面未指明香港发行 Mastercard 背后的发卡机构，未公布单笔、每日或每月限额——FAQ 称限额由发行系统设定、只能在 App 的卡、限额下查看、用户不能调整——也未说明美元卡支付结算时 USDT 或 USDC 的兑换汇率或价差，只称 App 在确认前显示适用费用与汇率。还有一处小的内部不一致值得注意：FAQ 称目前每账户一张卡，而会员页为 Pro 定价两张免费虚拟卡、Max 五张，最高分别为三、五、十张。这些都不使该卡不正当；它们使上线周的问题精确。谁发行、限额多少、你实际拿到什么兑换率，在 Sykka 公布或你自己的小额测试交易显示之前，都是未确认。",
+          ],
+        },
+      },
+      {
+        heading: {
+          en: "Eligibility first: China is on Sykka's own exclusion list",
+          zh: "资格优先：中国在 Sykka 自己的排除名单上",
+        },
+        paragraphs: {
+          en: [
+            "For readers of this site, the decisive page is not the launch release but two help-centre articles updated on 30 December 2026. One, on countries and regions not supported for identity verification, lists Afghanistan, Belarus, Cuba, North Korea, Iran, Syria, Ukraine, China, Russia and Venezuela, and says that if you are a national of a listed country or region, Sykka is currently unable to complete your identity verification and therefore unable to provide a Sykka Card or other account-related services. The other lists the same ten, including China, as places from which new account registrations are not supported. Note the two different tests: nationality for identity verification, location for registration. A Chinese national living elsewhere is caught by the first wording; a person located in China is caught by the second. Sykka attributes the restrictions to external requirements including sanctions regulations, card-network rules and licensing conditions, and warns the list may change, sometimes without prior notice. Identity verification and a verified phone number are both required before a card can be opened, so there is no anonymous or light-KYC version of this product to fall back on.",
+            "That puts Sykka in the same practical category for mainland-ID holders as RedotPay, whose official unsupported-regions page lists mainland China, and it is a useful reminder of a pattern this site has documented all December: a card can be marketed as global, downloadable in 130-plus countries and usable for cross-border purchases in far more, while the people who may actually pass KYC are a much smaller set defined by nationality and residence. Download counts and merchant-acceptance counts are not eligibility. Do not try to route around an exclusion list with a borrowed identity, someone else's documents, a fabricated address or a misrepresented nationality or residence; apart from the legal risk, a custodial balance in an account opened on false premises can be frozen at exactly the moment you need to withdraw it, and the refund and dispute rights in the terms belong to the verified holder. If your nationality and residence are genuinely eligible, the remaining questions are price and reward quality, which is where the fee schedule earns a close read.",
+          ],
+          zh: [
+            "对本站读者而言，决定性页面不是上线新闻稿，而是两篇 2026 年 12 月 30 日更新的帮助中心文章。一篇关于不支持身份验证的国家和地区，列出阿富汗、白俄罗斯、古巴、朝鲜、伊朗、叙利亚、乌克兰、中国、俄罗斯与委内瑞拉，并称若你是所列国家或地区的国民，Sykka 目前无法完成你的身份验证，因此无法提供 Sykka Card 或其他账户相关服务。另一篇把同样的十个、包括中国，列为不支持新账户注册的地方。注意两个不同测试：身份验证看国籍，注册看所在地。居住在别处的中国国民被第一种措辞涵盖；位于中国的人被第二种涵盖。Sykka 把限制归因于外部要求，包括制裁法规、卡组织规则与牌照条件，并警告名单可能变化、有时不事先通知。开卡前身份验证与已验证手机号都必需，因此该产品没有匿名或轻 KYC 版本可退守。",
+            "这使 Sykka 对大陆身份证持有者而言与 RedotPay 处于同一实际类别，后者官方不支持地区页列出中国大陆；这也是本站整个 12 月记录的模式的有用提醒：一张卡可以被营销为全球、130 多国可下载、跨境消费可用范围更广，而实际能通过 KYC 的人是由国籍与居住定义的更小集合。下载数与商户受理数不是资格。不要试图用借用身份、他人证件、伪造地址或虚报国籍、居住绕过排除名单；除法律风险外，以虚假前提开立账户中的托管余额可能恰在你需要提现时被冻结，条款中的退款与争议权利属于已验证持卡人。若你的国籍与居住真正合资格，剩下的问题是价格与奖励质量，这正是费率表值得细读之处。",
+          ],
+        },
+      },
+      {
+        heading: {
+          en: "The fee schedule cancels the headline for non-USD and small spending",
+          zh: "费率表抵消非美元与小额消费的标题数字",
+        },
+        paragraphs: {
+          en: [
+            "Sykka's published transaction fees are short enough to memorise, which is to its credit. USD transactions are free of Sykka transaction fees. Non-USD transactions carry a 1.5% foreign-exchange fee on the transaction amount, and because every card settles in USD, that applies to a Hong Kong user paying in HKD just as much as to a traveller paying in euros; the FAQ makes the point explicitly that it is about currency, not location. Transactions of $10 or less carry a flat $0.20 small-transaction fee, and for a non-USD purchase at or below $10 both fees apply. A decline caused by insufficient balance in the payment-priority asset costs $0.50 per attempt, while other declines are free, which makes an underfunded subscription card a small recurring leak rather than a harmless failure. There are no card-management, monthly or annual card fees, additional virtual cards cost $10 each beyond the free allowance, and withdrawals cost a flat $2 on Ethereum for USDT or USDC and $4 for USDT on TRON, with a $10 minimum. Fees on a refunded purchase — the 1.5% and the $0.20 — are not returned, and a processing hold that a merchant neither completes nor cancels can take 7 to 30 days to release.",
+            "Now set that schedule against the rewards. On the free Go tier, eligible USD spending above $10 earns 1.5% in KaUSD with no Sykka transaction fee, which is a genuinely clean proposition if the conversion rate from your stablecoin is fair — the unconfirmed variable. Eligible non-USD spending on Go earns 1.5% and pays 1.5%, netting zero before any conversion spread and before valuing KaUSD at less than cash. Small spending is worse: a $5 purchase pays $0.20, which is 4% of the transaction, to earn at most $0.075 of KaUSD on Go, so the card is structurally unsuited to the small-ticket, many-transaction pattern that subscription and app-store spending often takes, unless individual charges exceed $10. Pro's 2% and Max's 3% restore a margin over the 1.5% foreign-exchange fee — 0.5 and 1.5 percentage points respectively on eligible non-USD spending — but only after paying $599 or $1,599 a year, which is the calculation the next section does properly. The general lesson travels beyond Sykka: compare a card's reward rate with its own fee schedule in the currency you actually spend, at the ticket size you actually spend, not with the zero in its marketing.",
+          ],
+          zh: [
+            "Sykka 公布的交易费用短到可以背下来，这值得肯定。美元交易免 Sykka 交易费。非美元交易按交易金额收 1.5% 外汇费，且因为每张卡以美元结算，这适用于以港元付款的香港用户，正如适用于以欧元付款的旅行者；FAQ 明确指出这是货币问题、不是地点问题。$10 及以下交易收固定 $0.20 小额交易费，非美元且 $10 及以下两者都收。因支付优先级资产余额不足被拒，每次 $0.50，其他拒绝免费，这使资金不足的订阅卡成为小额持续泄漏、而非无害失败。无卡管理、月或年卡费，免费额度外额外虚拟卡每张 $10，提现以太坊 USDT 或 USDC 固定 $2、TRON USDT $4，最低 $10。已退款消费的费用——1.5% 与 $0.20——不退还，商户既不完成也不取消的处理中冻结可能需 7 至 30 天释放。",
+            "现在把该表与奖励对照。免费 Go 档，$10 以上合资格美元消费赚 1.5% KaUSD 且无 Sykka 交易费，若你的稳定币兑换率公平，这是真正干净的主张——兑换率是未确认变量。Go 档合资格非美元消费赚 1.5%、付 1.5%，在任何兑换价差之前、在把 KaUSD 估值低于现金之前，净额为零。小额消费更差：一笔 $5 消费付 $0.20，即交易额 4%，在 Go 上至多赚 $0.075 KaUSD，因此该卡结构上不适合订阅与应用商店消费常有的小额多笔模式，除非单笔超过 $10。Pro 的 2% 与 Max 的 3% 在 1.5% 外汇费之上恢复边际——合资格非美元消费分别 0.5 与 1.5 个百分点——但前提是先付年费 $599 或 $1,599，这是下一节正式做的计算。一般教训超出 Sykka：把卡的奖励率与它自己的费率表比较，在你实际消费的货币、实际消费的单笔规模下，而不是与营销中的零比较。",
+          ],
+        },
+      },
+      {
+        heading: {
+          en: "Membership mathematics: what Pro and Max must earn back",
+          zh: "会员数学：Pro 与 Max 必须赚回什么",
+        },
+        paragraphs: {
+          en: [
+            "Rewards are where precision matters most, because KaUSD is not cashback in the ordinary sense. Sykka's rewards terms describe KaUSD as an internal rewards ledger unit: it can be used toward eligible purchases, it is spent before your own funds automatically, and it cannot be independently withdrawn, transferred, sold, exchanged for cash or used to pay fees. Only the portion of a purchase paid with your own funds earns rewards, so spending KaUSD does not itself generate more KaUSD. Excluded categories in the launch release include crypto purchases, e-wallet reloads, gambling, taxes, money transfers, utilities and digital games, and eligibility is ultimately determined by the merchant category code on the settled transaction, which can differ between two purchases at the same merchant. After settlement a reward sits pending for 14 calendar days, then must be manually claimed within 30 days or it expires, normally without reissue. A full refund cancels the whole reward and a partial refund recalculates it, and if a reward already claimed or used must be recovered and your KaUSD balance is insufficient, Sykka may recover from other assets in the account, valuing KaUSD at $0.99 for that clawback calculation. A $5 welcome KaUSD, valid 30 days, is credited on account creation and unlocked by completing verification and opening a card. Value KaUSD at face only if you will reliably claim it and spend it on purchases you would have made anyway.",
+            "With that caveat, the arithmetic is straightforward and unforgiving. Go free earns at most $30 a month in KaUSD — 1.5% of the first $2,000 — or $360 a year at the cap every month. Pro at $599 a year earns at most $100 a month, 2% of the first $5,000; against Go, Pro's extra reward must cover $599, which at eligible monthly spending above $2,000 means 2% of spending minus Go's capped $30 must exceed about $49.92 a month, putting break-even at roughly $3,996 of eligible spending every month, sustained for a year, in categories that qualify, claimed on time. Max at $1,599 a year earns at most $300 a month, 3% of the first $10,000; against Go it breaks even at roughly $5,442 of eligible monthly spending, and against Pro at roughly $6,112, because above $5,000 Pro is capped at $100 while Max keeps earning 3%. Below those thresholds the paid tiers are a subscription you buy with rewards you have not yet earned, and the thresholds rise further if any spending is non-USD — where the 1.5% fee applies to all tiers equally and so does not change the comparison between tiers, but reduces the net value of every tier — or in excluded categories, or in transactions of $10 or less, or if a month's reward expires unclaimed. Membership models like this, also seen at KAST and Plasma One in December's coverage, are not inherently bad; they are a bet on your own future spending volume, and the house sets the cap.",
+          ],
+          zh: [
+            "奖励是最需要精确之处，因为 KaUSD 不是通常意义的返现。Sykka 奖励条款把 KaUSD 描述为内部奖励账本单位：可抵扣合资格消费，自动在自有资金之前消费，不能独立提现、转让、出售、兑现金或付费用。只有以自有资金支付的部分赚奖励，因此花 KaUSD 本身不产生更多 KaUSD。上线新闻稿所列排除类目包括加密购买、电子钱包充值、赌博、税款、汇款、公用事业与数字游戏，资格最终由已结算交易的商户类目代码决定，同一商户两笔消费可能不同。结算后奖励待处理 14 个日历日，然后须 30 天内手动领取否则作废，通常不补发。全额退款取消全部奖励，部分退款重新计算，若已领取或使用的奖励须追回且 KaUSD 余额不足，Sykka 可从账户其他资产追回，该追回计算中 KaUSD 估值 $0.99。开户赠送 5 KaUSD，有效期 30 天，完成验证并开卡后解锁。只有当你会可靠领取并把它花在本来就会做的消费上，才按面值估值 KaUSD。",
+            "在该限定下，算术直接且不留情。免费 Go 每月至多赚 $30 KaUSD——首 $2,000 的 1.5%——每月达上限则每年 $360。年费 $599 的 Pro 每月至多 $100，即首 $5,000 的 2%；相对 Go，Pro 的额外奖励须覆盖 $599，这在每月合资格消费超过 $2,000 时意味着消费的 2% 减 Go 上限 $30 须超过每月约 $49.92，盈亏平衡约为每月 $3,996 合资格消费，持续一年、在合资格类目、按时领取。年费 $1,599 的 Max 每月至多 $300，即首 $10,000 的 3%；相对 Go 约每月 $5,442 合资格消费平衡，相对 Pro 约 $6,112，因为 $5,000 以上 Pro 上限 $100 而 Max 继续赚 3%。低于这些门槛，付费档是你用尚未赚到的奖励买的订阅，且若任何消费是非美元——1.5% 费用对所有档相同、因此不改变档间比较，但降低每一档净价值——或在排除类目、或 $10 及以下交易、或某月奖励未领取作废，门槛进一步上升。这样的会员模式在 12 月报道的 KAST 与 Plasma One 也见，并非本质上不好；它是对你自己未来消费量的押注，而上限由庄家设定。",
+          ],
+        },
+      },
+      {
+        heading: {
+          en: "18 January in the United States, and a launch-week checklist",
+          zh: "美国 1 月 18 日，与上线周清单",
+        },
+        paragraphs: {
+          en: [
+            "Sykka's choice to fund from both USDT and USDC lands in a month when the distinction between stablecoins acquires a federal legal meaning in the United States. The Office of the Comptroller of the Currency said in Bulletin 2026-65, dated 14 December 2026, that payment stablecoin issuers in the United States must comply with the GENIUS Act beginning 18 January 2027, that issuing a payment stablecoin in the United States without being approved as a permitted payment stablecoin issuer generally carries criminal penalties, and that it is now accepting applications and waiver requests, including from foreign payment stablecoin issuers and nonbank entities seeking to be federal qualified issuers. The Act has no built-in implementation process for existing issuers, but a regulator may waive requirements for up to twelve months from 18 January 2027 for certain applicants with a pending application on that date, and the OCC generally expects to grant waivers from the prior-approval requirement to existing issuers with a fully operational issuance business, while identifying no generally applicable reason to waive other requirements. What that means for any particular coin you hold — including whether its issuer has applied, been approved or received a waiver — is not stated in the bulletin and should not be assumed from a card's decision to accept it. A Hong Kong-issued card accepting USDT and USDC is not a US issuance, and acceptance is not a regulatory endorsement in either direction.",
+            "For any new card, Sykka included, the launch-week checklist that follows from December's shutdowns, migrations and fee changes is short. Confirm eligibility from the issuer's own nationality and residence lists before depositing anything, and treat download availability as no evidence at all. Identify the issuing institution and the custody model, and size the balance as an uninsured claim on a platform, not as a deposit. Read the full fee schedule in your spending currency and ticket size, including small-transaction, declined-transaction, withdrawal and refund-fee rules, and test the conversion rate with a small transaction before funding a month of spending. Value rewards at what they can actually become — cash, a withdrawable asset, or an internal unit with a claim window — and do the membership break-even on your last three months of real spending, not your intended spending. Finally, remember the standing risks this site repeats because December kept proving them: prepaid and e-money balances are not deposits, platforms and issuers can freeze, migrate or terminate programmes, fees and eligibility change with little notice, and no launch release, however clean its fee table, is a promise that any of today's terms survive the year. Sykka's free tier, for an eligible user spending in USD above $10 a transaction, is a reasonable product on paper; for a Chinese national, on Sykka's own current rules, it is not an available one, and that sentence should come before any discussion of its cashback.",
+          ],
+          zh: [
+            "Sykka 选择同时以 USDT 与 USDC 入金，落在一个稳定币之间的区别在美国获得联邦法律意义的月份。货币监理署在 2026 年 12 月 14 日的 2026-65 号公报中称，美国支付稳定币发行人须自 2027 年 1 月 18 日起遵守 GENIUS Act，未获批为许可支付稳定币发行人而在美国发行支付稳定币通常带刑事处罚，且它现接受申请与豁免请求，包括来自外国支付稳定币发行人与寻求成为联邦合格发行人的非银行实体。该法没有为现有发行人内置实施流程，但监管者可为该日有待决申请的某些申请人豁免要求最长十二个月、自 2027 年 1 月 18 日起，OCC 通常预计向有完全运营发行业务的现有发行人授予事先批准要求豁免，同时未发现豁免其他要求的普遍适用理由。这对你持有的任何特定币意味着什么——包括其发行人是否已申请、获批或收到豁免——公报未说明，不应从一张卡决定接受它推断。接受 USDT 与 USDC 的香港发行卡不是美国发行，接受也不是任一方向的监管背书。",
+            "对任何新卡、包括 Sykka，由 12 月停服、迁移与费率变化得出的上线周清单很短。存入任何东西前，从发卡方自己的国籍与居住名单确认资格，把下载可用性视为毫无证据。识别发卡机构与托管模式，把余额按对平台的无保险债权定规模、不是存款。按你的消费货币与单笔规模读完整费率表，包括小额交易、拒绝交易、提现与退款费用规则，入金一个月消费前用小额交易测试兑换率。按奖励实际能变成什么估值——现金、可提现资产、或带领取窗口的内部单位——并按你过去三个月真实消费做会员盈亏平衡、不是打算的消费。最后，记住本站重复的常设风险，因为 12 月不断证明它们：预付与电子货币余额不是存款，平台与发卡方可能冻结、迁移或终止项目，费率与资格变化通知很少，任何上线新闻稿、无论费率表多干净，都不承诺今日条款能活过今年。Sykka 免费档对合资格用户、以美元消费且单笔超过 $10，纸面上是合理产品；对中国国民，按 Sykka 自己现行规则，它不是可用产品，而这句话应在其返现讨论之前。",
+          ],
+        },
+        bullets: {
+          en: [
+            "Sykka launch (1 Jan 2027 paid press release via CoinDesk, provided by Sykka, not CoinDesk-endorsed; help centre checked 2 Jan 2027): USD virtual Mastercard, cards issued in Hong Kong, developed by Hong Kong-incorporated Photon Dance Technology Limited; USDT on Ethereum/TRON and USDC on Ethereum, $1 minimum deposit, no Sykka deposit fee; custodial pooled wallets, internal-ledger balances, not a bank, no government-backed deposit insurance; physical card coming soon, Apple Pay not currently supported. Issuing institution, published spending limits and stablecoin conversion rate/spread not named in official pages opened — unconfirmed.",
+            "Eligibility (help centre updated 30 Dec 2026): nationals of Afghanistan, Belarus, Cuba, North Korea, Iran, Syria, Ukraine, China, Russia and Venezuela cannot complete identity verification and cannot be provided a Sykka Card or other account services; registration from the same ten, including China, is restricted. Verified phone number and identity verification both required before opening a card. Download availability in 130+ countries is not eligibility; never use borrowed identity, others' documents or fabricated address/nationality/residence to circumvent an exclusion list.",
+            "Fees (official fee schedule, checked 2 Jan 2027): USD transactions free; non-USD 1.5% foreign-exchange fee (all cards settle in USD, no HKD version); $0.20 on transactions of $10 or less, both fees together on non-USD at or below $10; $0.50 per decline caused by insufficient balance, other declines free; no card-management/monthly/annual card fee; extra virtual cards $10 each; withdrawals $2 (USDT/USDC on Ethereum) or $4 (USDT on TRON), $10 minimum; original fees not returned on refunds; merchant holds may take 7–30 days to release.",
+            "Rewards and membership (official terms): Go free, 1.5% on first $2,000 eligible monthly spending (max $30/month); Pro $599/year, 2% on first $5,000 (max $100/month); Max $1,599/year, 3% on first $10,000 (max $300/month). Paid in KaUSD, an internal unit that cannot be withdrawn, transferred, sold, exchanged for cash or used to pay fees; only own-fund portion earns; excluded categories include crypto purchases, e-wallet reloads, gambling, taxes, transfers, utilities and digital games; 14-day pending after settlement, then 30 days to claim or it expires; refunds cancel or recalculate rewards, clawback may reach other account assets valuing KaUSD at $0.99. Break-even versus free Go, assuming face-value KaUSD and fully eligible claimed spending: Pro about $3,996/month, Max about $5,442/month (Max versus Pro about $6,112/month).",
+            "GENIUS Act (OCC Bulletin 2026-65, 14 Dec 2026): US payment stablecoin issuers must comply from 18 Jan 2027; issuing in the US without permitted-issuer approval generally carries criminal penalties; OCC accepting applications and waiver requests, including from foreign issuers; waivers up to 12 months possible for certain pending applicants, generally expected for the prior-approval requirement for fully operational existing issuers. Any specific coin's application, approval or waiver status is not stated in the bulletin — unconfirmed; a card accepting a stablecoin is not a regulatory endorsement. Risk reminder: prepaid/custodial balances are not deposits, programmes can freeze, migrate or end, and fees and eligibility can change.",
+          ],
+          zh: [
+            "Sykka 上线（2027 年 1 月 1 日经 CoinDesk 的付费新闻稿，由 Sykka 提供、非 CoinDesk 背书；帮助中心 2027 年 1 月 2 日核查）：美元虚拟 Mastercard，卡在香港发行，由香港注册 Photon Dance Technology Limited 开发；以太坊/TRON USDT 与以太坊 USDC，最低充值 $1，Sykka 不收充值费；托管集合钱包、内部账本余额，不是银行，无政府存款保险；实体卡即将推出，目前不支持 Apple Pay。发卡机构、公布的消费限额与稳定币兑换汇率/价差在打开的官方页面未点名——未确认。",
+            "资格（帮助中心 2026 年 12 月 30 日更新）：阿富汗、白俄罗斯、古巴、朝鲜、伊朗、叙利亚、乌克兰、中国、俄罗斯与委内瑞拉国民无法完成身份验证、无法获提供 Sykka Card 或其他账户服务；来自同样十个、包括中国的注册受限。开卡前已验证手机号与身份验证都必需。130 多国可下载不是资格；永不用借用身份、他人证件或伪造地址/国籍/居住绕过排除名单。",
+            "费用（官方费率表，2027 年 1 月 2 日核查）：美元交易免费；非美元 1.5% 外汇费（所有卡以美元结算，无港元版）；$10 及以下 $0.20，非美元且 $10 及以下两费同收；因余额不足被拒每次 $0.50，其他拒绝免费；无卡管理/月/年卡费；额外虚拟卡每张 $10；提现 $2（以太坊 USDT/USDC）或 $4（TRON USDT），最低 $10；退款不退原始费用；商户冻结可能需 7–30 天释放。",
+            "奖励与会员（官方条款）：Go 免费，首 $2,000 合资格月消费返 1.5%（最高 $30/月）；Pro 年费 $599，首 $5,000 返 2%（最高 $100/月）；Max 年费 $1,599，首 $10,000 返 3%（最高 $300/月）。以 KaUSD 支付，内部单位不能提现、转让、出售、兑现金或付费用；只有自有资金部分赚奖励；排除类目包括加密购买、电子钱包充值、赌博、税款、汇款、公用事业与数字游戏；结算后待处理 14 天，然后 30 天领取否则作废；退款取消或重算奖励，追回可及账户其他资产、KaUSD 估值 $0.99。相对免费 Go 的盈亏平衡，假设 KaUSD 面值且消费完全合资格并领取：Pro 约 $3,996/月，Max 约 $5,442/月（Max 相对 Pro 约 $6,112/月）。",
+            "GENIUS Act（OCC 2026-65 号公报，2026 年 12 月 14 日）：美国支付稳定币发行人须自 2027 年 1 月 18 日遵守；在美国未获许可发行人批准而发行通常带刑事处罚；OCC 接受申请与豁免请求，包括外国发行人；某些待决申请人可能获最长 12 个月豁免，通常预计针对完全运营现有发行人的事先批准要求。任何特定币的申请、批准或豁免状态公报未说明——未确认；卡接受某稳定币不是监管背书。风险提示：预付/托管余额不是存款，项目可能冻结、迁移或结束，费率与资格可能变化。",
+          ],
+        },
+      },
+    ],
+    faqs: [
+      {
+        q: {
+          en: "Can a mainland Chinese ID holder open a Sykka card?",
+          zh: "大陆身份证持有者能开 Sykka 卡吗？",
+        },
+        a: {
+          en: "On Sykka's current official rules, no. Its help centre, updated 30 December 2026, lists China among the countries whose nationals cannot complete identity verification, and says Sykka therefore cannot provide them a Sykka Card or other account-related services; registration from China is also restricted. Both identity verification and a verified phone number are required before opening a card, and app download availability in more than 130 countries does not change eligibility. Do not use a borrowed identity, another person's documents or a fabricated address, nationality or residence to get around the list — a custodial balance in such an account can be frozen, and the terms' refund and dispute rights belong to the verified holder.",
+          zh: "按 Sykka 现行官方规则，不能。其帮助中心 2026 年 12 月 30 日更新，把中国列入其国民无法完成身份验证的国家，并称 Sykka 因此无法向他们提供 Sykka Card 或其他账户相关服务；来自中国的注册也受限。开卡前身份验证与已验证手机号都必需，App 在 130 多国可下载不改变资格。不要用借用身份、他人证件或伪造地址、国籍、居住绕过名单——此类账户中的托管余额可能被冻结，条款的退款与争议权利属于已验证持卡人。",
+        },
+      },
+      {
+        q: {
+          en: "Is Sykka's 1.5% to 3% cashback paid in cash?",
+          zh: "Sykka 的 1.5% 至 3% 返现以现金支付吗？",
+        },
+        a: {
+          en: "No. Rewards are paid in KaUSD, which Sykka's terms describe as an internal rewards ledger unit. KaUSD can be used toward eligible purchases and is spent before your own funds automatically, but it cannot be independently withdrawn, transferred, sold, exchanged for cash or used to pay fees. Only the portion of a purchase paid with your own funds earns rewards, excluded categories include crypto purchases, e-wallet reloads, gambling, taxes, money transfers, utilities and digital games, and eligibility follows the settled transaction's merchant category code. A reward is pending for 14 days after settlement and must then be claimed within 30 days or it expires; refunds cancel or recalculate it, and recovery of an already-used reward can reach other assets in your account with KaUSD valued at $0.99.",
+          zh: "不是。奖励以 KaUSD 支付，Sykka 条款将其描述为内部奖励账本单位。KaUSD 可抵扣合资格消费并自动在自有资金之前消费，但不能独立提现、转让、出售、兑现金或付费用。只有以自有资金支付的部分赚奖励，排除类目包括加密购买、电子钱包充值、赌博、税款、汇款、公用事业与数字游戏，资格依已结算交易的商户类目代码。奖励结算后待处理 14 天，然后须 30 天内领取否则作废；退款取消或重算它，追回已使用奖励可及账户其他资产、KaUSD 估值 $0.99。",
+        },
+      },
+      {
+        q: {
+          en: "What does Sykka actually charge to spend?",
+          zh: "Sykka 消费实际收什么费？",
+        },
+        a: {
+          en: "Per its official fee schedule checked on 2 January 2027: USD transactions are free of Sykka transaction fees; non-USD transactions carry a 1.5% foreign-exchange fee, and since every card settles in USD with no HKD version, that includes HKD spending in Hong Kong; transactions of $10 or less carry a flat $0.20, with both fees applying to non-USD purchases at or below $10; a decline caused by insufficient balance costs $0.50, while other declines are free. There is no card-management, monthly or annual card fee, additional virtual cards cost $10 each, and withdrawals cost $2 on Ethereum or $4 for USDT on TRON with a $10 minimum. Original fees are not returned on refunds. The rate or spread at which USDT or USDC converts for a USD payment was not stated in the official pages we opened, so test it with a small transaction.",
+          zh: "按其官方费率表、2027 年 1 月 2 日核查：美元交易免 Sykka 交易费；非美元交易收 1.5% 外汇费，且因每张卡以美元结算、无港元版，这包括在香港以港元消费；$10 及以下交易收固定 $0.20，非美元且 $10 及以下两费同收；因余额不足被拒收 $0.50，其他拒绝免费。无卡管理、月或年卡费，额外虚拟卡每张 $10，提现以太坊 $2 或 TRON USDT $4、最低 $10。退款不退原始费用。USDT 或 USDC 为美元支付兑换的汇率或价差在我们打开的官方页面未说明，因此用小额交易测试。",
+        },
+      },
+      {
+        q: {
+          en: "Is Pro or Max worth paying for?",
+          zh: "Pro 或 Max 值得付费吗？",
+        },
+        a: {
+          en: "Only at sustained high eligible spending, on the published numbers. Go is free and earns 1.5% on the first $2,000 a month, at most $30 of KaUSD monthly. Pro costs $599 a year for 2% on the first $5,000, at most $100 monthly, and breaks even against Go at roughly $3,996 of eligible spending every month. Max costs $1,599 a year for 3% on the first $10,000, at most $300 monthly, breaking even against Go at roughly $5,442 a month and against Pro at roughly $6,112 a month. Those thresholds assume KaUSD is worth face value to you, every dollar is in an eligible category, rewards are claimed within the 30-day window after the 14-day pending period, and no reward is clawed back after a refund. Run the calculation on your last three months of actual spending, not planned spending.",
+          zh: "按公布数字，只有持续高合资格消费才值得。Go 免费，首 $2,000/月返 1.5%，每月至多 $30 KaUSD。Pro 年费 $599，首 $5,000 返 2%，每月至多 $100，相对 Go 约每月 $3,996 合资格消费平衡。Max 年费 $1,599，首 $10,000 返 3%，每月至多 $300，相对 Go 约每月 $5,442 平衡、相对 Pro 约 $6,112。这些门槛假设 KaUSD 对你值面值、每美元在合资格类目、奖励在 14 天待处理后的 30 天窗口内领取、且无奖励因退款被追回。按你过去三个月实际消费计算、不是计划消费。",
+        },
+      },
+      {
+        q: {
+          en: "What changes for stablecoins in the US on 18 January 2027?",
+          zh: "2027 年 1 月 18 日美国稳定币有什么变化？",
+        },
+        a: {
+          en: "The OCC's Bulletin 2026-65 of 14 December 2026 says payment stablecoin issuers in the United States must comply with the GENIUS Act beginning 18 January 2027, that issuing a payment stablecoin in the US without permitted-issuer approval generally carries criminal penalties, and that the OCC is accepting applications and waiver requests, including from foreign issuers. Waivers of up to twelve months are possible for certain applicants with an application pending on 18 January, and the OCC generally expects to grant waivers from the prior-approval requirement to fully operational existing issuers. The bulletin does not state any particular coin's application, approval or waiver status, so do not infer it from a card accepting that coin; Sykka's card is issued in Hong Kong and accepting USDT and USDC is not a US regulatory endorsement.",
+          zh: "OCC 2026 年 12 月 14 日 2026-65 号公报称，美国支付稳定币发行人须自 2027 年 1 月 18 日起遵守 GENIUS Act，未获许可发行人批准在美国发行支付稳定币通常带刑事处罚，且 OCC 接受申请与豁免请求，包括外国发行人。1 月 18 日有待决申请的某些申请人可能获最长十二个月豁免，OCC 通常预计向完全运营的现有发行人授予事先批准要求豁免。公报未说明任何特定币的申请、批准或豁免状态，因此不要从卡接受该币推断；Sykka 的卡在香港发行，接受 USDT 与 USDC 不是美国监管背书。",
+        },
+      },
+    ],
+  },
 ];
 
 export function getGuideBySlug(slug: string): GuideArticle | undefined {
